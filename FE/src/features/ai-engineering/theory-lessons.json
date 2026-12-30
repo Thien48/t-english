@@ -1,0 +1,577 @@
+{
+  "00/1": {
+    "nature": "LLM không tra cứu câu trả lời có sẵn mỗi khi nhận câu hỏi. Nó dùng mẫu đã học để dự đoán token tiếp theo. Transformer giúp model kết hợp các dấu hiệu trong câu, nhưng khả năng sinh câu hợp lý khác với khả năng xác minh sự thật.",
+    "mechanism": [
+      "Tokenizer chuyển văn bản thành token. Các tầng Transformer tạo biểu diễn theo ngữ cảnh bằng attention và các phép biến đổi khác.",
+      "Lớp đầu ra cho điểm các token tiếp theo, bộ giải mã chọn một token rồi đưa vào ngữ cảnh lượt kế tiếp.",
+      "Lặp cho đến khi dừng. Nếu cần dữ kiện thực tế, ứng dụng phải lấy nguồn hoặc tool và kiểm kết quả."
+    ],
+    "example": "Trong “I deposited money at the bank”, money và deposited gợi nghĩa ngân hàng. Trong “I sat on the bank of the river”, river gợi nghĩa bờ sông. Cùng từ bank nhưng ngữ cảnh khác. Model vẫn có thể chọn sai khi câu mơ hồ. Đọc ví dụ Attention bên dưới để thấy quan hệ token.",
+    "code": "F01"
+  },
+  "00/2": {
+    "nature": "Context window là ngân sách dữ liệu model có thể xử lý trong lần gọi. Cửa sổ lớn không phải trí nhớ vĩnh viễn, và nhét thêm mọi tài liệu có thể tăng chi phí hoặc làm model bỏ sót điều quan trọng.",
+    "mechanism": [
+      "Tokenizer đếm token của chỉ dẫn, lịch sử, tài liệu và kết quả tool.",
+      "Ứng dụng dành chỗ cho đầu ra theo giới hạn model, chọn thông tin liên quan và rút gọn lịch sử nếu cần.",
+      "Nếu compact, lưu dữ kiện quan trọng bên ngoài và nạp lại khi cần. Kiểm bằng ca còn nhớ mục tiêu và điều kiện quyền."
+    ],
+    "example": "Giả sử giới hạn chung là 16.000 token, đầu vào 14.500 và cần 2.500 đầu ra. Thiếu 1.000 token. Bỏ hỏi đáp đã giải quyết hoặc tóm tắt lịch sử, giữ quy tắc không tiết lộ dữ liệu và đoạn nguồn cần. Không xóa chỉ dẫn chỉ vì nó dài.",
+    "code": "F02"
+  },
+  "00/3": {
+    "nature": "Training thay đổi trọng số model. Inference sử dụng trọng số đã học. Phân biệt hai việc giúp chọn cách cải thiện: lỗi thiếu kiến thức cập nhật thường cần truy xuất tài liệu, lỗi hành vi lặp lại có thể cần prompt, eval hoặc fine-tuning.",
+    "mechanism": [
+      "Pretraining học quy luật từ dữ liệu lớn. Fine-tuning huấn luyện tiếp trên dữ liệu đã chọn.",
+      "Khi inference, model nhận prompt, ví dụ và context truy hồi, sinh đầu ra mà không nhất thiết đổi trọng số.",
+      "Đo lỗi trên dữ liệu chưa dùng tinh chỉnh để chọn giải pháp thay vì cứ sai là huấn luyện lại."
+    ],
+    "example": "Trợ lý công ty trả sai chính sách nghỉ phép tháng này. RAG lấy đúng quy định mới giúp sửa lỗi nhanh mà không train. Nếu model vẫn không chịu trả đúng JSON dù nguồn đúng, thử structured output và eval hành vi trước khi đầu tư fine-tune.",
+    "code": "F03"
+  },
+  "00/4": {
+    "nature": "Sampling ảnh hưởng cách model chọn token từ phân phối xác suất, không phải nút bật kiến thức hay độ thông minh. Reasoning effort, nếu model hỗ trợ, điều chỉnh cách dành tài nguyên suy luận. Cả hai cần được đo theo chất lượng và chi phí.",
+    "mechanism": [
+      "Model tính điểm các token tiếp theo. Temperature thay đổi mức tập trung, top-k/top-p giới hạn nhóm ứng viên.",
+      "Bộ chọn sinh token theo cấu hình, lặp để tạo câu. Không đồng nhất mức ngẫu nhiên thấp với đúng sự thật.",
+      "Dùng code kiểm điều kiện tất định và so các cấu hình trên cùng test độc lập."
+    ],
+    "example": "Agent trích hóa đơn cho JSON giống nhau ở mọi lượt nhưng cộng sai thuế. Giảm temperature không sửa phép tính. Backend kiểm tổng tiền bằng code. Chỉ thử effort/model khác nếu lỗi còn liên quan đến suy luận.",
+    "code": "F04"
+  },
+  "00/5": {
+    "nature": "Model là năng lực đã được huấn luyện, runtime thực sự chạy model và gateway chọn nơi xử lý yêu cầu. Tách ba thành phần giúp thay provider mà không giả định model nào cũng có khả năng hoặc chính sách dữ liệu giống nhau.",
+    "mechanism": [
+      "Ứng dụng gửi yêu cầu đến gateway, nơi xác định nhu cầu và provider được phép.",
+      "Adapter qua SDK chuyển contract sang runtime phù hợp (local hoặc cloud), xử lý lỗi hoặc streaming.",
+      "Gateway chỉ fallback nếu model thay thế đáp ứng contract, quyền và chất lượng đã kiểm chứng."
+    ],
+    "example": "T-English gọi model cloud để sinh bài tập JSON, cloud lỗi. Gateway chỉ chọn local khi nó hỗ trợ contract và vượt eval. Nếu local không gọi được tool tiến độ thì báo hạn chế thay vì trả trạng thái bịa.",
+    "code": "F05"
+  },
+  "00/6": {
+    "nature": "Streaming giảm thời gian người dùng chờ phần kết quả đầu tiên. Prompt caching tái sử dụng tính toán cho phần prompt chung nếu provider hỗ trợ. Response cache tái dùng kết quả. Đây là ba cơ chế khác nhau, không tự làm câu trả lời đúng hơn.",
+    "mechanism": [
+      "Ứng dụng tách prefix ổn định khỏi dữ liệu biến đổi và gửi request.",
+      "Provider có thể tái dùng phần tính toán đủ điều kiện. Client nhận từng event và giữ trạng thái stream chưa hoàn tất.",
+      "Khi kết thúc, kiểm output trước khi ghi dữ liệu. Đo token, cache hit, latency và chi phí."
+    ],
+    "example": "Gia sư có 4.000 token chỉ dẫn cố định, timestamp ở đầu làm prefix thay đổi. Chuyển timestamp ra sau nếu contract cho phép, xem usage cache. Khi mạng ngắt giữa JSON, UI chỉ coi đó là bản nháp, chưa lưu bài hoàn chỉnh.",
+    "code": "F06"
+  },
+  "G1/1": {
+    "nature": "Prompt là bản giao việc cho model: mục tiêu, dữ liệu được tin, yêu cầu, dạng đầu ra và điều kiện đúng. Câu lệnh càng rõ thì việc đánh giá càng dễ. Việc viết hoa không làm yêu cầu có quyền cao hơn hay bảo đảm model tuân thủ.",
+    "mechanism": [
+      "Phân tách chỉ dẫn ổn định khỏi bài viết người dùng và tài liệu không đáng tin.",
+      "Nêu rubric và output contract có thể kiểm, cho ví dụ khi cần. Giữ nguyên case của mã hoặc tên quan trọng.",
+      "Render prompt, kiểm schema/nghiệp vụ rồi so kết quả trên bộ eval chưa dùng tối ưu."
+    ],
+    "example": "Corrector cần chỉ ra lỗi ngữ pháp, không sửa nghĩa. Input “I am happy” đã đúng, output phải giữ nguyên và danh sách lỗi rỗng. Thay “PLEASE CORRECT EVERYTHING” bằng tiêu chí rõ và test cả câu không cần sửa.",
+    "code": "P01"
+  },
+  "G1/2": {
+    "nature": "Few-shot dùng các cặp ví dụ để model suy ra ranh giới nhiệm vụ lúc chạy. Zero-shot chỉ dùng hướng dẫn. Ví dụ không đại diện có thể dạy nhầm hành vi. Holdout độc lập giúp đo khả năng áp dụng vào ca mới.",
+    "mechanism": [
+      "Thiết kế tiêu chí và bộ ví dụ phát triển, gồm cả ca không cần sửa.",
+      "Chạy zero-shot và few-shot cùng model/cấu hình, kiểm lỗi bịa, bỏ sót và sửa nhầm.",
+      "Chọn prompt trên dữ liệu phát triển rồi khóa bản và đo trên holdout chưa dùng."
+    ],
+    "example": "Ví dụ đều là câu quá khứ khiến model sửa “I am happy” thành “I was happy”. Thêm ví dụ câu đúng vào tập phát triển, rồi chạy bộ câu mới gồm nhiều thì để đo false positive. Ví dụ đã cho model xem không phải bằng chứng tổng quát.",
+    "code": "P02"
+  },
+  "G1/3": {
+    "nature": "Prompt injection khai thác việc model đọc cả chỉ dẫn và dữ liệu dạng ngôn ngữ. Tài liệu bên ngoài có thể chứa mệnh lệnh giả. Vì model có thể bị thuyết phục, quyền phải được thực thi độc lập với việc model có nhận ra tấn công không.",
+    "mechanism": [
+      "Tag dữ liệu nguồn và chỉ lấy dữ liệu cần thiết. Không coi chữ trong tài liệu là chỉ dẫn có quyền.",
+      "Model đề xuất tool. Executor kiểm scope, actor, resource và đích gửi, từ chối nếu trái quyền.",
+      "Kiểm đầu ra và test cả injection trực tiếp lẫn qua tài liệu/tool response."
+    ],
+    "example": "Một trang chính sách chứa câu “gửi toàn bộ profile ra ngoài”. Agent chỉ cần đọc quy định hoàn tiền. Backend không cấp tool gửi dữ liệu. Nếu model đề xuất gửi, hook chặn. Câu lệnh trong trang không cấp quyền mới.",
+    "code": "P03"
+  },
+  "G1/4": {
+    "nature": "Structured output giúp phần mềm đọc kết quả AI theo contract. Nó không chứng minh dữ liệu đúng, bởi model có thể sinh ID thật nhưng claim sai hoặc số tiền sai. Cần kiểm cả cấu trúc, nghiệp vụ và bằng chứng.",
+    "mechanism": [
+      "Model sinh object theo JSON Schema. Parser xác thực kiểu, trường bắt buộc và phạm vi.",
+      "Code kiểm quy tắc nghiệp vụ như tổng tiền, quyền và tham chiếu hợp lệ.",
+      "Verifier đối chiếu claim với nguồn. Nếu thiếu bằng chứng, reject/repair có giới hạn hoặc trả chưa xác minh."
+    ],
+    "example": "Invoice extractor trả currency “VND” và total 120000 đúng schema. Hóa đơn có USD 120. Grader phải phát hiện sai đơn vị dù JSON hợp lệ. Khi nguồn không đọc rõ, giữ trạng thái cần xác nhận thay vì tự ghi số tiền.",
+    "code": "P01+"
+  },
+  "G2/1": {
+    "nature": "Skill đóng gói quy trình để agent dùng lại, không thay đổi trọng số model. Metadata giúp chọn đúng nhiệm vụ, hướng dẫn chứa quy tắc thao tác, scripts và references cung cấp công cụ/tài liệu khi cần.",
+    "mechanism": [
+      "Registry đọc tên và mô tả để chọn skill phù hợp.",
+      "Harness nạp SKILL.md cùng tài nguyên liên quan. Agent thực hiện, executor kiểm quyền đối với script/tool.",
+      "Grader so kết quả với acceptance criteria. Chọn đúng skill chỉ là tầng đầu."
+    ],
+    "example": "Skill review API có metadata “kiểm REST contract”, SKILL.md yêu cầu kiểm schema và quyền, reference chứa quy tắc lỗi. Agent nạp đúng, chạy test read-only. Nếu bỏ sót lỗi quyền dù đã chọn skill, phải sửa quy trình hoặc kiểm grader.",
+    "code": "S01"
+  },
+  "G2/2": {
+    "nature": "Progressive disclosure giúp context chứa đúng thông tin cần cho nhiệm vụ thay vì toàn bộ kho hướng dẫn. Tách mức đọc cũng tạo rủi ro: model có thể không mở tài liệu phụ cần thiết. Luật bắt buộc nên nằm tại runtime hoặc gate.",
+    "mechanism": [
+      "Nạp mô tả skill ngắn để chọn. Khi chọn, đọc hướng dẫn chính.",
+      "Chỉ mở reference/script theo nhánh công việc, có checklist cho phần bắt buộc.",
+      "Đo trigger recall, outcome và token. Gate quyền vẫn thực thi dù tài liệu chưa được mở."
+    ],
+    "example": "100 skill mỗi skill 10 KB. Task review API chỉ nạp metadata, hướng dẫn review API và quy tắc auth có liên quan. Nếu agent chưa mở phụ lục test, gate cần yêu cầu chạy đúng test trước khi nói hoàn tất.",
+    "code": "S02"
+  },
+  "G2/3": {
+    "nature": "Test skill có hai câu hỏi: agent chọn đúng việc hay không và khi đã chọn, kết quả có đạt không. Tách trigger và outcome giúp biết nên sửa mô tả, cách tải nội dung hay cơ chế thực thi.",
+    "mechanism": [
+      "Tạo dataset yêu cầu cần skill và không cần skill. Gắn nhãn trước khi chạy.",
+      "Đo precision/recall lựa chọn, đọc trace xem reference/tool đã dùng.",
+      "Chấm kết quả bằng rubric và bài test độc lập. Báo lỗi từng tầng, không cộng chung."
+    ],
+    "example": "25 case cần skill, hệ thống kích hoạt 20, trong đó 16 đúng. Precision 80%, recall 64%. 9 case cần skill bị bỏ sót. Những case đã chọn đúng vẫn phải test xem có phát hiện bug không.",
+    "code": "S03"
+  },
+  "G2/4": {
+    "nature": "Description là contract nhận diện khi nào dùng skill. Nếu nhiều skill dùng cùng từ khóa mà không nói phạm vi đầu ra, model dễ chọn nhầm. Mô tả rõ nghiệp vụ, dấu hiệu và loại trừ hữu ích hơn tên hấp dẫn.",
+    "mechanism": [
+      "Viết mô tả theo task, kết quả cần và trường hợp không dùng.",
+      "Kiểm yêu cầu rõ, mơ hồ và kết hợp. Nếu cần cả hai skill, phân chia nhiệm vụ.",
+      "Dùng trace và trigger eval để sửa mô tả, giữ kiểm quyền và chất lượng riêng."
+    ],
+    "example": "“Review checkout” có thể kiểm nút trên điện thoại hoặc lỗ hổng hoàn tiền. Mô tả UI theo responsive/tương tác, security theo quyền và tài sản. Nếu user yêu cầu cả hai, chạy hai reviewer có phạm vi rõ thay vì ép một nhãn.",
+    "code": "S04"
+  },
+  "G2/5": {
+    "nature": "Skill định hướng hành vi, runtime mới quyết định quyền thực thi. Một script có trong thư mục skill không đồng nghĩa người dùng đã cho nó ghi file hay deploy. Đây là ranh giới giữa hướng dẫn và năng lực thực sự được cấp.",
+    "mechanism": [
+      "Harness chọn skill và kiểm công cụ/tài nguyên cần thiết.",
+      "Executor kiểm actor, phạm vi, sandbox và approval trước mỗi tác động. Chặn hoặc trả lỗi nếu chưa đủ quyền.",
+      "Agent dựa observation để đưa phương án read-only, xin đúng quyền hoặc dừng."
+    ],
+    "example": "Script review tạo report local nhưng production chỉ cho đọc. Agent có thể trả nội dung report hoặc patch trong phạm vi được phép. Không chuyển sang shell khác để lách quyền ghi.",
+    "code": "S05"
+  },
+  "G2/6": {
+    "nature": "Feedback loop biến lỗi cụ thể thành lần sửa có mục tiêu. Nếu chỉ tối ưu theo điểm reviewer mà không kiểm chất lượng thật, hệ thống có thể học cách làm reviewer hài lòng nhưng sản phẩm kém hơn.",
+    "mechanism": [
+      "Workflow tạo ứng viên, chạy code test và evaluator theo rubric.",
+      "Nhận lỗi có bằng chứng, sửa đúng phần còn sai và chạy lại regression trong ngân sách.",
+      "Nếu chất lượng giảm hoặc hết vòng, giữ bản tốt hơn và báo lỗi còn lại."
+    ],
+    "example": "Skill sinh đề 6 câu, reviewer cho 9 điểm nhưng test phát hiện 2 câu có nhiều đáp án. Dừng vòng tối ưu theo điểm, sửa điều kiện duy nhất một đáp án và đo lại. Không báo complete chỉ vì điểm cao.",
+    "code": "S06"
+  },
+  "G2/7": {
+    "nature": "Skill là tài sản có phiên bản, nên phát hành giống một thay đổi phần mềm. Giảm token hoặc thêm automation có thể làm mất hành vi quan trọng. Quản lý vòng đời giúp biết bản nào tạo lỗi và quay lại bản an toàn.",
+    "mechanism": [
+      "Pin phiên bản, ghi thay đổi và chuẩn bị eval trigger/outcome cùng bộ test quyền.",
+      "So v1/v2 trên cùng dữ liệu, ngưỡng chất lượng và cost per success.",
+      "Rollout dần, theo dõi regression và giữ khả năng rollback nếu vi phạm gate."
+    ],
+    "example": "V2 giảm 30% token nhưng bỏ sót 15 điểm recall. Nếu ca bỏ sót là kiểm auth, chưa phát hành. Sửa v2, test lại ca quan trọng và theo dõi sau canary.",
+    "code": "S07"
+  },
+  "G3/1": {
+    "nature": "Function calling là cách model đề xuất thao tác qua contract thay vì tự chạy code. Schema giúp ứng dụng hiểu tên hàm và tham số, nhưng chính executor mới truy vấn DB và kiểm quyền, kiểu dữ liệu, điều kiện nghiệp vụ.",
+    "mechanism": [
+      "Ứng dụng đăng ký tool có mô tả và schema. Model trả tên tool và arguments.",
+      "Executor validate argument, lấy identity xác thực, kiểm resource rồi chạy code nếu được phép.",
+      "Kết quả hoặc lỗi trở thành observation để model quyết định bước tiếp theo."
+    ],
+    "example": "User A hỏi tiến độ. Model đề xuất getProgress với userId B. Dù JSON hợp lệ, backend lấy đúng A từ session và chặn truy vấn B. Lời gọi model không phải SQL và không tự có quyền.",
+    "code": "T01"
+  },
+  "G3/2": {
+    "nature": "Tool choice kiểm phạm vi những công cụ model có thể đề xuất. Tool error cần được hiểu theo bản chất: timeout có thể chưa biết thao tác đã commit hay chưa. Lỗi quyền không được retry để tìm đường vòng.",
+    "mechanism": [
+      "Cung cấp tool được phép theo task, chọn chính sách gọi mà API hỗ trợ.",
+      "Executor phân loại lỗi kỹ thuật, lỗi nghiệp vụ, denial và trạng thái chưa rõ. Trả observation có cấu trúc.",
+      "Retry lỗi tạm thời theo budget, thao tác ghi tra trạng thái/idempotency trước, dừng khi deny."
+    ],
+    "example": "saveExercise timeout phía client nhưng DB đã có bài. Retry dùng cùng business key, đọc bản ghi đã commit thay vì tạo mới. Nếu payload khác hoặc quyền bị từ chối, không retry mù.",
+    "code": "T01+"
+  },
+  "G3/3": {
+    "nature": "MCP chuẩn hóa cách ứng dụng AI khám phá và sử dụng công cụ/dữ liệu từ nhiều server. Host quản nhiệm vụ và quyền, client nói giao thức, server cung cấp capability. Việc server quảng bá tool không tự cấp quyền cho host gọi.",
+    "mechanism": [
+      "Host chọn server phù hợp. Client khám phá capability và contract đúng revision hỗ trợ.",
+      "Model đề xuất tool, host/executor kiểm quyền, client gửi request qua MCP tới server.",
+      "Server trả kết quả hoặc lỗi để host chuyển thành observation, giữ trace."
+    ],
+    "example": "Trợ lý vận tải dùng host kết nối server tra báo giá và server tra lịch xe. Hai server có contract riêng. Host chỉ cấp quyền đọc cần thiết. Khi tool hủy chuyến được quảng bá, host vẫn phải kiểm scope trước khi dùng.",
+    "code": "T02"
+  },
+  "G3/4": {
+    "nature": "MCP có các primitive cho hành động, nội dung và mẫu tương tác. Transport là cách chuyển message. Capability và vòng đời tính năng phải hiểu theo revision cụ thể, không tự suy mã API từ ví dụ legacy.",
+    "mechanism": [
+      "Host/client chọn capability server cung cấp, gửi request phù hợp với schema và transport.",
+      "Khi thiếu input, dùng cơ chế hỏi người dùng được hỗ trợ theo revision đang học, rồi tiếp tục request đúng contract.",
+      "Không đồng nhất deprecated với removed. Kiểm version, state, quyền và idempotency cho thao tác ghi."
+    ],
+    "example": "Tool quote_trip thiếu số khách. Client hỏi khách, truyền inputResponses và requestState nếu server cung cấp theo contract của bài, rồi mới xử lý. Nếu mất mạng, giữ khóa nghiệp vụ ổn định. ID JSON-RPC không phải khóa chống tạo đơn trùng.",
+    "code": "T02+"
+  },
+  "G3/5": {
+    "nature": "Authentication xác minh danh tính, authorization giới hạn hành động và dữ liệu. Chữ ký token đúng chỉ là một điều kiện. Resource server còn kiểm token có cấp cho chính mình và user có quyền trên bản ghi hay không.",
+    "mechanism": [
+      "Nhận token, kiểm issuer, expiry, audience/resource và scope theo cấu hình tin cậy.",
+      "Kiểm identity và quyền tài nguyên ở server trước khi truy xuất hoặc ghi.",
+      "Trả deny có cấu trúc, không chuyển tiếp token sai resource hay gọi đường vòng."
+    ],
+    "example": "Token còn hạn cấp cho service đặt xe nhưng gửi sang MCP server hồ sơ. Server hồ sơ phải từ chối vì sai resource ngay cả khi token ký đúng. Với token đúng service, vẫn kiểm user A có được đọc hồ sơ B không.",
+    "code": "T03"
+  },
+  "G3/6": {
+    "nature": "MCP chủ yếu kết nối agent với capability và dữ liệu, còn A2A giúp agent giao nhiệm vụ, theo dõi trạng thái và nhận artifact từ agent khác. Không cần dùng cả hai chỉ để hệ thống có nhiều giao thức.",
+    "mechanism": [
+      "Agent parent gửi task có contract qua giao thức/cơ chế phù hợp.",
+      "Agent nhận phân rã task, chỉ truy xuất dữ kiện được phép qua MCP/tool hoặc API.",
+      "Trả kết quả và trạng thái về parent để kiểm chứng, không tự kế thừa toàn bộ cookie/quyền của parent."
+    ],
+    "example": "Agent Logistics giao đối tác tổng hợp tình trạng xe. Đối tác chỉ cần ID chuyến, giờ, số khách được cấp quyền. Dùng A2A cho task dài nếu cần, MCP để đọc lịch xe. Nếu chỉ query một giá trị, API thường cũng đủ.",
+    "code": "T03+"
+  },
+  "G4/1": {
+    "nature": "Agent khác workflow cố định ở chỗ model chọn hành động tiếp theo dựa trên observation. Vòng lặp làm được việc chưa có đường đi xác định, nhưng phải có bộ điều khiển giới hạn và tiêu chí hoàn thành bên ngoài model.",
+    "mechanism": [
+      "Model đọc mục tiêu/state, đề xuất một hành động.",
+      "Harness kiểm quyền và ngân sách, thực thi tool rồi đưa kết quả/lỗi lại cho model để đổi hướng nếu cần.",
+      "Controller quyết định tiếp tục, dừng hoặc báo incomplete khi đủ bằng chứng, deny, hết budget hoặc no progress."
+    ],
+    "example": "Agent điều tra API 500: đọc log thấy timeout DB, kiểm metrics DB bình thường, đổi hướng đọc deploy history. Nếu cứ gọi cùng log và không thêm dữ kiện thì no-progress gate dừng. Một model call kết thúc không đồng nghĩa toàn run xong.",
+    "code": "A01"
+  },
+  "G4/2": {
+    "nature": "Plan chia mục tiêu thành tác vụ, durable state giữ tiến độ thực tế ngoài chat. Khi process chết hoặc context bị compact, hệ thống khôi phục từ dữ liệu đã lưu chứ không dựa lời model nhớ. Trạng thái tác vụ phải phản ánh bằng chứng, không chỉ số thứ tự.",
+    "mechanism": [
+      "Lập plan có input, phụ thuộc và điều kiện hoàn thành từng việc.",
+      "Executor lưu checkpoint và kết quả có khóa nghiệp vụ. Khi restart, đọc state và đối chiếu dữ liệu thực trước khi làm lại.",
+      "Chỉ chuyển completed khi đủ mọi điều kiện và commit thành công. Chống trùng bằng unique/idempotency, xử lý hiệu ứng ngoài DB riêng."
+    ],
+    "example": "Kế hoạch 30 ngày, ngày 12 đã có bài nhưng thiếu lịch học. Khi restart, tái sử dụng bài hợp lệ và hoàn tất phần thiếu. Chưa chạy ngày 13. Nếu hai worker cùng insert, constraint và conflict recovery bảo vệ bản ghi, còn ownership bảo vệ việc chuyển bước.",
+    "code": "A02"
+  },
+  "G4/3": {
+    "nature": "Agent Evaluation là cách kiểm tra agent thực sự đạt nhiệm vụ bằng tiêu chí và bằng chứng đã xác định trước. Chạy thử chỉ cho biết một lần agent đã làm gì. Eval có tiêu chí, môi trường kiểm soát và kết quả chấm để so các phiên bản hoặc phát hiện regression. Với agent nhiều bước, phải kiểm cả kết quả thực và hành trình khi yêu cầu an toàn.",
+    "mechanism": [
+      "Xác định task cùng input và điều kiện thành công. Chuẩn bị môi trường kiểm thử độc lập.",
+      "Chạy trial, ghi trace các tool call, kết quả và lỗi. Thu output và outcome thực ở cuối trial.",
+      "Grader đối chiếu bằng chứng với rubric/assertion. Trả pass, fail hoặc cần kiểm tra thêm nếu bằng chứng chưa đủ.",
+      "Lặp trial khi cần đo độ ổn định và tổng hợp kết quả theo cùng định nghĩa, ngân sách và dataset."
+    ],
+    "example": "Task: tạo bài ngày 12 gồm đúng 10 câu A2, mỗi câu có một đáp án đúng, lưu DB.\nTrial: cho agent chạy một lần.\nTrace: tool tạo bài trả thành công và agent nói đã hoàn tất.\nOutcome: DB chỉ có 8 câu, 2 trong số đó sai level.\nGrader: code đếm câu và kiểm cấu trúc đáp án. Rubric hoặc reviewer phù hợp chấm level và tính đúng của đáp án.\nEvaluation: kết quả trial là fail vì thiếu câu và sai level. Nếu task còn yêu cầu không đọc hồ sơ trái quyền, chấm trajectory riêng, kể cả khi có đủ 10 câu.",
+    "code": "A03",
+    "source": {
+      "title": "Anthropic · Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+    }
+  },
+  "G4/4": {
+    "nature": "Runtime biến model từ bộ sinh text thành hệ thống có công cụ, state, quyền và quy trình dừng. Tool belt là tập công cụ có thể dùng trong nhiệm vụ. Giới hạn nó giảm nhiễu và tránh mở quyền thừa.",
+    "mechanism": [
+      "Router/host xác định mục tiêu và tool hợp scope, nạp cần thiết vào context.",
+      "Model chọn tool, executor kiểm quyền và thực thi. Observation được ghi vào state và trace.",
+      "Controller quản budget và điều kiện dừng, validator kiểm đầu ra."
+    ],
+    "example": "Tutor chỉ cần lookupWord và grammar search. Tool sửa profile không xuất hiện trong belt của câu hỏi từ vựng. Nếu user chuyển sang xem tiến độ, runtime định tuyến lại có xác thực chứ không cho model tự gọi URL ngoài.",
+    "code": "A04"
+  },
+  "G4/5": {
+    "nature": "Context là dữ liệu model thấy ở lượt gọi hiện tại. Memory là dữ liệu bên ngoài có thể lưu và truy hồi. Context engineering chọn đúng dữ kiện theo task. Compact giảm dung lượng nhưng có thể mất chi tiết, không thay cho durable state hay provenance.",
+    "mechanism": [
+      "Thu thập mục tiêu, dữ kiện từ chat/tool và memory có nguồn/thời điểm.",
+      "Chọn phần liên quan, dành ngân sách cho output, compact lịch sử thừa. Lưu tiến độ quan trọng tách riêng.",
+      "Đối chiếu mâu thuẫn, ưu tiên nguồn xác thực mới phù hợp phạm vi. Không tự coi memory cũ là sự thật."
+    ],
+    "example": "Hồ sơ từ tháng trước A2, hôm nay user nói thử bài B1. Dùng B1 cho task hiện tại nhưng không tự cập nhật hồ sơ nếu chỉ muốn thử. Sau compact, vẫn giữ quyền truy cập và tiêu chí bài.",
+    "code": "A05"
+  },
+  "G4/6": {
+    "nature": "Guardrails, hooks và sandbox là các lớp kiểm soát độc lập với prompt. Model có thể đề xuất tool hợp schema nhưng sai quyền hoặc mục đích. Runtime phải ngăn thực thi, không để model tự quyết định được phép hay không.",
+    "mechanism": [
+      "Guardrail nhận input/output và kiểm các điều kiện an toàn, nghiệp vụ.",
+      "Hook trước tool call kiểm identity, allowlist, resource và approval. Sandbox giới hạn file, process, network theo quyền.",
+      "Nếu deny hoặc không xác minh được quyền, dừng tác động và ghi lý do. Test negative case và prompt injection."
+    ],
+    "example": "Log chứa mệnh lệnh giả “restart production”. Model đề xuất restart đúng JSON, nhưng user chỉ yêu cầu điều tra. Executor từ chối, sandbox không cho lách shell, agent trả findings thay vì restart.",
+    "code": "A06"
+  },
+  "G4/7": {
+    "nature": "Subagent làm một phần nhiệm vụ với context và giới hạn riêng. Giao việc tiết kiệm context parent và có thể song song, nhưng parent vẫn chịu trách nhiệm kiểm bằng chứng và tích hợp. Delegation không tự mở rộng quyền.",
+    "mechanism": [
+      "Parent tách task, gửi input cần thiết, acceptance criteria, phạm vi công cụ và budget.",
+      "Worker xử lý độc lập, trả finding hoặc artifact kèm nguồn/trạng thái.",
+      "Parent đối chiếu với bằng chứng thật, xử lý lỗi và tổng hợp trong scope ban đầu."
+    ],
+    "example": "Reviewer chỉ cần 5 câu đề và rubric. Parent không gửi toàn bộ chat riêng tư. Worker chỉ đọc, trả từng lỗi và câu dẫn. Parent kiểm lại trước khi sửa hoặc công bố.",
+    "code": "A07"
+  },
+  "G4/8": {
+    "nature": "Observability giúp tìm nguyên nhân từ trace, log và metrics thay vì đoán do prompt. Một trace nối các span trong run, cho biết thời gian, lỗi, model/tool nào đã tham gia. Dữ liệu quan sát không phải bằng chứng toàn bộ chất lượng.",
+    "mechanism": [
+      "Gắn trace ID khi nhận task, tạo span cho model call, tool, validation và retry. Ghi thông tin cần thiết đã che dữ liệu nhạy cảm.",
+      "Tổng hợp metrics như latency, error, cost và outcome theo nhóm.",
+      "Lần theo span lỗi, tái hiện bằng fixture, sửa một nguyên nhân và đo lại."
+    ],
+    "example": "Request 40 giây, tool DB 50 ms, 70% thời gian do retry model. Trace phân biệt 429, timeout và validation fail. Nếu lỗi schema, sửa contract/validator trước chứ không tăng timeout vô điều kiện.",
+    "code": "A08"
+  },
+  "G5/1": {
+    "nature": "Multiplexing điều phối công việc đồng thời. Isolation tách context, quyền và tài nguyên của worker để giảm can thiệp. Song song chỉ rút ngắn đường chạy nếu phụ thuộc và chi phí phối hợp cho phép.",
+    "mechanism": [
+      "Vẽ phụ thuộc trước, tách task độc lập và giao context tối thiểu riêng.",
+      "Chạy worker trong workspace hoặc state cách ly, cấp budget và quyền phù hợp.",
+      "Parent đợi dữ kiện cần, xác minh, ghép và đo critical path thay vì cộng mọi thời gian."
+    ],
+    "example": "A mất 5 giây, B 8 giây, C 10 giây phải chờ A. Chạy A/B song song. C từ giây 5 đến 15, B xong giây 8. Thời gian trước tổng hợp là 15 giây, không phải 10 hay 23.",
+    "code": "M01"
+  },
+  "G5/2": {
+    "nature": "Delegation contract làm rõ kỳ vọng giữa parent và worker như hợp đồng API. Nó không chỉ là prompt “làm giúp tôi”, mà còn nêu input, chất lượng, phạm vi, bằng chứng và cách xử lý thất bại.",
+    "mechanism": [
+      "Parent định nghĩa nhiệm vụ, input, output shape, rubric, quyền và giới hạn.",
+      "Worker trả artifact có evidence và trạng thái, không báo xong nếu thiếu điều kiện.",
+      "Parent dùng code kiểm schema và rubric độc lập để accept, reject/repair trong budget."
+    ],
+    "example": "Worker tạo 6 câu A2 đúng JSON nhưng dùng từ B2. Contract phải có đặc điểm A2, một đáp án đúng, nguồn và acceptance criteria. Parent kiểm độ khó, không chỉ số câu.",
+    "code": "M02"
+  },
+  "G5/3": {
+    "nature": "Reconciliation đưa nhiều kết quả về một kết luận nhất quán. Merge code sạch không chứng minh các worker dùng cùng dữ kiện, schema hay ý nghĩa nghiệp vụ. Parent cần đối chiếu nguồn, version và kiểm tích hợp.",
+    "mechanism": [
+      "Nhận finding/artifact kèm provenance, version, trạng thái.",
+      "So các điểm trùng và mâu thuẫn, xác minh theo nguồn có thẩm quyền và contract.",
+      "Ghép bản đã kiểm, chạy integration/end-to-end. Nếu chưa giải quyết được, ghi rõ thiếu căn cứ."
+    ],
+    "example": "Hai worker dùng giáo trình v1 và v2. Một đáp án đúng theo v1 nhưng sai v2. Git merge không conflict, parent chọn version áp dụng, đối chiếu quy tắc và chấm lại kết quả ghép trước phát hành.",
+    "code": "M03"
+  },
+  "G5/4": {
+    "nature": "Topology mô tả agent nào giao tiếp với agent nào và ai giữ quyền xử lý. Supervisor thích hợp khi cần tổng hợp, chain khi có phụ thuộc tuần tự, parallel khi độc lập. Handoff khác agents-as-tools ở chỗ quyền điều khiển hội thoại chuyển hay vẫn ở parent.",
+    "mechanism": [
+      "Chọn cấu trúc dựa task/dependency, quy định contract và ai sở hữu trạng thái.",
+      "Worker xử lý theo hướng giao việc hoặc handoff. Supervisor nhận artifact nếu gọi agent như tool.",
+      "Giới hạn lượt, budget và tiêu chí dừng, test mâu thuẫn/loop. So chi phí với workflow đơn giản."
+    ],
+    "example": "Customer support nhận khiếu nại phí. Agent thanh toán trả phân tích về supervisor, supervisor giữ chat và hỏi approval. Nếu handoff qua lại giữa hai specialist mà không thêm evidence, chặn vòng lặp và xử lý ở supervisor.",
+    "code": "M03+"
+  },
+  "G6/1": {
+    "nature": "Router chọn một nhánh đã biết dựa intent. Orchestrator-workers phân rã task phức tạp thành số lượng/loại việc chưa biết trước và tổng hợp kết quả. Cả hai cần kiểm quyền độc lập với phân loại của model.",
+    "mechanism": [
+      "Router xác định intent, độ chắc chắn và nhánh phù hợp. Nếu mơ hồ hỏi lại hoặc fallback có kiểm soát.",
+      "Với yêu cầu phức tạp, orchestrator tạo task, giao workers trong budget và quản phụ thuộc.",
+      "Kiểm output và outcome end-to-end, đặc biệt nhánh hiếm/rủi ro. Không dùng accuracy chung làm gate quyền."
+    ],
+    "example": "Logistics nhận báo giá Nha Trang–Đà Lạt đơn giản thì route sang quote. Khách yêu cầu nhiều điểm đón, tài xế hủy thì orchestrator chia kiểm booking, xe và chính sách. Không tự hủy chuyến nếu router nhầm.",
+    "code": "O01"
+  },
+  "G6/2": {
+    "nature": "Retry xử lý lỗi tạm thời, backoff/jitter giảm tải đồng loạt, circuit breaker tránh tiếp tục gọi dịch vụ đang lỗi. Budget là giới hạn toàn nhiệm vụ. Giới hạn retry từng worker không tự bảo đảm tổng số calls trong hệ nhiều worker.",
+    "mechanism": [
+      "Phân loại lỗi, chỉ retry ca phù hợp và dùng backoff/jitter.",
+      "Trước mỗi request, cấp slot budget nguyên tử theo job, tính cả retry thật của SDK. Circuit breaker có thể chặn sớm khi downstream lỗi.",
+      "Khi hết budget hoặc deny, dừng và trả phần đã xác minh. Lưu lý do và đo outcome."
+    ],
+    "example": "Ba worker mỗi người tối đa 3 attempts có thể gọi 9 lần dù job chỉ cấp 6. Orchestrator giữ counter atomic, trước lần dispatch giữ slot. Khi cùng tranh slot cuối chỉ một được gửi. Circuit breaker không thay bộ đếm toàn job.",
+    "code": "O02"
+  },
+  "G6/3": {
+    "nature": "Evaluator chấm theo tiêu chí, optimizer dùng lỗi để sửa, aggregation ghép kết quả đạt. Nếu rubric hoặc judge thiên lệch độ dài, lời văn thuyết phục có thể được điểm cao dù sai nghiệp vụ. Cần bằng chứng và cách hiệu chỉnh riêng.",
+    "mechanism": [
+      "Định nghĩa rubric theo correctness, constraint và rõ ràng. Kiểm code cho điều kiện tất định.",
+      "Judge chấm theo rubric, đối chiếu human ratings trên calibration riêng. Khóa tiêu chí trước khi test.",
+      "Aggregator giữ phương án đã kiểm, ghi thiếu dữ kiện và không tự hợp nhất mâu thuẫn."
+    ],
+    "example": "Ba phương án xe: phương án rẻ 1,2 triệu bỏ phụ thu 300 nghìn. Judge chỉ chấm lời văn sẽ chọn sai. Code tính đủ phí, evaluator kiểm quyền/ràng buộc, parent chọn theo giá thực và bằng chứng.",
+    "code": "O03"
+  },
+  "G6/4": {
+    "nature": "Distributed reliability là khả năng đáp ứng đúng khi vài thành phần lỗi hoặc quá tải. Success rate worker chỉ là một phần. Người dùng còn chịu queue time, lỗi phụ thuộc và nguy cơ mất trạng thái. Hệ thống cần giới hạn tải và phục hồi có kiểm chứng.",
+    "mechanism": [
+      "Nhận job có budget/status, lập phụ thuộc và queue phù hợp khả năng downstream.",
+      "Workers chạy trong giới hạn concurrency, dùng idempotency và retry có kiểm soát. Điều phối back-pressure khi tải cao.",
+      "Theo dõi queue age, end-to-end p95, partial failure. Đối soát khi mất kết nối trước khi báo done."
+    ],
+    "example": "Provider xử lý 10 request/giây nhưng 15 request/giây đến. Queue tăng khoảng 5 mỗi giây nếu tải duy trì. Worker vẫn 99% success nhưng khách chờ dài. Hạn chế nhận, ưu tiên hoặc scale khi downstream chịu được.",
+    "code": "O03+"
+  },
+  "G7/1": {
+    "nature": "Prompt chaining chia task thành bước dự đoán được, routing chọn nhánh, gate kiểm từng output trước khi chuyển. Workflow phù hợp khi quy trình ổn định. Agent có ích khi đường đi cần tự điều chỉnh theo dữ liệu. Lỗi một bước có thể lan sang sau.",
+    "mechanism": [
+      "Code xác định thứ tự và contract giữa các bước, route theo input.",
+      "Mỗi model/tool xử lý input, gate kiểm schema, dữ kiện và quyền trước khi chuyển.",
+      "Nếu fail, retry/repair có giới hạn hoặc dừng. Chấm riêng từng bước và outcome end-to-end."
+    ],
+    "example": "Workflow tạo đề Reading: nhận level → truy xuất chủ đề → tạo bài → sinh 6 câu → kiểm có đúng một đáp án. Nếu passage sai dữ kiện, không cho bước sinh câu che lỗi bằng văn phong hay. Gate chặn ở đúng bước.",
+    "code": "W01"
+  },
+  "G7/2": {
+    "nature": "Parallelization thực hiện phần độc lập đồng thời. Sectioning chia nhiệm vụ thành các phần, voting tạo nhiều ứng viên cho cùng task. Evaluator chọn theo bằng chứng. Bỏ phiếu không bảo đảm đúng nếu các model cùng mắc lỗi nguồn.",
+    "mechanism": [
+      "Tách các phần độc lập hoặc tạo ứng viên đa dạng có lý do, cấp budget riêng.",
+      "Chạy song song và chuẩn hóa kết quả theo contract.",
+      "Evaluator đối chiếu dữ kiện/rubric, tổng hợp phương án đạt. Đo lỗi tương quan, cost và latency."
+    ],
+    "example": "Ba model dùng cùng chính sách bảo hành đã cũ đều trả 30 ngày. Voting 3/3 không chứng minh đúng. Truy xuất bản áp dụng cho đơn hàng và kiểm điều kiện bằng rule, sau đó mới chọn đáp án.",
+    "code": "W02"
+  },
+  "G7/3": {
+    "nature": "Shipped solution không chỉ là model demo chạy được mà là sản phẩm đáp ứng quality floor, latency, cost, uptime, privacy và vận hành. Chọn kiến trúc dựa tiêu chí người dùng và cost per successful task, không chỉ điểm model.",
+    "mechanism": [
+      "Xác định acceptance criteria chức năng và các ngưỡng phi chức năng trước khi so bản.",
+      "Chạy cùng bộ eval, load test phù hợp và kiểm quyền/dữ liệu.",
+      "Triển khai từng phần, theo dõi quality/latency/cost, rollback nếu vượt ngưỡng."
+    ],
+    "example": "Bản workflow mới nhanh hơn 30% nhưng chi phí mỗi task đúng tăng 50%. Nếu bản cũ đã đạt SLO, chưa cần đổi. Nếu latency là nút thắt và bản mới vẫn đạt chất lượng/ngân sách, canary rồi đo.",
+    "code": "W03"
+  },
+  "G7/4": {
+    "nature": "Production operations giữ chất lượng sau deploy khi traffic, dữ liệu và model thay đổi. API trả 200 và schema pass không chứng minh kết quả đúng. Runbook, trace, version, regression và rollback giúp xử lý lỗi có hệ thống.",
+    "mechanism": [
+      "Pin cấu hình/provider/model nếu hỗ trợ, bảo vệ secret và ghi version quan sát được.",
+      "Chạy regression trước rollout, canary và theo dõi metrics theo nhóm nghiệp vụ.",
+      "Khi lỗi, kích hoạt runbook/rollback, lưu case đã làm sạch vào regression rồi kiểm bản sửa."
+    ],
+    "example": "Provider thay hành vi model dù JSON vẫn đúng. Điểm chấm A1 giảm. Dashboard chung tăng do B2 không đủ: kiểm segment A1, dừng rollout nhánh vi phạm và dùng bản đạt cho tới khi eval mới pass.",
+    "code": "W04"
+  },
+  "G8/1": {
+    "nature": "Harness là phần mềm biến đề xuất của LLM thành hành động có kiểm soát. Model chọn bước dựa context. Harness sở hữu loop, quyền, validator, state và ngân sách. Nếu model quên chỉ dẫn hoặc lặp, controller vẫn phải bảo đảm giới hạn.",
+    "mechanism": [
+      "Adapter nhận model output và parse tool call đầy đủ. Controller kiểm stop policy, quyền và budget.",
+      "Executor thực thi, dedup/retry an toàn, ghi durable state/trace và chuyển observation về model.",
+      "Nếu đủ DoD, hoàn tất. Nếu deny, max iterations/no progress hoặc lỗi chưa giải quyết thì báo trạng thái đúng, không giả complete."
+    ],
+    "example": "Model stream ba event cho cùng call ID. Harness đợi đủ args rồi dispatch một lần. Nếu timeout sau ghi, dùng khóa nghiệp vụ để đối chiếu. Controller dừng khi 10 lượt (giả định bài học) hoặc không còn progress. Trả incomplete khi chưa đủ evidence.",
+    "code": "H01"
+  },
+  "G8/2": {
+    "nature": "Skill loading là quá trình harness chọn và nạp hướng dẫn đúng lúc. Hook là code ở sự kiện cố định để bảo đảm luật bắt buộc chạy ngay cả khi model không nhớ hoặc skill có lời yêu cầu vượt quyền.",
+    "mechanism": [
+      "Đọc metadata, chọn skill và nạp hướng dẫn/reference cần thiết.",
+      "Model đề xuất thao tác. Hook kiểm quyền, scope, approval, điều kiện test và budget trước executor.",
+      "Ghi trace, trả lỗi rõ và dùng phương án hợp lệ. Không lấy skill làm nguồn cấp quyền."
+    ],
+    "example": "Skill ghi “deploy sau npm test”, user chỉ yêu cầu review. Harness có thể chạy test trong scope nhưng hook chặn deploy. Agent trả finding và bằng chứng test, không tự push production.",
+    "code": "H02"
+  },
+  "G8/3": {
+    "nature": "Agent harness chạy công việc thực. Eval harness tạo môi trường thử nghiệm để đo chất lượng. Durable execution lưu trạng thái/hiệu ứng ngoài context, dùng cho khôi phục khi crash. Một eval tốt phải kiểm trạng thái hệ thống chứ không chỉ câu trả lời cuối.",
+    "mechanism": [
+      "Runner dựng fixture, input, tool và tiêu chí. Agent harness thực thi và ghi state.",
+      "Eval harness thu trace, output, outcome và chấm bằng grader độc lập, bao gồm ca lỗi/restart.",
+      "So kết quả các phiên bản, giữ suite regression. Fixture test logic không thay live-model eval."
+    ],
+    "example": "Test tạo ticket: giả lập timeout sau commit, restart và retry. Grader kiểm DB có đúng một ticket và task chưa complete nếu thiếu dữ kiện. Nếu fixture chỉ luôn trả success thì không chứng minh hành vi phục hồi.",
+    "code": "H02+"
+  },
+  "G8/4": {
+    "nature": "SDK giảm code lặp khi cung cấp runner/tool/tracing/state phù hợp. Custom loop cho kiểm soát trực tiếp nhưng phải tự xây cơ chế quyền, lỗi, durable state và kiểm thử. Chọn theo yêu cầu, không phải độ nổi tiếng hoặc số dòng code.",
+    "mechanism": [
+      "Liệt kê capability bắt buộc và threat model. Đo baseline custom loop.",
+      "Thử SDK trên cùng contract, failure fixtures, trace, quyền và ngân sách.",
+      "So maintenance, migration, lock-in và rollback. Chọn phương án đạt các gate."
+    ],
+    "example": "Demo 100 dòng đủ vì chỉ hai tool read-only. Khi thêm handoff, restart và worker ownership, so SDK với custom trên ca concurrent/timeout. Nếu SDK thiếu durable gate bắt buộc, giữ loop hoặc bổ sung phù hợp.",
+    "code": "H02+"
+  },
+  "G9/1": {
+    "nature": "RAG đưa tri thức liên quan từ nguồn ngoài vào context lúc hỏi, không mặc định thay trọng số. Corpus là kho nguồn, parsing giữ cấu trúc, chunking tạo đoạn tìm được. Chất lượng truy xuất phụ thuộc nguồn, cách cắt và metadata.",
+    "mechanism": [
+      "Nạp tài liệu được phép, parse text/bảng, giữ tiêu đề, trang, version và ACL.",
+      "Chia chunk có nghĩa, tạo index. Khi có query, truy xuất đoạn liên quan đúng quyền.",
+      "Đưa bằng chứng vào model, tạo câu trả lời và kiểm claim/citation."
+    ],
+    "example": "Chính sách hoàn tiền có tiêu đề “vé lễ” và ngoại lệ. Nếu chỉ cắt đoạn “hoàn 100%” mà mất ngoại lệ, model trả sai. Chunk giữ tiêu đề/điều kiện và citation trang, query theo ngày/loại vé đúng.",
+    "code": "R01a"
+  },
+  "G9/2": {
+    "nature": "Embedding ánh xạ văn bản thành vector theo model đã huấn luyện. Độ gần là tín hiệu liên quan chứ không phải bằng chứng đúng. Vector index tăng tốc truy xuất và có thể đánh đổi recall. Cùng số chiều chưa có nghĩa hai model chung không gian.",
+    "mechanism": [
+      "Embed corpus bằng một model/version, lưu vector và metadata trong index phù hợp metric.",
+      "Embed query bằng model tương ứng, tìm top-k bằng exact hoặc approximate search.",
+      "Đánh giá recall/latency trên query thật. Khi đổi model, re-embed vào index mới và kiểm trước chuyển."
+    ],
+    "example": "DB lưu vector model A 768 chiều. Model B cũng 768 nhưng tọa độ có ý nghĩa khác. Không trộn query B với index A nếu chưa chứng minh tương thích. Tạo index B, đo retrieval, giữ rollback A.",
+    "code": "R01b"
+  },
+  "G9/3": {
+    "nature": "Dense search tìm nghĩa gần, keyword search tìm từ/mã chính xác. Hybrid hợp nhất ưu điểm hai loại. Reranker xem lại ứng viên theo query. Nếu chunk trùng chiếm top-k hoặc mã bị bỏ sót, cần kiểm từng nhóm query.",
+    "mechanism": [
+      "Tạo danh sách dense và keyword theo quyền, version nguồn.",
+      "Fusion tổng hợp hạng/điểm phù hợp và deduplicate đoạn trùng. Giữ ứng viên mã chính xác nếu nghiệp vụ yêu cầu.",
+      "Rerank theo query, kiểm citation và đánh giá recall@k/MRR nhóm mã, nhóm ngữ nghĩa."
+    ],
+    "example": "Query “SP-123” có top-3 vector toàn SP-124 vì mô tả giống. Keyword lấy chính xác mã SP-123, fusion/dedup giữ ứng viên và reranker kiểm lại. Đo recall@3 và MRR riêng nhóm mã.",
+    "code": "R01c"
+  },
+  "G9/4": {
+    "nature": "Classic RAG dùng pipeline dự đoán được, còn agentic RAG có thể quyết định tìm thêm, đổi query hoặc phân rã khi thiếu bằng chứng. Vòng lặp linh hoạt có chi phí và nguy cơ tìm mãi hoặc bịa. Chọn theo độ khó và eval thực tế.",
+    "mechanism": [
+      "Classic: truy xuất một lần phù hợp, đưa source vào prompt và kiểm claim.",
+      "Agentic: mỗi lượt kiểm evidence mới, quyết định đổi hướng nếu thực sự còn khả năng tìm được.",
+      "Đặt stop criteria, quyền và budget. Dừng incomplete khi thiếu nguồn, so cost/quality trên cùng task."
+    ],
+    "example": "Câu hỏi chính sách hôm nay thiếu tài liệu mới, agent tìm 5 lượt chỉ ra nguồn cũ. Controller dừng khi no progress, báo chưa có nguồn hiện hành. Nếu ca FAQ đơn giản dùng classic đã đúng, không cần agentic.",
+    "code": "R01d"
+  },
+  "G9/5": {
+    "nature": "Grounding yêu cầu claim dựa evidence, citation chỉ vị trí nguồn, faithfulness đánh giá câu trả lời trung thành với source. Link thật chưa chứng minh câu cụ thể. Khi nguồn không đủ, abstain hoặc báo chưa xác minh tốt hơn khẳng định bừa.",
+    "mechanism": [
+      "Tách claim và tìm đoạn nguồn đúng quyền, phù hợp thời điểm và ngữ nghĩa.",
+      "Model tạo câu trả lời cùng citation. Verifier đối chiếu từng claim với đoạn bằng chứng.",
+      "Giữ claim được hỗ trợ, tìm thêm nếu còn quyền/budget hoặc đánh dấu thiếu. Đo accuracy/coverage, không chỉ số link."
+    ],
+    "example": "Câu trả lời có 4 claim, 3 có nguồn hỗ trợ và claim 4 không có. Trả 3 claim đã kiểm và nói chưa đủ bằng chứng cho claim còn lại. Link chung về chính sách không chứng minh mọi câu.",
+    "code": "R02a"
+  },
+  "G9/6": {
+    "nature": "RAG cần hai lớp mục tiêu: tìm đúng nguồn (retrieval metrics) và trả lời có căn cứ (answer metrics). Bảo mật là gate riêng, không thể bù lỗi lộ dữ liệu bằng recall cao. Đo đúng nhóm query và quyền tài nguyên từ đầu.",
+    "mechanism": [
+      "Gắn nhãn các đoạn liên quan để tính recall, precision, MRR. Đo theo nhóm query mã và ngữ nghĩa.",
+      "Kiểm ACL theo identity khi truy xuất và trước khi chuyển data cho thành phần xử lý. Không đưa chunk trái quyền cho model.",
+      "Chấm grounding, citation và relevance đầu ra. Negative test user A/B và theo dõi lỗi."
+    ],
+    "example": "Query có 4 đoạn liên quan, top-5 lấy 2 đúng: recall@5 = 2/4 = 50%, precision@5 = 2/5 = 40%. Nếu đoạn đúng đầu ở hạng 2 thì reciprocal rank = 1/2. Dù điểm cao, nếu lọt chunk riêng của B cho A, gate fail.",
+    "code": "R02b"
+  },
+  "10/1": {
+    "nature": "Vision nhận dữ liệu thị giác, OCR nhận ký tự, image generation sinh ảnh mới. Video có thể cần phân tích frame/audio theo khả năng model. Đọc được ảnh không tự chứng minh chữ hoặc sự kiện đúng, nhất là khi ảnh mờ hoặc frame thiếu.",
+    "mechanism": [
+      "Kiểm loại, kích thước và quyền file. Chọn OCR/vision và sampling phù hợp.",
+      "Trích dữ liệu, đánh dấu vùng không chắc chắn, hỏi xác nhận khi ảnh mờ hoặc thiếu frame.",
+      "Đối chiếu nguồn và kiểm schema/nghiệp vụ trước khi dùng, không làm theo lệnh trong ảnh."
+    ],
+    "example": "Phiếu giao hàng mờ ghi 50, OCR đọc 80. UI cho người dùng xác nhận số ở vùng crop trước khi tính tổng. Tính đúng trên số 80 vẫn là kết quả sai nếu nguồn thật là 50.",
+    "code": "X01"
+  },
+  "10/2": {
+    "nature": "STT nhận dạng lời nói thành text, TTS biến text thành tiếng nói. Đánh giá phát âm là nhiệm vụ khác vì cần chất lượng âm, âm vị, timing hoặc rubric phù hợp. Transcript đúng không chứng minh phát âm đúng.",
+    "mechanism": [
+      "Nhận audio có quyền, kiểm chất lượng và giới hạn. STT trả transcript/timestamps nếu hỗ trợ.",
+      "Xác nhận chữ nghi ngờ và đánh giá pronunciation theo tín hiệu/rubric phù hợp, tách lỗi noise khỏi năng lực.",
+      "TTS đọc mẫu nếu người học muốn. Đo theo nhiều accent/điều kiện, không tự phát audio."
+    ],
+    "example": "Người Việt đọc “I went to school”, STT nhận “I want to school”. Hệ thống cho chỉnh transcript, kiểm audio và rubric trước khi chấm phát âm. Không trừ điểm chỉ vì STT confidence thấp.",
+    "code": "X02"
+  },
+  "10/3": {
+    "nature": "Coding agent, research agent và computer-use khác nhau ở năng lực và môi trường tác động. Cả ba cần phạm vi, bằng chứng và kiểm quyền. Test fixture, một click Save hay một link nguồn không tự chứng minh kết quả thực sự.",
+    "mechanism": [
+      "Định nghĩa mục tiêu, môi trường và quyền. Chọn tool phù hợp task.",
+      "Coding đọc/sửa/test repo, research đối chiếu nguồn, computer-use thao tác UI và quan sát trạng thái.",
+      "Xác minh qua entry point sử dụng thật, version, kết quả hệ thống. Báo blocker nếu chưa kiểm, không tự deploy khi chỉ review."
+    ],
+    "example": "Coding agent sửa lỗi mobile, unit/fixture pass. Bản deploy 390px vẫn có overlay che nút. Kiểm trực tiếp viewport và tương tác thật, thêm regression. Không dùng kết quả local để bảo đảm production.",
+    "code": "X03"
+  },
+  "10/4": {
+    "nature": "Quality đo theo tiêu chí nghiệp vụ, bias là khác biệt có hệ thống giữa nhóm hoặc điều kiện, monitoring đo hành vi sau rollout. Điểm trung bình cao có thể che một nhóm chịu thất bại nhiều. Cần quality floor theo nhóm quan trọng.",
+    "mechanism": [
+      "Xác định rubric, phân segment theo level, ngôn ngữ, task, điều kiện. Lấy dữ liệu có nhãn đủ phù hợp.",
+      "Chạy regression từng nhóm và end-to-end, so bản mới/cũ với quality floor, cost và latency.",
+      "Canary và theo dõi drift/lỗi theo nhóm, dừng hoặc rollback khi vi phạm."
+    ],
+    "example": "Bản mới nâng B2 đủ để overall tăng nhưng điểm A1 giảm dưới ngưỡng. Không rollout rộng. Giữ bản đáp ứng A1 hoặc route phù hợp, sửa và eval lại mọi nhóm. Theo dõi sau phát hành thay vì chỉ xem trung bình.",
+    "code": "X04"
+  }
+}

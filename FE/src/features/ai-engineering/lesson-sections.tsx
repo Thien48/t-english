@@ -3,6 +3,7 @@
 import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, List } from "lucide-react";
 import styles from "./guide.module.css";
+import { groupLessonParts } from "./lesson-navigation";
 
 export type LessonPart = { id: string; label: string; body: ReactNode };
 const changeEvent = "ai-lesson-section-change";
@@ -22,7 +23,9 @@ function isOrdinaryClick(event: MouseEvent) {
   return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
-export function LessonSections({ parts }: { parts: LessonPart[] }) {
+export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) {
+  const groups=groupLessonParts(sourceParts);
+  const parts=groups.flatMap(group=>group.parts);
   const hash = useSyncExternalStore(subscribe, getHash, serverHash);
   const index = Math.max(0, parts.findIndex(part => part.id === hash));
   const selected = parts[index];
@@ -30,11 +33,11 @@ export function LessonSections({ parts }: { parts: LessonPart[] }) {
 
   // An existing bookmarked section opens that section and keeps its menu in reach.
   useEffect(() => {
-    if (parts.some(part => part.id === getHash())) {
+    if (sourceParts.some(part => part.id === getHash())) {
       const frame = requestAnimationFrame(() => menu.current?.scrollIntoView({ block: "start", behavior: "instant" }));
       return () => cancelAnimationFrame(frame);
     }
-  }, [parts]);
+  }, [sourceParts]);
 
   function select(event: MouseEvent<HTMLAnchorElement>, id: string, fromFooter = false) {
     if (!isOrdinaryClick(event)) return;
@@ -75,13 +78,18 @@ export function LessonSections({ parts }: { parts: LessonPart[] }) {
         <span><List size={18} aria-hidden /> <strong>Nội dung bài học</strong></span>
         <span className={styles.sectionCount} aria-live="polite">Phần {index + 1}/{parts.length}</span>
       </div>
-      <div className={styles.sectionChips}>
-        {parts.map(part => <a key={part.id} href={"#" + part.id}
-          aria-current={part.id === selected.id ? "location" : undefined}
-          aria-controls={"lesson-panel-" + part.id}
-          onClick={event => select(event, part.id)}>
-          <span>{part.label}</span>{part.id === selected.id && <Check size={15} aria-hidden />}
-        </a>)}
+      <div className={styles.sectionGroups}>
+        {groups.map(group=><div key={group.id} className={styles.sectionGroup} data-lesson-group={group.id}>
+          <span id={"lesson-group-"+group.id} className={styles.sectionGroupLabel}>{group.label}</span>
+          <div className={styles.sectionChips} role="group" aria-labelledby={"lesson-group-"+group.id}>
+            {group.parts.map(part => <a key={part.id} href={"#" + part.id}
+              aria-current={part.id === selected.id ? "location" : undefined}
+              aria-controls={"lesson-panel-" + part.id}
+              onClick={event => select(event, part.id)}>
+              <span>{part.label}</span>{part.id === selected.id && <Check size={15} aria-hidden />}
+            </a>)}
+          </div>
+        </div>)}
       </div>
       <div className={styles.sectionTrack} aria-hidden><span style={{transform: "scaleX(" + ((index + 1) / parts.length) + ")"}} /></div>
     </nav>

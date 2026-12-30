@@ -18,6 +18,7 @@ import capitalization from "./capitalization-study.json";
 import { AnthropicLesson, AnthropicAudit, hasAnthropicAddition } from "./anthropic-review";
 import { AnthropicComparison } from "./anthropic-comparison";
 import { LessonSections, type LessonPart } from "./lesson-sections";
+import { TheoryLesson } from "./theory-lesson";
 import { CopyExample } from "./copy-example";
 import { getLessonTerms, TechnicalText, TechnicalParagraphs } from "./technical-text";
 import { ConceptGlossary } from "./concept-glossary";
@@ -99,9 +100,10 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
     { id: "ai-theory", label: "Lý thuyết", body: (<section id="ai-theory" className={styles.chapter}>
         <p className={styles.kicker}>02 · Hiểu bản chất</p>
         <h3>Lý thuyết</h3>
-        <ReadingParagraphs {...termContext} text={beginner.explanation} attentionNote={code === "F01" ? "Attention (cơ chế chú ý)" : undefined} />
-        <ConceptGlossary moduleId={moduleId} topic={topic} />
-        {code === "F01" && <BankExamples />}
+        <TheoryLesson moduleId={moduleId} topic={topic}
+          terms={<ReadingParagraphs {...termContext} text={beginner.explanation} attentionNote={code === "F01" ? "Attention (cơ chế chú ý)" : undefined} />}
+          glossary={<ConceptGlossary moduleId={moduleId} topic={topic} />}
+          exampleExtra={code === "F01" ? <BankExamples /> : undefined} />
         <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs {...termContext} text={theory} /><ReadingParagraphs {...termContext} text={detailed.concept} attentionNote={code === "F01" ? "Attention giúp một token sử dụng ngữ cảnh" : undefined} /></details>
       </section>) },
     ...(moduleId === "G8" && topic === 1 ? [{ id: "ai-stop-policy", label: "Stop policy", body: <StopPolicyLesson terms={getLessonTerms(moduleId,topic)} /> }] : []),

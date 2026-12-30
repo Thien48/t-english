@@ -1,0 +1,40 @@
+import { ExternalLink } from "lucide-react";
+import { TechnicalParagraphs, TechnicalText } from "./technical-text";
+import type { ReactNode } from "react";
+import theory from "./theory-lessons.json";
+import styles from "./guide.module.css";
+
+type Lesson = { code:string; nature:string; mechanism:string[]; example:string; source?:{title:string;url:string} };
+const lessons: Record<string,Lesson> = theory;
+
+// Four short, linked blocks. Deeper material and source-grounded term popovers
+// remain separate; the first-pass reading never relies on the popover alone.
+export function TheoryLesson({moduleId,topic,terms,glossary,exampleExtra}:{
+  moduleId:string;topic:number;terms:ReactNode;glossary:ReactNode;exampleExtra?:ReactNode;
+}) {
+  const lesson=lessons[`${moduleId}/${topic}`];
+  return <div className={styles.theoryLesson} data-theory-lesson={`${moduleId}/${topic}`}>
+    <section className={styles.theoryBlock} data-theory-part="nature">
+      <h4>Bản chất · Là gì và tại sao cần?</h4>
+      <TechnicalParagraphs className={styles.prose} text={lesson.nature}/>
+    </section>
+    <section className={styles.theoryBlock} data-theory-part="terms">
+      <h4>Thuật ngữ · Hiểu các thành phần</h4>
+      {terms}
+    </section>
+    <section className={styles.theoryBlock} data-theory-part="mechanism">
+      <h4>Cơ chế · Các thành phần phối hợp ra sao?</h4>
+      <ol className={styles.answerSteps}>{lesson.mechanism.map((step,index)=>
+        <li key={index}><span aria-hidden="true" className={styles.answerStepNumber}>{index+1}</span><p><TechnicalText text={step}/></p></li>
+      )}</ol>
+    </section>
+    <section className={styles.theoryBlock} data-theory-part="example">
+      <h4>Ví dụ xuyên suốt</h4>
+      <p className={styles.caseNote}>Tình huống minh họa, không phải số đo production.</p>
+      <TechnicalParagraphs className={styles.prose} text={lesson.example}/>
+      {exampleExtra}
+    </section>
+    {glossary}
+    {lesson.source && <a className={styles.textLink} href={lesson.source.url} target="_blank" rel="noreferrer">{lesson.source.title} <ExternalLink size={15} aria-hidden="true"/></a>}
+  </div>;
+}

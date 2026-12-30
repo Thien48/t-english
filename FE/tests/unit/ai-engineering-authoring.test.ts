@@ -5,6 +5,7 @@ import content from "@/features/ai-engineering/content.json";
 import deep from "@/features/ai-engineering/deep-content.json";
 import beginner from "@/features/ai-engineering/beginner-content.json";
 import worked from "@/features/ai-engineering/worked-challenges.json";
+import theoryLessons from "@/features/ai-engineering/theory-lessons.json";
 import ladder from "@/features/ai-engineering/question-ladders.json";
 import best from "@/features/ai-engineering/best-practices.json";
 import glossary from "@/features/ai-engineering/concept-glossary.json";
@@ -22,6 +23,7 @@ const passages: string[] = [
   ...content.sections.flatMap(s => [s.desc, s.gate, ...s.cards.flatMap(c => c.slice(2))]),
   ...Object.values(deep).flatMap(xs => xs.flatMap(x => [x.concept, x.check, ...x.steps])),
   ...Object.values(beginner).flatMap(xs => xs.flatMap(x => [x.explanation, x.walkthrough, x.answer])),
+  ...Object.values(theoryLessons).flatMap(x => [x.nature, ...x.mechanism, x.example]),
   ...Object.values(worked).flatMap(x => [x.scenario,x.question,x.hint,x.risk,...x.steps,x.check,x.advanced,x.transfer.question,x.transfer.answer]),
   ...Object.values(ladder).flatMap(xs => xs.flatMap(x => [x.scenario, ...x.questions.map(q => q.answer)])),
   ...best.cards.flatMap(x => [x.action, x.why, x.example, x.check]), ...best.sources.map(x => x.note),

@@ -361,3 +361,22 @@
 .transferAnswer { border-top: 1px solid var(--line); min-width: 0; padding-top: var(--space-2); }
 .transferAnswer > summary { min-height: 44px; padding-block: 11px; cursor: pointer; color: var(--accent); font-weight: var(--weight-strong); line-height: 1.45; }
 .transferAnswer[open] > summary { margin-bottom: var(--space-2); }
+
+/* Theory is a short teaching sequence, not a glossary-only list. */
+.theoryLesson { display:grid; min-width:0; gap:var(--space-6); }
+.theoryBlock { display:grid; gap:var(--space-3); min-width:0; }
+.theoryBlock + .theoryBlock { border-top:1px solid var(--line); padding-top:var(--space-4); }
+.theoryBlock h4 { margin:0; color:var(--accent); font-size:1rem; line-height:1.45; font-weight:var(--weight-strong); text-wrap:balance; }
+.theoryBlock p { max-width:72ch; line-height:1.75; }
+.theoryBlock .answerSteps { max-width:78ch; }
+.sectionGroups { display:grid; gap:var(--space-3); min-width:0; }
+.sectionGroup { display:grid; grid-template-columns:132px minmax(0,1fr); align-items:start; gap:8px; min-width:0; }
+.sectionGroup + .sectionGroup { border-top:1px solid var(--line); padding-top:var(--space-2); }
+.sectionGroupLabel { color:var(--muted); font-weight:var(--weight-strong); font-size:var(--text-secondary); line-height:1.4; align-self:center; }
+.sectionGroup .sectionChips { grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr)); }
+@media (max-width: 700px) {
+  .sectionGroup { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .sectionGroup .sectionChips { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .sectionGroup .sectionChips a:only-child { grid-column:1/-1; }
+}
+@media (max-width:350px) { .sectionGroup .sectionChips { grid-template-columns:repeat(2,minmax(0,1fr)); } }

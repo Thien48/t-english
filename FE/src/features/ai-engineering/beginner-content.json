@@ -274,7 +274,7 @@
     {
       "code": "A03",
       "scenario": "Agent nói “Tôi đã tạo 5 câu hỏi đúng”. Làm sao biết nó làm thật và làm tốt?",
-      "explanation": "Evaluation hay eval là đánh giá có tiêu chí. Task là yêu cầu kèm điều kiện đạt.\nTrial là một lần chạy.\nGrader là người hoặc chương trình chấm.\nTrace là nhật ký đường đi.\nOutcome là kết quả thật trong hệ thống. Model tự tuyên bố thành công không phải là outcome.",
+      "explanation": "Evaluation (eval) là chạy và chấm nhiệm vụ theo tiêu chí định trước.\nTask là nhiệm vụ kiểm thử có đầu vào và tiêu chí thành công.\nTrial là một lần thực hiện task trong môi trường kiểm thử.\nTrace là bản ghi quá trình thực thi quan sát được, gồm tool call, kết quả, output và lỗi nếu có.\nOutcome là kết quả thực tế trong môi trường cuối trial (ví dụ bản ghi DB, file đã tạo hoặc trạng thái hệ thống), được xác minh bằng bằng chứng phù hợp.\nGrader là logic hoặc người chấm, dùng assertion, rubric và bằng chứng để đánh giá từng khía cạnh của trial.\nTrace trả lời agent đã làm gì. Outcome trả lời hệ thống thực sự đạt điều gì. Model tự tuyên bố thành công không phải là outcome.",
       "walkthrough": "Một test yêu cầu tạo 5 câu A2, mỗi câu có đúng một đáp án và giải thích lựa chọn sai. Chạy nhiều trial với cùng fixture (dữ liệu test có sẵn), dùng code kiểm số câu/field, giải độc lập và đánh giá độ A2 bằng rubric. Kiểm DB giả lập có đúng 5 câu đã lưu, không trùng. Trace giúp biết sai ở bước sinh hay validator. So sánh tỷ lệ thành công trước và sau thay đổi trên cùng bộ test.",
       "question": "Có 5 câu được ghi DB nhưng hai câu sai đáp án. Agent eval đạt không?",
       "answer": "Không. Outcome tồn tại nhưng không đạt tiêu chí chất lượng.",
