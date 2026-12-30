@@ -825,7 +825,7 @@ test("authored knowledge bullets remain separate on desktop and mobile in both t
   const rows=passage.locator(":scope > [data-reading-row]");
   await expect(rows).toHaveCount(4);
   await expect(rows.nth(0)).toContainText("Vision-language");
-  await expect(rows.nth(1)).toContainText("image generation");
+  await expect(rows.nth(1)).toContainText("Image generation");
   await expect(rows.nth(1)).not.toContainText("Vision-language");
   expect(await passage.evaluate(el => getComputedStyle(el).listStyleType)).toBe("disc");
   expect(await rows.first().evaluate(el => getComputedStyle(el).display)).toBe("list-item");
@@ -834,4 +834,18 @@ test("authored knowledge bullets remain separate on desktop and mobile in both t
   await page.evaluate(()=>document.documentElement.classList.add("dark"));
   await page.screenshot({path:info.outputPath("authored-bullets-dark.png"),fullPage:true});
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("recovery explanation has complete capitalized reading bullets", async ({page}, info) => {
+  await page.goto("/ai-engineering?module=G4&topic=2#ai-deep-dive");
+  const answer=page.locator("#ai-deep-dive details").nth(1);
+  await expect(answer).not.toHaveAttribute("open","");
+  await answer.locator("summary").click();
+  const rows=answer.locator("[data-reading-row]");
+  await expect(rows.nth(0)).toHaveText("Lookup theo idempotency key, verify payload phù hợp.");
+  await expect(rows.nth(1)).toHaveText("Nếu đã tạo đúng thì cập nhật checkpoint, không tạo mới.");
+  await expect(rows.nth(0).locator('[data-inline-term="Idempotency key"]')).toBeVisible();
+  await expect(rows.nth(1).locator('[data-inline-term="Checkpoint"]')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await answer.screenshot({path:info.outputPath("recovery-bullets-corrected.png")});
 });

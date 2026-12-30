@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { splitReadingPassage } from "@/features/ai-engineering/reading-passage";
+import { polishAuthoredReading, polishReadingRow, polishRenderedRows, beginsWithTechnicalLiteral, hasDanglingContinuation } from "@/features/ai-engineering/reading-style";
 import content from "@/features/ai-engineering/content.json";
 import deep from "@/features/ai-engineering/deep-content.json";
 import beginner from "@/features/ai-engineering/beginner-content.json";
@@ -45,6 +46,37 @@ describe("AI handbook few-shot authoring contract", () => {
   it("does not introduce top-level semicolon-separated reading points", () => {
     const offenders = passages.filter(p => splitReadingPassage(p).some(row => row.endsWith(";")));
     expect(offenders).toEqual([]);
+  });
+  it("audits punctuation, capitalization and dependent lines across every authored passage", () => {
+    expect(passages.length).toBeGreaterThanOrEqual(2125);
+    const problems=passages.filter(p=>polishAuthoredReading(p)!==p);
+    expect(problems).toEqual([]);
+    for(const passage of passages){
+      for(const [index,row] of passage.split(/\r?\n/u).entries()){
+        expect(index===0 || !hasDanglingContinuation(row),row).toBe(true);
+        expect(!/^\p{Ll}/u.test(row) || beginsWithTechnicalLiteral(row),row).toBe(true);
+        expect(polishReadingRow(row),row).toBe(row);
+      }
+      for(const row of polishRenderedRows(splitReadingPassage(passage))){
+        expect(polishReadingRow(row),row).toBe(row);
+      }
+    }
+  });
+  it("reproduces the reported screenshot and prevents dangling subordinate bullets", () => {
+    const original="Lookup theo idempotency key, verify payload phù hợp\nnếu đã tạo đúng thì cập nhật checkpoint, không tạo mới.";
+    expect(polishAuthoredReading(original)).toBe("Lookup theo idempotency key, verify payload phù hợp.\nNếu đã tạo đúng thì cập nhật checkpoint, không tạo mới.");
+    const answer=ladder.G4[1].questions[1].answer;
+    const rendered=polishRenderedRows(splitReadingPassage(answer));
+    expect(rendered[0]).toBe("Lookup theo idempotency key, verify payload phù hợp.");
+    expect(rendered[1]).toBe("Nếu đã tạo đúng thì cập nhật checkpoint, không tạo mới.");
+    expect(polishAuthoredReading("Fixture kiểm logic\nvẫn cần eval tích hợp.")).toBe("Fixture kiểm logic, vẫn cần eval tích hợp.");
+    expect(polishAuthoredReading("Tạo record\nhoặc đọc record đã có.")).toBe("Tạo record, hoặc đọc record đã có.");
+    expect(polishRenderedRows(splitReadingPassage("Đọc log; nếu thiếu thì báo lỗi."))).toEqual(["Đọc log.","Nếu thiếu thì báo lỗi."]);
+    for(const literal of ["max_tokens","none","top-p=0,75","end_turn","save_word","tool_use","scripts/validate.mjs","tools/call"]){
+      expect(polishReadingRow(literal+" được kiểm tra")).toBe(literal+" được kiểm tra.");
+    }
+    expect(polishReadingRow("https://example.com/path")).toBe("https://example.com/path");
+    expect(polishReadingRow('“exact lowercase; value”')).toBe('“exact lowercase; value”.');
   });
   it("protects inline code, quoted examples, URLs and dependent sentences", () => {
     expect(splitReadingPassage('Ví dụ: "x;y".')).toEqual(['Ví dụ: "x;y".']);

@@ -671,3 +671,5 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - 2026-12-23, tooling only: Codex + Claude coordinator (.agents/skills/orchestrate, harness/dispatch.mjs). node --test harness/dispatch.test.mjs 5/5; one live read-only run per agent on the Mac. Not tried: implement/verify/review roles live, Windows PC.
 
 - 2026-12-30, AI handbook content/readability only: added knowledge-authoring few-shot skill; 1,028 prose strings across 13 data files use 1,197 explicit boundaries. 1,157 unit, 18 selected desktop/mobile E2E, TypeScript and lint pass; compared data with b0e4bdd, checked word/order preservation and reviewed screenshots in docs/reviews/ai-handbook-reading-layout.
+
+- 2026-12-30, AI handbook reading polish: audited 2,125 prose strings, corrected 1,184 and regrouped 12 dependent ideas; added capitalization/punctuation few-shots and gate. No word/identifier changes in source diff. 1,159 unit, 24 E2E (all 57 topics on desktop for Hỏi sâu and best practices, mobile samples), typecheck/lint pass; evidence docs/reviews/ai-handbook-reading-polish.

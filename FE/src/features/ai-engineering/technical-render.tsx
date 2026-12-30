@@ -3,6 +3,7 @@ import { AttentionNote, GlossaryNote, type Concept } from "./concept-note";
 import styles from "./concept-note.module.css";
 import ruleStyles from "@/components/rule-text.module.css";
 import { definitionHead, splitReadingPassage } from "./reading-passage";
+import { polishRenderedRows } from "./reading-style";
 export { splitReadingPassage } from "./reading-passage";
 
 export type Match = { concept: Concept; names: string[]; code?: boolean };
@@ -84,6 +85,6 @@ export function ReadingRows({text, terms = [], attentionNote, className}: {
   text: string; terms?: Match[]; attentionNote?: string; className?: string;
 }) {
   const seen = new Set<string>();
-  const paragraphs=splitReadingPassage(text).map(row=>segmentTechnicalText(row,terms,seen,attentionNote));
+  const paragraphs=polishRenderedRows(splitReadingPassage(text)).map(row=>segmentTechnicalText(row,terms,seen,attentionNote));
   return <ul className={[ruleStyles.lines, styles.readingPassage, className].filter(Boolean).join(" ")} data-technical-passage>{paragraphs.map((segments,i)=><li key={i} className={styles.readingRow} data-reading-row><span>{renderSegments(segments)}</span></li>)}</ul>;
 }

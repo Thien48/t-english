@@ -28,7 +28,7 @@
         "feature": "Logging",
         "status": "deprecated",
         "scope": "server",
-        "replacement": "stderr với stdio hoặc OpenTelemetry."
+        "replacement": "Stderr với stdio hoặc OpenTelemetry."
       },
       {
         "feature": "Elicitation",
@@ -46,7 +46,7 @@
         "feature": "Mcp-Session-Id",
         "status": "removed",
         "scope": "Streamable HTTP",
-        "replacement": "Protocol stateless\nsử dụng handle ứng dụng khi cần."
+        "replacement": "Protocol stateless.\nSử dụng handle ứng dụng khi cần."
       }
     ],
     "earliestRemoval": "2027-07-28"
@@ -57,23 +57,23 @@
     "lessons": [
       {
         "topic": "R02a · RAG / Grounding",
-        "explanation": "Một link nguồn đúng domain không bảo đảm claim đúng phiên bản. Truy hồi bản phát hành, changelog và registry deprecated\nlưu revision, ngày hiệu lực và chứng cứ cho từng claim."
+        "explanation": "Một link nguồn đúng domain không bảo đảm claim đúng phiên bản. Truy hồi bản phát hành, changelog và registry deprecated.\nLưu revision, ngày hiệu lực và chứng cứ cho từng claim."
       },
       {
         "topic": "A03 / W04 · Evaluation / Workflow",
-        "explanation": "Đánh giá có hai lớp: code/UI và chất lượng sự thật. Thêm case regression cho Roots, Sampling, Elicitation, initialize, MRTR\ngate xuất bản yêu cầu người review đối chiếu nguồn chính thức mới."
+        "explanation": "Đánh giá có hai lớp: code/UI và chất lượng sự thật. Thêm case regression cho Roots, Sampling, Elicitation, initialize, MRTR.\nGate xuất bản yêu cầu người review đối chiếu nguồn chính thức mới."
       },
       {
         "topic": "H02+ · Harness",
-        "explanation": "Lưu audit state bên ngoài model (source URL, revision, status, ngày xác minh). Kiểm metadata và yêu cầu freshness review trước khi chỉnh tài liệu\nnếu không truy cập được nguồn thì ghi unverified, không đánh dấu done."
+        "explanation": "Lưu audit state bên ngoài model (source URL, revision, status, ngày xác minh). Kiểm metadata và yêu cầu freshness review trước khi chỉnh tài liệu.\nNếu không truy cập được nguồn thì ghi unverified, không đánh dấu done."
       }
     ],
     "checklist": [
       "Xác định một claim có thể thay đổi theo phiên bản và nguồn chuẩn.",
-      "Đọc bản phát hành hiện hành và changelog, không chỉ snippet hoặc draft\nso với revision cũ.",
-      "Phân loại active / deprecated / removed\nghi migration, mốc sớm nhất nếu được nêu.",
-      "Kiểm nhất quán lý thuyết, ví dụ, câu hỏi, sơ đồ và code lab\ntest chính các claim dễ lỗi thời.",
-      "Ghi version, URL và ngày kiểm\nchỉ xuất bản khi có bằng chứng. Nếu chưa xác minh, gắn unverified."
+      "Đọc bản phát hành hiện hành và changelog, không chỉ snippet hoặc draft.\nSo với revision cũ.",
+      "Phân loại active / deprecated / removed.\nGhi migration, mốc sớm nhất nếu được nêu.",
+      "Kiểm nhất quán lý thuyết, ví dụ, câu hỏi, sơ đồ và code lab.\nTest chính các claim dễ lỗi thời.",
+      "Ghi version, URL và ngày kiểm.\nChỉ xuất bản khi có bằng chứng. Nếu chưa xác minh, gắn unverified."
     ]
   },
   "promptCapitalization": {

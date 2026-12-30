@@ -4,7 +4,7 @@
     "module":"G1",
     "topic":1,
     "title":"Thứ tự prompt: tối ưu cache hay đọc tài liệu dài?",
-    "intro":"Hai cách đều hợp lệ tùy mục tiêu. Chọn từng nút để thấy điều gì được ưu tiên và cách thực hiện. System policy vẫn nằm đúng vai trò API\nthứ tự bên trong user message không thay đổi quyền của instruction.",
+    "intro":"Hai cách đều hợp lệ tùy mục tiêu. Chọn từng nút để thấy điều gì được ưu tiên và cách thực hiện. System policy vẫn nằm đúng vai trò API.\nThứ tự bên trong user message không thay đổi quyền của instruction.",
     "choices":[
       {
         "label":"Cache-first",
@@ -12,9 +12,9 @@
         "heading":"Ưu tiên phần cố định để cache",
         "principle":"Đặt tool schema, system policy, rubric và ví dụ ổn định trước dữ liệu thay đổi. Với provider hỗ trợ prefix caching, request giống nhau đến cache breakpoint có thể tái sử dụng phép tính. Không phải cache đáp án và không bảo đảm chất lượng tốt hơn.",
         "steps":["Tool schema + system policy ổn định","Rubric / ví dụ cố định","Cache breakpoint (nếu hỗ trợ)","Tài liệu, câu hỏi thay đổi"],
-        "example":"100 hóa đơn khác nhau cần trích xuất cùng một schema. Giữ các hướng dẫn và ví dụ chung ở prefix\nmỗi hóa đơn và yêu cầu cụ thể ở phía sau. Đổi timestamp trong prefix có thể làm mất cache hit.",
+        "example":"100 hóa đơn khác nhau cần trích xuất cùng một schema. Giữ các hướng dẫn và ví dụ chung ở prefix.\nMỗi hóa đơn và yêu cầu cụ thể ở phía sau. Đổi timestamp trong prefix có thể làm mất cache hit.",
         "when":"Tác vụ lặp nhiều, prompt chung lớn, dữ liệu hoặc câu hỏi thay đổi thường xuyên.",
-        "tradeoff":"Tiết kiệm token tính toán/latency nếu cache hit\nkhông giải quyết việc model tìm điều kiện trong tài liệu dài. Đo cache read/write, TTFT, cost và accuracy.",
+        "tradeoff":"Tiết kiệm token tính toán/latency nếu cache hit.\nKhông giải quyết việc model tìm điều kiện trong tài liệu dài. Đo cache read/write, TTFT, cost và accuracy.",
         "source":"https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
         "sourceLabel":"Anthropic · Prompt caching"
       },
@@ -22,33 +22,33 @@
         "label":"Long-document-first",
         "tag":"02 · Đọc hiểu dữ liệu dài",
         "heading":"Ưu tiên tài liệu trước câu hỏi",
-        "principle":"Anthropic khuyến nghị đối với long-context prompting: đặt tài liệu dài trong phần input trước yêu cầu và câu hỏi cụ thể\nphân tách từng nguồn có metadata, yêu cầu tìm đoạn hỗ trợ trước khi kết luận. Đây là khuyến nghị cho khả năng đọc hiểu, không phải quy luật mọi model.",
+        "principle":"Anthropic khuyến nghị đối với long-context prompting: đặt tài liệu dài trong phần input trước yêu cầu và câu hỏi cụ thể.\nPhân tách từng nguồn có metadata, yêu cầu tìm đoạn hỗ trợ trước khi kết luận. Đây là khuyến nghị cho khả năng đọc hiểu, không phải quy luật mọi model.",
         "steps":["System policy và tool schema","Tài liệu dài có source ID","Yêu cầu tìm đoạn hỗ trợ","Câu hỏi cụ thể ở cuối"],
-        "example":"Một hợp đồng dài có điều khoản riêng về phụ phí. Đưa các tài liệu có đánh dấu nguồn và phiên bản, sau đó đặt câu hỏi “phụ phí khi hủy sau 24 giờ là gì?”\nkiểm câu trả lời với đúng đoạn gốc.",
+        "example":"Một hợp đồng dài có điều khoản riêng về phụ phí. Đưa các tài liệu có đánh dấu nguồn và phiên bản, sau đó đặt câu hỏi “phụ phí khi hủy sau 24 giờ là gì?”\nKiểm câu trả lời với đúng đoạn gốc.",
         "when":"Phân tích nhiều tài liệu dài, đọc điều kiện ngoại lệ, hỏi đáp yêu cầu dẫn chứng.",
-        "tradeoff":"Có thể cải thiện việc khai thác dữ liệu dài\nnếu tài liệu thay đổi trước ranh giới cache thì cache hit có thể giảm. Đo accuracy, grounding, token và độ trễ cùng cấu hình.",
+        "tradeoff":"Có thể cải thiện việc khai thác dữ liệu dài.\nNếu tài liệu thay đổi trước ranh giới cache thì cache hit có thể giảm. Đo accuracy, grounding, token và độ trễ cùng cấu hình.",
         "source":"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
         "sourceLabel":"Anthropic · Long context prompting"
       }
     ],
-    "takeaway":"Có thể kết hợp: giữ system và tools ổn định, đặt breakpoint ở phần chung\ntrong user message đặt tài liệu dài trước câu hỏi. Nếu cùng bộ tài liệu được dùng lại, thử cache đến cuối tài liệu. So A/B bằng cùng tập câu hỏi, không đánh đổi correctness để lấy cache hit."
+    "takeaway":"Có thể kết hợp: giữ system và tools ổn định, đặt breakpoint ở phần chung.\nTrong user message đặt tài liệu dài trước câu hỏi. Nếu cùng bộ tài liệu được dùng lại, thử cache đến cuối tài liệu. So A/B bằng cùng tập câu hỏi, không đánh đổi correctness để lấy cache hit."
   },
   {
     "id":"rag-citations",
     "module":"G9",
     "topic":5,
     "title":"RAG citation: JSON do app kiểm hay native Claude Citations?",
-    "intro":"Cẩm nang dùng citation ID do ứng dụng cung cấp\nClaude còn có API native Citations. Hai cách khác nhau ở contract trả về. Native Citations và native Structured Outputs của Claude không thể bật đồng thời trong cùng một request theo tài liệu hiện tại.",
+    "intro":"Cẩm nang dùng citation ID do ứng dụng cung cấp.\nClaude còn có API native Citations. Hai cách khác nhau ở contract trả về. Native Citations và native Structured Outputs của Claude không thể bật đồng thời trong cùng một request theo tài liệu hiện tại.",
     "choices":[
       {
         "label":"JSON + citation ID",
         "tag":"01 · Application contract",
         "heading":"Structured output với citation ID tự thiết kế",
-        "principle":"Backend retrieval cấp ID cho chunk và giữ original text, version, ACL. Model trả schema gồm answer, claims và source_ids\nbackend kiểm từng ID thuộc tập evidence được phép, đối chiếu quote/entailment trước khi trả UI. Đây không phải native Citations của Claude.",
+        "principle":"Backend retrieval cấp ID cho chunk và giữ original text, version, ACL. Model trả schema gồm answer, claims và source_ids.\nBackend kiểm từng ID thuộc tập evidence được phép, đối chiếu quote/entailment trước khi trả UI. Đây không phải native Citations của Claude.",
         "steps":["Retrieve evidence đúng ACL","Cấp ID / version cho từng chunk","Model sinh JSON theo schema","Backend kiểm ID + claim support"],
         "example":"API trả {answer: '...', source_ids: ['policy_v2:p4:c2']}. ID khớp chưa đủ: đoạn gốc phải thực sự hỗ trợ kết luận. Sai thì báo unknown hoặc sửa theo evidence.",
         "when":"Frontend/API cần response contract thống nhất, dùng nhiều provider, cần trường trạng thái và citation theo domain.",
-        "tradeoff":"Linh hoạt và dễ kiểm schema\nứng dụng phải tự làm grounding và citation verification, model có thể bịa ID hoặc trích thiếu.",
+        "tradeoff":"Linh hoạt và dễ kiểm schema.\nỨng dụng phải tự làm grounding và citation verification, model có thể bịa ID hoặc trích thiếu.",
         "source":"https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
         "sourceLabel":"Anthropic · Structured outputs"
       },
@@ -56,15 +56,15 @@
         "label":"Native Claude Citations",
         "tag":"02 · Provider contract",
         "heading":"Citations native có vị trí nguồn",
-        "principle":"Gửi document/search result phù hợp với citations được bật. Claude trả text và citation blocks có thông tin nguồn/vị trí tùy kiểu tài liệu. Native citation chỉ là một lớp hỗ trợ traceability\nvẫn phải kiểm quyền, version và claim support.",
+        "principle":"Gửi document/search result phù hợp với citations được bật. Claude trả text và citation blocks có thông tin nguồn/vị trí tùy kiểu tài liệu. Native citation chỉ là một lớp hỗ trợ traceability, vẫn phải kiểm quyền, version và claim support.",
         "steps":["Chuẩn bị document có quyền","Bật native citations","Nhận text + citation blocks","Kiểm offsets, evidence rồi render"],
         "example":"Hỏi quy định bảo hành PDF, nhận câu trả lời kèm khoảng trang được trích. Backend liên kết PDF gốc và kiểm phần trích có nói đúng điều kiện. Không bật native JSON output cùng request này.",
         "when":"Dùng Claude, cần nguồn/vị trí tài liệu có thể bấm xem, không cần strict native JSON ngay trong một lần gọi.",
-        "tradeoff":"Ít phải tự thiết kế metadata citation, nhưng phụ thuộc provider/model. Nếu cần DTO, parse/validate bằng code hoặc một bước riêng có schema\nkhông mất nguồn gốc khi chuyển đổi.",
+        "tradeoff":"Ít phải tự thiết kế metadata citation, nhưng phụ thuộc provider/model. Nếu cần DTO, parse/validate bằng code hoặc một bước riêng có schema.\nKhông mất nguồn gốc khi chuyển đổi.",
         "source":"https://platform.claude.com/docs/en/build-with-claude/citations#feature-compatibility",
         "sourceLabel":"Anthropic · Citations compatibility"
       }
     ],
-    "takeaway":"Chọn theo output contract và độ tin cậy của citation. Kiểm cả citation precision, claim support, ACL, schema validity và chi phí. Nếu dùng hai bước model, thêm latency, cost và nguy cơ mất bằng chứng\ntách rõ hai request."
+    "takeaway":"Chọn theo output contract và độ tin cậy của citation. Kiểm cả citation precision, claim support, ACL, schema validity và chi phí. Nếu dùng hai bước model, thêm latency, cost và nguy cơ mất bằng chứng.\nTách rõ hai request."
   }
 ]

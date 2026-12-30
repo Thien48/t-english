@@ -5,6 +5,7 @@ import { Popover } from "radix-ui";
 import { CircleHelp, ExternalLink, X } from "lucide-react";
 import styles from "./concept-note.module.css";
 import { splitReadingPassage } from "./reading-passage";
+import { polishRenderedRows } from "./reading-style";
 
 // Hover is a preview; activate with a click, tap or keyboard to keep the note open.
 export type Concept = {
@@ -85,7 +86,7 @@ function ConceptPopover({ label, heading, eyebrow, name, children, chip = false,
           setOpen(true);
           if (open) closeButton.current?.focus();
         }}>
-        {codeStyle ? <code>{label}</code> : label}{!codeStyle && <> <CircleHelp size={15} aria-hidden="true" /></>}
+        {codeStyle ? <code>{label}</code> : label}{!codeStyle && <CircleHelp size={15} aria-hidden="true" />}
       </button>
     </Popover.Trigger>
     <Popover.Portal>
@@ -131,7 +132,7 @@ export function AttentionNote({ label }: { label: string }) {
 }
 
 function ConceptReading({ text }: { text: string }) {
-  const rows = splitReadingPassage(text);
+  const rows = polishRenderedRows(splitReadingPassage(text));
   return rows.length > 1 ? <ul className={styles.noteList} data-concept-reading>{rows.map((row, i) => <li key={i}>{row}</li>)}</ul> : <p>{rows[0] ?? text}</p>;
 }
 
