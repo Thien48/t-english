@@ -669,3 +669,5 @@ The user approved IPA-010 as a whole and asked to mark it completed. Review evid
 - Tests updated for the larger catalog (catalog/enrichment/minna-content unit counts; e2e japanese/sheet/game counts) and a Riki test that every course kanji has sheet, catalog entry and strokes. PASS: lint, typecheck, 4 affected unit files, japanese-riki/japanese/sheet/game e2e desktop+mobile. japanese.spec.ts "speak exact kana" fails with and without this change (pre-existing). Full suites not run.
 
 - 2026-12-23, tooling only: Codex + Claude coordinator (.agents/skills/orchestrate, harness/dispatch.mjs). node --test harness/dispatch.test.mjs 5/5; one live read-only run per agent on the Mac. Not tried: implement/verify/review roles live, Windows PC.
+
+- 2026-12-30, AI handbook content/readability only: added knowledge-authoring few-shot skill; 1,028 prose strings across 13 data files use 1,197 explicit boundaries. 1,157 unit, 18 selected desktop/mobile E2E, TypeScript and lint pass; compared data with b0e4bdd, checked word/order preservation and reviewed screenshots in docs/reviews/ai-handbook-reading-layout.

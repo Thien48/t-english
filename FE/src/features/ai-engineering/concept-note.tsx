@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Popover } from "radix-ui";
 import { CircleHelp, ExternalLink, X } from "lucide-react";
 import styles from "./concept-note.module.css";
+import { splitReadingPassage } from "./reading-passage";
 
 // Hover is a preview; activate with a click, tap or keyboard to keep the note open.
 export type Concept = {
@@ -129,11 +130,16 @@ export function AttentionNote({ label }: { label: string }) {
   </ConceptPopover>;
 }
 
+function ConceptReading({ text }: { text: string }) {
+  const rows = splitReadingPassage(text);
+  return rows.length > 1 ? <ul className={styles.noteList} data-concept-reading>{rows.map((row, i) => <li key={i}>{row}</li>)}</ul> : <p>{rows[0] ?? text}</p>;
+}
+
 export function GlossaryNote({ concept, chip = true, label = concept.term, codeStyle = false }: { concept: Concept; chip?: boolean; label?: string; codeStyle?: boolean }) {
   return <ConceptPopover label={label} heading={concept.term} name={concept.term} eyebrow="Hiểu bản chất · Thuật ngữ" chip={chip} codeStyle={codeStyle}>
-    <p><strong>Là gì?</strong> {concept.definition}</p>
-    <p><strong>Cách vận hành:</strong> {concept.mechanism}</p>
-    <div className={styles.example}><strong>Ví dụ minh họa</strong><p>{concept.example}</p></div>
+    <div><strong>Là gì?</strong><ConceptReading text={concept.definition}/></div>
+    <div><strong>Cách vận hành:</strong><ConceptReading text={concept.mechanism}/></div>
+    <div className={styles.example}><strong>Ví dụ minh họa</strong><ConceptReading text={concept.example}/></div>
     <div className={styles.sources}><a href={concept.source.url} target="_blank" rel="noreferrer">{concept.source.title} <ExternalLink size={13} aria-hidden="true" /></a></div>
   </ConceptPopover>;
 }

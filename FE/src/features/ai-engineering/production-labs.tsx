@@ -29,7 +29,7 @@ export function ProductionLab({ module, topic }: { module: string; topic: number
       <TechnicalParagraphs moduleId={module} topic={topic} className={styles.prose} text={lab.why} />
       <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><TechnicalParagraphs moduleId={module} topic={topic} className={styles.prose} text={lab.scenario} /></div>
       <h4>Luồng xử lý</h4>
-      <ol className={styles.trace}>{lab.flow.map((step, index) => <li key={step}><span className={styles.stepNumber} aria-hidden="true">{String(index+1).padStart(2,"0")}</span><p><TechnicalText moduleId={module} topic={topic} text={step} /></p></li>)}</ol>
+      <ol className={styles.trace}>{lab.flow.map((step, index) => <li key={step}><span className={styles.stepNumber} aria-hidden="true">{String(index+1).padStart(2,"0")}</span><div className={styles.traceBody}><TechnicalParagraphs moduleId={module} topic={topic} className={styles.prose} text={step} /></div></li>)}</ol>
       <div className={styles.ioGrid}><div className={styles.io}><h4>Fixture giả lập</h4><pre>{lab.fixture}</pre></div><div className={styles.io}><h4>Kết quả mong đợi</h4><pre>{lab.result}</pre></div></div>
       <p className={styles.question}><TechnicalText moduleId={module} topic={topic} text={lab.question} /></p>
       <details className={styles.studyDetails}><summary>Tự suy nghĩ trước · Xem hướng giải</summary><TechnicalParagraphs moduleId={module} topic={topic} className={styles.prose} text={lab.answer} /></details>

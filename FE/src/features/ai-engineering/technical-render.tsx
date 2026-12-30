@@ -2,6 +2,8 @@ import { Fragment } from "react";
 import { AttentionNote, GlossaryNote, type Concept } from "./concept-note";
 import styles from "./concept-note.module.css";
 import ruleStyles from "@/components/rule-text.module.css";
+import { definitionHead, splitReadingPassage } from "./reading-passage";
+export { splitReadingPassage } from "./reading-passage";
 
 export type Match = { concept: Concept; names: string[]; code?: boolean };
 type Segment =
@@ -17,56 +19,6 @@ const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$
 
 // Definition heads in authored prose get typographic emphasis even without
 // a glossary entry. They never acquire a fabricated definition or a button.
-function definitionHead(sentence: string): string | undefined {
-  const head = sentence.match(/^([A-Za-z][A-Za-z0-9_+@.\/-]*(?: [A-Za-z][A-Za-z0-9_+@.\/-]*){0,4})(?: \([^)]{1,160}\))? (?:là|dùng|biến|đưa|chia|chọn|tính|giúp|tạo|giới hạn|tạm ngừng|sinh ra|sử dụng|có thể)(?=\s|$|[,;:])/u)?.[1];
-  return head?.trim();
-}
-
-// Separate new conceptual subjects; retain dependent explanations, examples
-// or contrast sentences with their parent idea when that group stays short.
-const continuation = /^(?:Nó|Chúng|Đây|Đó|Điều (?:này|đó)|Hai điều kiện này|Hai cơ chế này|Cả hai|Hãy coi|Ví dụ|Trong (?:lập trình|ví dụ|trường hợp này)|Do đó|Vì (?:vậy|thế)|Nghĩa là|Tức là|Nói cách khác|Không phải|Không cần|Học sâu tại|Giữ case|Khác với|Khi đó|Nếu vậy|Nhờ đó|Tuy nhiên|Nhưng)(?=\s|$|[,;:])/iu;
-
-function separatedClauses(sentence: string): string[] {
-  // A semicolon or a sentence boundary before a lowercase API identifier can join distinct definitions/stop reasons. Split only when
-  // the next clause defines an English subject or starts an API identifier.
-  // Ignore semicolons inside quotes, parentheses, backtick spans, or brackets.
-  const clauses: string[] = [];
-  const closes: string[] = [];
-  const pairs: Record<string,string> = {"(":")","[":"]","{":"}","“":"”","‘":"’",'"':'"',"`":"`"};
-  let start = 0;
-  for (let i=0;i<sentence.length;i++) {
-    const ch=sentence[i];
-    if (closes.at(-1)===ch) closes.pop();
-    else if (pairs[ch]) closes.push(pairs[ch]);
-    else if ((ch===";" || (ch==="." && /\s/u.test(sentence[i+1]??""))) && closes.length===0) {
-      const next=sentence.slice(i+1).trimStart();
-      if (definitionHead(next) || /^[A-Za-z]+(?:_[A-Za-z0-9]+)+\b/u.test(next)) {
-        clauses.push(sentence.slice(start,i+1));
-        start=i+1;
-      }
-    }
-  }
-  clauses.push(sentence.slice(start));
-  return clauses.filter(c=>c.trim());
-}
-
-export function splitReadingPassage(text: string): string[] {
-  const sentences = Array.from(new Intl.Segmenter("vi", { granularity: "sentence" }).segment(text), entry => entry.segment);
-  const rows: string[] = [];
-  for (const sentence of sentences) {
-    const clauses = separatedClauses(sentence);
-    for (const raw of clauses) {
-      const line=raw.trim();
-      if (!line) continue;
-      const prior=rows.at(-1);
-      if (prior && !definitionHead(line) && continuation.test(line) && prior.length+line.length<320) {
-        rows[rows.length-1]=prior+" "+line;
-      } else rows.push(line);
-    }
-  }
-  return rows;
-}
-
 export function segmentTechnicalText(
   text: string,
   terms: Match[] = [],
@@ -123,7 +75,7 @@ export function renderSegments(segments: Segment[]) {
 
 
 export function InlineTerms({text, terms = [], attentionNote}: {text: string; terms?: Match[]; attentionNote?: string}) {
-  return <>{renderSegments(segmentTechnicalText(text,terms,new Set(),attentionNote))}</>;
+  return <span className={styles.inlineReading}>{renderSegments(segmentTechnicalText(text,terms,new Set(),attentionNote))}</span>;
 }
 
 // Reuse the Japanese/English grammar rule-text row style. No unrelated changes
@@ -133,5 +85,5 @@ export function ReadingRows({text, terms = [], attentionNote, className}: {
 }) {
   const seen = new Set<string>();
   const paragraphs=splitReadingPassage(text).map(row=>segmentTechnicalText(row,terms,seen,attentionNote));
-  return <ul className={[ruleStyles.lines,className].filter(Boolean).join(" ")} data-technical-passage>{paragraphs.map((segments,i)=><li key={i} className={styles.readingRow} data-reading-row><span>{renderSegments(segments)}</span></li>)}</ul>;
+  return <ul className={[ruleStyles.lines, styles.readingPassage, className].filter(Boolean).join(" ")} data-technical-passage>{paragraphs.map((segments,i)=><li key={i} className={styles.readingRow} data-reading-row><span>{renderSegments(segments)}</span></li>)}</ul>;
 }

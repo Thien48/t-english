@@ -1,0 +1,9 @@
+# AI handbook knowledge authoring / reading layout — 2026-12-30
+
+Scope: all 11 modules and 57 topics, beginner/deep lessons, example and answer explanations, Anthropic additions/comparisons, best practices, labs and glossary. Added [knowledge-authoring](../../../.agents/skills/knowledge-authoring/SKILL.md), 7 before/after few-shot pairs, linked from authoring instructions.
+
+- 13 JSON files, 1,028 prose strings, 1,197 top-level semicolon separators replaced by authored line boundaries.
+- Compared the parsed JSON against baseline b0e4bdd: only whitespace and semicolon separators changed, preserving source words/order, IDs, source links, code/input/output, version dates and diagram assets. Questions and headings are preserved. No technical facts were updated; source-freshness audit dates remain unchanged.
+- Explicit boundaries cannot be rejoined by sentence-continuation logic. Semantic native list rows and markers display throughout the handbook; inline references and code style remain. Quote/code delimiters protect embedded semicolons. Glossary/diagram popover prose follows the same split rules; Archify node/source geometry and alt text are unchanged.
+- Tests: 28 targeted handbook unit tests; 1,157/1,157 full unit tests across 149 files; TypeScript and ESLint pass; 18 selected E2E tests pass (desktop/mobile), including the new bullet test, lesson navigation, deep answer controls, version labels, Agent production, Anthropic comparison, Attention and Archify tooltips. Screenshots reviewed from synthetic localhost: [desktop light](desktop-light.png), [mobile dark](mobile-dark.png). Physical devices not tested.
+- This is a formatting migration and reusable authoring prompt, not a live-model A/B evaluation. No claim of improved model performance. Future authors must review semantics and retain related dependent ideas together, especially code and literal examples.

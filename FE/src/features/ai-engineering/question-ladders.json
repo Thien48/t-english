@@ -6,7 +6,7 @@
       "questions": [
         {
           "question": "Vision đọc được ảnh khác OCR và image generation thế nào?",
-          "answer": "OCR lấy ký tự; vision-language xử lý quan hệ hình ảnh và text, nhưng có thể nhầm số/chữ và layout; image generation tạo ảnh mới, không chứng minh tài liệu thật. Với invoice/delivery evidence, validate schema và đối chiếu source, hỏi chụp lại khi mờ, không bịa chi tiết."
+          "answer": "OCR lấy ký tự\nvision-language xử lý quan hệ hình ảnh và text, nhưng có thể nhầm số/chữ và layout\nimage generation tạo ảnh mới, không chứng minh tài liệu thật. Với invoice/delivery evidence, validate schema và đối chiếu source, hỏi chụp lại khi mờ, không bịa chi tiết."
         },
         {
           "question": "Nếu video lấy mỗi giây một frame, có thể xác định chính xác mọi sự kiện không?",
@@ -20,7 +20,7 @@
       "questions": [
         {
           "question": "STT và TTS tạo hai tầng lỗi khác nhau thế nào?",
-          "answer": "STT chuyển audio thành text, dễ sai vì noise/accent/đơn vị/số; TTS chuyển text thành audio, có thể phát âm sai tên. Pipeline cần validate thông tin nhạy cảm hoặc quan trọng như số đơn bằng cách hỏi xác nhận, hạn chế lưu audio và đưa dữ liệu đúng quyền."
+          "answer": "STT chuyển audio thành text, dễ sai vì noise/accent/đơn vị/số\nTTS chuyển text thành audio, có thể phát âm sai tên. Pipeline cần validate thông tin nhạy cảm hoặc quan trọng như số đơn bằng cách hỏi xác nhận, hạn chế lưu audio và đưa dữ liệu đúng quyền."
         },
         {
           "question": "Nếu STT transcript đúng 100% có nghĩa model hiểu intent hoặc người nói phát âm chuẩn không?",
@@ -34,11 +34,11 @@
       "questions": [
         {
           "question": "Vì sao tool capability không phải authority và test fixture không phải deploy proof?",
-          "answer": "Có thể đọc/sửa file hoặc click nút không có nghĩa được phép push/deploy/đổi hệ thống. Với coding agent: scoped diff, unit/integration tests, actual entry point; research: source/claim; computer-use: quan sát UI thật có quyền. Ghi trạng thái chưa xác minh nếu thiếu khả năng."
+          "answer": "Có thể đọc/sửa file hoặc click nút không có nghĩa được phép push/deploy/đổi hệ thống. Với coding agent: scoped diff, unit/integration tests, actual entry point\nresearch: source/claim\ncomputer-use: quan sát UI thật có quyền. Ghi trạng thái chưa xác minh nếu thiếu khả năng."
         },
         {
           "question": "Agent đã click Save nhưng không thấy confirmation, có nên báo thành công?",
-          "answer": "Không. Kiểm trạng thái hệ thống/receipt, đọc lại record. Nếu unknown outcome, xác minh idempotency hoặc trạng thái trước retry để tránh ghi trùng. Chỉ nói điều được xác nhận; lỗi thì reported incomplete."
+          "answer": "Không. Kiểm trạng thái hệ thống/receipt, đọc lại record. Nếu unknown outcome, xác minh idempotency hoặc trạng thái trước retry để tránh ghi trùng. Chỉ nói điều được xác nhận\nlỗi thì reported incomplete."
         }
       ]
     },
@@ -48,11 +48,11 @@
       "questions": [
         {
           "question": "Vì sao cần segmentation và calibration, không dùng average duy nhất?",
-          "answer": "Tập đông case dễ che case hiếm hoặc nhóm bất lợi. Đặt quality floor cho nhóm quan trọng, sample đủ lớn, confusion matrix và metric theo task/lang. Calibration là kiểm confidence/score khớp với outcomes; không tin model tự cho 90%. Trace giúp xác định lỗi data, prompt, model hoặc tool."
+          "answer": "Tập đông case dễ che case hiếm hoặc nhóm bất lợi. Đặt quality floor cho nhóm quan trọng, sample đủ lớn, confusion matrix và metric theo task/lang. Calibration là kiểm confidence/score khớp với outcomes\nkhông tin model tự cho 90%. Trace giúp xác định lỗi data, prompt, model hoặc tool."
         },
         {
           "question": "Nếu change giảm overall accuracy 1% nhưng tăng nhiều ở nhóm nguy cơ cao, có nên rollout?",
-          "answer": "Đối chiếu rubric và severity, confidence interval/sample, latency/cost, các floor không được vi phạm. Có thể canary nếu lợi ích đúng mục tiêu và không vi phạm quality/security gates; rollback nếu regression. Không chỉ tối ưu một số điểm chung."
+          "answer": "Đối chiếu rubric và severity, confidence interval/sample, latency/cost, các floor không được vi phạm. Có thể canary nếu lợi ích đúng mục tiêu và không vi phạm quality/security gates\nrollback nếu regression. Không chỉ tối ưu một số điểm chung."
         }
       ]
     }
@@ -78,11 +78,11 @@
       "questions": [
         {
           "question": "Nếu context lớn gấp đôi, tại sao chất lượng chưa chắc tăng?",
-          "answer": "Context chứa cả tín hiệu và nhiễu. Relevant evidence có thể bị chìm giữa tài liệu thừa; vị trí, độ dài, mâu thuẫn và giới hạn output ảnh hưởng hành vi. Đặt câu hỏi, lấy đoạn liên quan, giữ metadata, giảm lịch sử không cần. Đo coverage bằng tập câu hỏi có nguồn chuẩn và token usage, không tối ưu chỉ theo kích thước cửa sổ."
+          "answer": "Context chứa cả tín hiệu và nhiễu. Relevant evidence có thể bị chìm giữa tài liệu thừa\nvị trí, độ dài, mâu thuẫn và giới hạn output ảnh hưởng hành vi. Đặt câu hỏi, lấy đoạn liên quan, giữ metadata, giảm lịch sử không cần. Đo coverage bằng tập câu hỏi có nguồn chuẩn và token usage, không tối ưu chỉ theo kích thước cửa sổ."
         },
         {
           "question": "Compact lịch sử bị mất điều kiện \"chỉ áp dụng hàng chính hãng\". Cách thiết kế để resume đúng?",
-          "answer": "Tách state nghiệp vụ có cấu trúc (order_id, verified policy version, điều kiện còn thiếu) khỏi summary tự do. Lưu evidence ID và truy hồi nguyên văn khi cần. Test sau compact với điều kiện ngoại lệ; summary không nên thay bản gốc hay quyền truy cập."
+          "answer": "Tách state nghiệp vụ có cấu trúc (order_id, verified policy version, điều kiện còn thiếu) khỏi summary tự do. Lưu evidence ID và truy hồi nguyên văn khi cần. Test sau compact với điều kiện ngoại lệ\nsummary không nên thay bản gốc hay quyền truy cập."
         }
       ]
     },
@@ -92,11 +92,11 @@
       "questions": [
         {
           "question": "Vì sao fine-tune không phải cách đơn giản nhất để dạy model quy định mới?",
-          "answer": "Fine-tune thay hành vi/trọng số; cập nhật sửa văn bản thường xuyên bằng training tạo chu kỳ tốn kém, khó xác minh câu nào dựa vào phiên bản nào. Retrieval lấy đúng bản còn hiệu lực. Prompt cho tone và role. Test retrieval cho các câu về quy định thay đổi; fine-tune có thể hữu ích khi behavior ổn định cần lặp lớn."
+          "answer": "Fine-tune thay hành vi/trọng số\ncập nhật sửa văn bản thường xuyên bằng training tạo chu kỳ tốn kém, khó xác minh câu nào dựa vào phiên bản nào. Retrieval lấy đúng bản còn hiệu lực. Prompt cho tone và role. Test retrieval cho các câu về quy định thay đổi\nfine-tune có thể hữu ích khi behavior ổn định cần lặp lớn."
         },
         {
           "question": "Nếu fine-tuning giảm token mỗi yêu cầu, làm sao biết có đáng đầu tư?",
-          "answer": "So chi phí training, hosting, dữ liệu gắn nhãn, maintenance và latency với baseline prompt/RAG trên cùng holdout; đo chất lượng, sai số ở điều kiện hiếm. Không train trên tài liệu nhạy cảm ngoài quyền. Nếu lợi ích chỉ trên train set, chưa đạt."
+          "answer": "So chi phí training, hosting, dữ liệu gắn nhãn, maintenance và latency với baseline prompt/RAG trên cùng holdout\nđo chất lượng, sai số ở điều kiện hiếm. Không train trên tài liệu nhạy cảm ngoài quyền. Nếu lợi ích chỉ trên train set, chưa đạt."
         }
       ]
     },
@@ -106,11 +106,11 @@
       "questions": [
         {
           "question": "Vì sao không thể dùng temperature như nút tăng/giảm \"độ thông minh\"?",
-          "answer": "Temperature biến đổi độ tập trung của xác suất chọn token, không thêm kiến thức hoặc bảo đảm suy luận. Với nhiệm vụ trích xuất, schema và đối chiếu nguồn quan trọng hơn; với sáng tạo, sampling đa dạng có thể hữu ích. Reasoning effort là tham số khác chỉ khi model/provider hỗ trợ."
+          "answer": "Temperature biến đổi độ tập trung của xác suất chọn token, không thêm kiến thức hoặc bảo đảm suy luận. Với nhiệm vụ trích xuất, schema và đối chiếu nguồn quan trọng hơn\nvới sáng tạo, sampling đa dạng có thể hữu ích. Reasoning effort là tham số khác chỉ khi model/provider hỗ trợ."
         },
         {
           "question": "Nếu temperature thấp vẫn ra sai tổng tiền, nên tăng model reasoning hay dùng code?",
-          "answer": "Dùng code tính tổng các dòng, so currency/tax, flag chênh lệch. Nếu sai vì model đọc dữ liệu chưa đủ, sửa extraction/vision; nếu cần suy luận khó, so reasoning budget bằng eval. Không chỉ gọi nhiều lần để tìm đáp án trông hợp lý."
+          "answer": "Dùng code tính tổng các dòng, so currency/tax, flag chênh lệch. Nếu sai vì model đọc dữ liệu chưa đủ, sửa extraction/vision\nnếu cần suy luận khó, so reasoning budget bằng eval. Không chỉ gọi nhiều lần để tìm đáp án trông hợp lý."
         }
       ]
     },
@@ -120,7 +120,7 @@
       "questions": [
         {
           "question": "Gateway phải định tuyến theo tiêu chí gì ngoài tốc độ?",
-          "answer": "Xét loại dữ liệu được phép gửi, capability tool/schema, latency, pricing, model version và fallback. Gateway adapter chuẩn hóa interface của app nhưng không cưỡng ép các provider giống hệt nhau. Từ chối gửi dữ liệu riêng ra cloud nếu quyền không cho phép; kiểm parity bằng dataset."
+          "answer": "Xét loại dữ liệu được phép gửi, capability tool/schema, latency, pricing, model version và fallback. Gateway adapter chuẩn hóa interface của app nhưng không cưỡng ép các provider giống hệt nhau. Từ chối gửi dữ liệu riêng ra cloud nếu quyền không cho phép\nkiểm parity bằng dataset."
         },
         {
           "question": "Cloud lỗi và local model không hỗ trợ structured output. Fallback thế nào?",
@@ -134,11 +134,11 @@
       "questions": [
         {
           "question": "Streaming và caching giải quyết hai vấn đề khác nhau thế nào?",
-          "answer": "Streaming giảm thời gian người dùng phải chờ phần đầu, không nhất thiết giảm tổng compute. Prefix caching giảm phép tính input lặp lại hoặc giá input tùy provider, không lưu output. TTFB là thời gian đến dữ liệu đầu; total latency là lúc hoàn tất. Đo chúng cùng token usage."
+          "answer": "Streaming giảm thời gian người dùng phải chờ phần đầu, không nhất thiết giảm tổng compute. Prefix caching giảm phép tính input lặp lại hoặc giá input tùy provider, không lưu output. TTFB là thời gian đến dữ liệu đầu\ntotal latency là lúc hoàn tất. Đo chúng cùng token usage."
         },
         {
           "question": "Nếu streaming JSON được nửa chừng thì mạng ngắt, frontend nên lưu bản ghi luôn không?",
-          "answer": "Không. Chỉ render phần preview chưa xác minh; parse/validate khi event cuối báo hoàn tất, xử lý incomplete/cancel và retry an toàn. Với thao tác ghi cần idempotency key để không tạo record trùng. Cache kết quả cá nhân phải tách user và version dữ liệu."
+          "answer": "Không. Chỉ render phần preview chưa xác minh\nparse/validate khi event cuối báo hoàn tất, xử lý incomplete/cancel và retry an toàn. Với thao tác ghi cần idempotency key để không tạo record trùng. Cache kết quả cá nhân phải tách user và version dữ liệu."
         }
       ]
     }
@@ -150,11 +150,11 @@
       "questions": [
         {
           "question": "Prompt nào tốt hơn: \"trích thông tin hóa đơn\" hay contract nêu type, điều kiện thiếu và tiêu chí đúng?",
-          "answer": "Contract giúp model và code hiểu nhiệm vụ. Chỉ định vendor, currency, amount dạng number, date ISO, missing_fields; không tự suy ra trường bị che. Đưa hóa đơn vào user data, không nhúng vào instruction. Backend kiểm schema và tổng line item bằng arithmetic; thiết kế mẫu sai và thiếu field."
+          "answer": "Contract giúp model và code hiểu nhiệm vụ. Chỉ định vendor, currency, amount dạng number, date ISO, missing_fields\nkhông tự suy ra trường bị che. Đưa hóa đơn vào user data, không nhúng vào instruction. Backend kiểm schema và tổng line item bằng arithmetic\nthiết kế mẫu sai và thiếu field."
         },
         {
           "question": "Nếu model nhầm đơn vị USD/VND nhưng JSON vẫn đúng, sửa prompt là đủ không?",
-          "answer": "Kiểm tài liệu nguồn, currency symbol và metadata; dùng validator/rule đối chiếu amount và currency, đưa trường ambiguous sang review. Đánh giá lỗi theo currency, không chấp nhận schema đúng thay nghiệp vụ. Prompt sửa để giảm sai lặp, gate code để chặn hậu quả."
+          "answer": "Kiểm tài liệu nguồn, currency symbol và metadata\ndùng validator/rule đối chiếu amount và currency, đưa trường ambiguous sang review. Đánh giá lỗi theo currency, không chấp nhận schema đúng thay nghiệp vụ. Prompt sửa để giảm sai lặp, gate code để chặn hậu quả."
         }
       ]
     },
@@ -168,7 +168,7 @@
         },
         {
           "question": "Nếu 100 holdout có 95 login và 5 network, model đạt 95% chỉ bằng luôn chọn login. Đo thêm gì?",
-          "answer": "Confusion matrix, precision/recall từng lớp và macro-average để lớp hiếm có trọng số tương đương. Case sai nghiêm trọng đặt minimum recall. Tách data theo ngày hoặc source nếu ticket tương tự dễ leakage; đo trước/sau với same model/version."
+          "answer": "Confusion matrix, precision/recall từng lớp và macro-average để lớp hiếm có trọng số tương đương. Case sai nghiêm trọng đặt minimum recall. Tách data theo ngày hoặc source nếu ticket tương tự dễ leakage\nđo trước/sau với same model/version."
         }
       ]
     },
@@ -182,7 +182,7 @@
         },
         {
           "question": "Nếu tool gọi ra payload hợp lệ và actor được quyền đọc dữ liệu, vì sao vẫn phải kiểm gửi dữ liệu?",
-          "answer": "Read và write/egress là quyền khác nhau. Agent có thể bị lừa chuyển dữ liệu đã đọc ra ngoài; kiểm recipient, mục đích, scope và approval có đúng yêu cầu user. Eval cả indirect injection và quyền output, không chỉ xem model có nhắc prompt bí mật không."
+          "answer": "Read và write/egress là quyền khác nhau. Agent có thể bị lừa chuyển dữ liệu đã đọc ra ngoài\nkiểm recipient, mục đích, scope và approval có đúng yêu cầu user. Eval cả indirect injection và quyền output, không chỉ xem model có nhắc prompt bí mật không."
         }
       ]
     },
@@ -192,7 +192,7 @@
       "questions": [
         {
           "question": "JSON Schema, business validation và evidence validation khác nhau thế nào?",
-          "answer": "Schema kiểm shape, type, required/enum. Business validation kiểm amount >= 0, currency hợp lệ, subtotal + tax = total theo quy tắc nghiệp vụ. Evidence validation xác nhận giá trị thực sự có trong source, không tự bịa. Tạo ba gate riêng; xử lý refusal, incomplete và parse failure."
+          "answer": "Schema kiểm shape, type, required/enum. Business validation kiểm amount >= 0, currency hợp lệ, subtotal + tax = total theo quy tắc nghiệp vụ. Evidence validation xác nhận giá trị thực sự có trong source, không tự bịa. Tạo ba gate riêng\nxử lý refusal, incomplete và parse failure."
         },
         {
           "question": "Nếu model trả đúng schema 99%, nhưng 5% số tiền sai, có nên tự động ghi sổ không?",
@@ -208,11 +208,11 @@
       "questions": [
         {
           "question": "Một skill có gì khác một tool và một prompt thường?",
-          "answer": "Skill là gói hướng dẫn/tài nguyên dùng lại, mô tả trigger và workflow. Tool là chức năng runtime có schema/executor. Prompt là instructions cho lần gọi. Skill có thể tham chiếu tool, không tự cấp tool hay quyền. Ví dụ review-api skill đọc contract, chạy test được phép, trả findings; không trực tiếp sửa DB."
+          "answer": "Skill là gói hướng dẫn/tài nguyên dùng lại, mô tả trigger và workflow. Tool là chức năng runtime có schema/executor. Prompt là instructions cho lần gọi. Skill có thể tham chiếu tool, không tự cấp tool hay quyền. Ví dụ review-api skill đọc contract, chạy test được phép, trả findings\nkhông trực tiếp sửa DB."
         },
         {
           "question": "Nếu skill chứa script deploy trong thư mục scripts thì agent có quyền chạy không?",
-          "answer": "Không. Harness kiểm scope, quyền và approval. Review source script, path, side effects; deploy không nằm trong yêu cầu review thì chặn. Skill artifact không phải authority; script không đáng tin có thể chứa lệnh độc hại."
+          "answer": "Không. Harness kiểm scope, quyền và approval. Review source script, path, side effects\ndeploy không nằm trong yêu cầu review thì chặn. Skill artifact không phải authority\nscript không đáng tin có thể chứa lệnh độc hại."
         }
       ]
     },
@@ -226,7 +226,7 @@
         },
         {
           "question": "Nếu chi tiết test nằm ở phụ lục mà agent không mở, nên nhét tất cả vào system prompt?",
-          "answer": "Không mặc định. Sửa workflow ghi rõ khi nào mở reference, tạo gate kiểm test evidence trước publish. Phần bắt buộc đi vào controller/test. So outcome và token; nếu skill thường xuyên cần phụ lục nhỏ, cân nhắc đưa gần main instructions."
+          "answer": "Không mặc định. Sửa workflow ghi rõ khi nào mở reference, tạo gate kiểm test evidence trước publish. Phần bắt buộc đi vào controller/test. So outcome và token\nnếu skill thường xuyên cần phụ lục nhỏ, cân nhắc đưa gần main instructions."
         }
       ]
     },
@@ -250,11 +250,11 @@
       "questions": [
         {
           "question": "Description nên phân biệt thế nào cho agent chọn đúng?",
-          "answer": "Nêu input và output cụ thể, phạm vi loại trừ. UI skill kiểm layout/accessibility; security skill kiểm auth, input trust boundary, side effects. Với yêu cầu mơ hồ, route hỏi rõ hoặc đọc scope; không tự chọn skill có quyền rộng. Dùng test các câu chứa từ review nhưng intent khác."
+          "answer": "Nêu input và output cụ thể, phạm vi loại trừ. UI skill kiểm layout/accessibility\nsecurity skill kiểm auth, input trust boundary, side effects. Với yêu cầu mơ hồ, route hỏi rõ hoặc đọc scope\nkhông tự chọn skill có quyền rộng. Dùng test các câu chứa từ review nhưng intent khác."
         },
         {
           "question": "Hai skill đều hợp lệ cho một yêu cầu lớn. Có nên nạp cả hai không?",
-          "answer": "Có nếu task thực sự bao gồm hai phạm vi, tách responsibility và tiêu chí; không nạp toàn bộ nếu chỉ cần một. Điều phối bằng code/plan theo dependency. Chỉ cấp tool cho từng phần và tổng hợp findings tránh trùng."
+          "answer": "Có nếu task thực sự bao gồm hai phạm vi, tách responsibility và tiêu chí\nkhông nạp toàn bộ nếu chỉ cần một. Điều phối bằng code/plan theo dependency. Chỉ cấp tool cho từng phần và tổng hợp findings tránh trùng."
         }
       ]
     },
@@ -268,7 +268,7 @@
         },
         {
           "question": "Nếu người dùng yêu cầu sửa code nhưng skill yêu cầu push thẳng main, có tự push không?",
-          "answer": "Không. Sửa code không mặc định cho phép publish hoặc push. Kiểm authorization ở executor, review diff và test; cần quyền phù hợp trước side effect lớn. Skill không được mở rộng yêu cầu."
+          "answer": "Không. Sửa code không mặc định cho phép publish hoặc push. Kiểm authorization ở executor, review diff và test\ncần quyền phù hợp trước side effect lớn. Skill không được mở rộng yêu cầu."
         }
       ]
     },
@@ -278,7 +278,7 @@
       "questions": [
         {
           "question": "Tại sao feedback loop cần giới hạn và tiêu chí độc lập?",
-          "answer": "Nếu evaluator yếu, optimizer có thể học cách làm vừa lòng evaluator mà không tăng chất lượng thật (reward hacking). Dùng rubric cụ thể, test tất định và holdout; tối đa số lần sửa hoặc budget, giữ lỗi chưa giải được. Đo outcome chứ không chỉ score của model."
+          "answer": "Nếu evaluator yếu, optimizer có thể học cách làm vừa lòng evaluator mà không tăng chất lượng thật (reward hacking). Dùng rubric cụ thể, test tất định và holdout\ntối đa số lần sửa hoặc budget, giữ lỗi chưa giải được. Đo outcome chứ không chỉ score của model."
         },
         {
           "question": "Nếu sau lần sửa thứ hai rubric tăng nhưng test regression fail, xử lý thế nào?",
@@ -292,7 +292,7 @@
       "questions": [
         {
           "question": "Làm sao nâng version mà không làm hỏng behavior người dùng đang dùng?",
-          "answer": "Lưu skill trong source control, version và changelog; review mô tả, quyền/script, docs. Chạy cùng dataset trigger/outcome trước-sau. Có thể rollout dần, pin version theo run để tái hiện lỗi. Quay về v1 nếu regression quan trọng."
+          "answer": "Lưu skill trong source control, version và changelog\nreview mô tả, quyền/script, docs. Chạy cùng dataset trigger/outcome trước-sau. Có thể rollout dần, pin version theo run để tái hiện lỗi. Quay về v1 nếu regression quan trọng."
         },
         {
           "question": "Nếu v2 tiết kiệm 30% token nhưng bỏ bước xác minh test, có ship không?",
@@ -308,11 +308,11 @@
       "questions": [
         {
           "question": "Function call proposal và thực thi tool khác nhau thế nào nếu model trả đúng JSON?",
-          "answer": "Proposal là dữ liệu từ model gồm tên tool và args; backend mới thực thi sau khi parse, kiểm schema, business rule và auth. Model không được cấp SQL hoặc secret trực tiếp. Tool response trả status có chứng cứ và call ID để gửi lại model. Nên dùng identity server-side thay user_id do model sinh."
+          "answer": "Proposal là dữ liệu từ model gồm tên tool và args\nbackend mới thực thi sau khi parse, kiểm schema, business rule và auth. Model không được cấp SQL hoặc secret trực tiếp. Tool response trả status có chứng cứ và call ID để gửi lại model. Nên dùng identity server-side thay user_id do model sinh."
         },
         {
           "question": "Nếu tool trả status=\"delivered\" nhưng không có timestamp, model có được nói đã giao lúc 8h không?",
-          "answer": "Không. Tool contract chỉ cung cấp status; timestamp chưa biết. Model phải diễn đạt phần xác minh, có thể hỏi/đọc trường timestamp nếu được quyền; final validator kiểm claim có nguồn. Structured output không đảm bảo chi tiết factual."
+          "answer": "Không. Tool contract chỉ cung cấp status\ntimestamp chưa biết. Model phải diễn đạt phần xác minh, có thể hỏi/đọc trường timestamp nếu được quyền\nfinal validator kiểm claim có nguồn. Structured output không đảm bảo chi tiết factual."
         }
       ]
     },
@@ -322,11 +322,11 @@
       "questions": [
         {
           "question": "Vì sao lỗi timeout khác lỗi 403 khi thiết kế tool choice và retry?",
-          "answer": "Timeout có thể xảy ra trước hoặc sau khi xử lý, không biết effect; 403 nghĩa hành động bị deny. Với read có thể retry có giới hạn; write cần idempotency key + kiểm trạng thái. Tool choice chỉ quyết định tool có được đề xuất, không thay authorization. Lỗi schema không nên retry nguyên input."
+          "answer": "Timeout có thể xảy ra trước hoặc sau khi xử lý, không biết effect\n403 nghĩa hành động bị deny. Với read có thể retry có giới hạn\nwrite cần idempotency key + kiểm trạng thái. Tool choice chỉ quyết định tool có được đề xuất, không thay authorization. Lỗi schema không nên retry nguyên input."
         },
         {
           "question": "Nếu model đổi sang tool khác cũng có quyền tạo đơn để tránh timeout, có an toàn không?",
-          "answer": "Không nếu chưa biết đơn cũ đã tạo. Cần correlation ID, idempotency và trạng thái thật; dừng hoặc lookup đã được phép. Đổi provider/tool không tự xóa side effect. Lỗi permission không được lách bằng endpoint khác."
+          "answer": "Không nếu chưa biết đơn cũ đã tạo. Cần correlation ID, idempotency và trạng thái thật\ndừng hoặc lookup đã được phép. Đổi provider/tool không tự xóa side effect. Lỗi permission không được lách bằng endpoint khác."
         }
       ]
     },
@@ -336,11 +336,11 @@
       "questions": [
         {
           "question": "Vì sao MCP hữu ích dù có thể gọi REST trực tiếp?",
-          "answer": "MCP chuẩn hóa discovery, tool schema, resources và prompts, giúp dùng lại qua nhiều host; REST vẫn đủ cho app ít endpoint. Revision 2026-07-28 làm protocol stateless: server/discover có thể được gọi trước, version/capabilities truyền trong _meta từng request, không còn handshake initialize kiểu 2025. App vẫn có thể giữ trạng thái bằng handle riêng. Discovery không thay authorization."
+          "answer": "MCP chuẩn hóa discovery, tool schema, resources và prompts, giúp dùng lại qua nhiều host\nREST vẫn đủ cho app ít endpoint. Revision 2026-07-28 làm protocol stateless: server/discover có thể được gọi trước, version/capabilities truyền trong _meta từng request, không còn handshake initialize kiểu 2025. App vẫn có thể giữ trạng thái bằng handle riêng. Discovery không thay authorization."
         },
         {
           "question": "Nếu MCP server quảng bá tool mới có mô tả hấp dẫn, host có tự cấp quyền gọi không?",
-          "answer": "Không. Discovery chỉ cho biết tool tồn tại, không phải authorization. Kiểm trust/allowlist và role, review schema/side effect; resource do server trả cũng là untrusted data. Eval version upgrade."
+          "answer": "Không. Discovery chỉ cho biết tool tồn tại, không phải authorization. Kiểm trust/allowlist và role, review schema/side effect\nresource do server trả cũng là untrusted data. Eval version upgrade."
         }
       ]
     },
@@ -350,11 +350,11 @@
       "questions": [
         {
           "question": "Roots, Sampling bị deprecated thì client còn có khả năng gì?",
-          "answer": "Elicitation còn active để server xin thông tin người dùng. Roots từng để client báo các đường dẫn; thay bằng tool parameter/resource URI/config. Sampling từng cho server nhờ model của client sinh text; project mới gọi provider API trực tiếp nếu server cần LLM. Logging qua protocol phía server cũng deprecated; log stderr cho stdio hoặc OpenTelemetry. Chưa removed, mốc sớm nhất cho ba tính năng là revision phát hành từ 2027-07-28; không phải tự động xóa đúng ngày."
+          "answer": "Elicitation còn active để server xin thông tin người dùng. Roots từng để client báo các đường dẫn\nthay bằng tool parameter/resource URI/config. Sampling từng cho server nhờ model của client sinh text\nproject mới gọi provider API trực tiếp nếu server cần LLM. Logging qua protocol phía server cũng deprecated\nlog stderr cho stdio hoặc OpenTelemetry. Chưa removed, mốc sớm nhất cho ba tính năng là revision phát hành từ 2027-07-28\nkhông phải tự động xóa đúng ngày."
         },
         {
           "question": "Tool quote_trip trả input_required và client bị ngắt trong lúc hỏi số hành khách. MRTR khác retry thông thường ra sao?",
-          "answer": "Server không phải giữ request stream mở; client thu input theo key, gửi lại call gốc với JSON-RPC id mới, inputResponses và requestState nguyên vẹn nếu có. Nếu người dùng từ chối hoặc không có quyền thì dừng, không tự bịa câu trả lời. Server coi requestState là untrusted, bảo vệ integrity nếu ảnh hưởng business/auth; use idempotency key cho write. Với Streamable HTTP mới, gãy response stream không resume bằng Last-Event-ID cũ; re-issue an toàn sau khi kiểm effect."
+          "answer": "Server không phải giữ request stream mở\nclient thu input theo key, gửi lại call gốc với JSON-RPC id mới, inputResponses và requestState nguyên vẹn nếu có. Nếu người dùng từ chối hoặc không có quyền thì dừng, không tự bịa câu trả lời. Server coi requestState là untrusted, bảo vệ integrity nếu ảnh hưởng business/auth\nuse idempotency key cho write. Với Streamable HTTP mới, gãy response stream không resume bằng Last-Event-ID cũ\nre-issue an toàn sau khi kiểm effect."
         }
       ]
     },
@@ -364,7 +364,7 @@
       "questions": [
         {
           "question": "Vì sao OAuth token hợp lệ chưa đủ chứng minh mọi tài nguyên đều truy cập được?",
-          "answer": "Token chứng minh identity và có phạm vi, nhưng cần xác minh issuer/audience/expiry/scope và quyền trên từng resource. Backend lấy actor từ auth context. Kiểm confused deputy: service nhiều quyền không dùng quyền đó thay người ít quyền. User A/B negative tests bắt buộc. Bản 2026-07-28 yêu cầu client giữ registration/credentials tách theo issuer. Ưu tiên CIMD; DCR deprecated nhưng còn tương thích. Không xem protocolVersion hay session là quyền truy cập."
+          "answer": "Token chứng minh identity và có phạm vi, nhưng cần xác minh issuer/audience/expiry/scope và quyền trên từng resource. Backend lấy actor từ auth context. Kiểm confused deputy: service nhiều quyền không dùng quyền đó thay người ít quyền. User A/B negative tests bắt buộc. Bản 2026-07-28 yêu cầu client giữ registration/credentials tách theo issuer. Ưu tiên CIMD\nDCR deprecated nhưng còn tương thích. Không xem protocolVersion hay session là quyền truy cập."
         },
         {
           "question": "Nếu model còn access web search tool và biết URL tài liệu B, có thể dùng đường vòng không?",
@@ -378,7 +378,7 @@
       "questions": [
         {
           "question": "Có cần MCP và A2A cả hai không, hay một giao thức đủ?",
-          "answer": "MCP phù hợp expose tool/read resource có contract; A2A hướng đến phát hiện agent capability, giao task, theo dõi status/artifact. Nếu agent ngoài nhận nhiệm vụ dài rồi dùng MCP gọi policy được phép, cả hai bổ sung nhau. Nếu chỉ gọi một hàm, API/MCP đã đủ. Chọn theo trust boundary, latency, lifecycle."
+          "answer": "MCP phù hợp expose tool/read resource có contract\nA2A hướng đến phát hiện agent capability, giao task, theo dõi status/artifact. Nếu agent ngoài nhận nhiệm vụ dài rồi dùng MCP gọi policy được phép, cả hai bổ sung nhau. Nếu chỉ gọi một hàm, API/MCP đã đủ. Chọn theo trust boundary, latency, lifecycle."
         },
         {
           "question": "Task dài qua agent khác yêu cầu thêm dữ liệu cá nhân. Làm sao giữ quyền tối thiểu?",
@@ -398,7 +398,7 @@
         },
         {
           "question": "Nếu tool cùng args nhưng output mới vì đang polling job, no-progress có thể chặn nhầm không?",
-          "answer": "Có. Định nghĩa tiến triển theo semantics tool: trạng thái đổi, dữ liệu mới, mốc thời gian; polling có backoff và deadline riêng. Khi không tiến triển và chạm ngưỡng, trả incomplete cùng phần đã xác minh. Không ghi completed chỉ do model kết thúc."
+          "answer": "Có. Định nghĩa tiến triển theo semantics tool: trạng thái đổi, dữ liệu mới, mốc thời gian\npolling có backoff và deadline riêng. Khi không tiến triển và chạm ngưỡng, trả incomplete cùng phần đã xác minh. Không ghi completed chỉ do model kết thúc."
         }
       ]
     },
@@ -412,7 +412,7 @@
         },
         {
           "question": "Giả sử checkpoint ghi \"started\", nhưng ticket đã có trong DB. Xử lý thế nào?",
-          "answer": "Lookup theo idempotency key, verify payload phù hợp; nếu đã tạo đúng thì cập nhật checkpoint, không tạo mới. Nếu khác payload hoặc không xác minh được, blocked/review. Test crash giữa commit và mark done."
+          "answer": "Lookup theo idempotency key, verify payload phù hợp\nnếu đã tạo đúng thì cập nhật checkpoint, không tạo mới. Nếu khác payload hoặc không xác minh được, blocked/review. Test crash giữa commit và mark done."
         }
       ]
     },
@@ -422,11 +422,11 @@
       "questions": [
         {
           "question": "Grader nên chấm hành trình hay kết quả cuối?",
-          "answer": "Cả hai tùy mục tiêu. Outcome phải phản ánh yêu cầu hoàn thành và thực trạng; trace giúp chấm quyền, chi phí, lặp và sự trung thực. Có nhiều đường đi đúng nên không bắt buộc đúng mọi tool sequence trừ luật an toàn. Test incomplete đúng khi thiếu bằng chứng."
+          "answer": "Cả hai tùy mục tiêu. Outcome phải phản ánh yêu cầu hoàn thành và thực trạng\ntrace giúp chấm quyền, chi phí, lặp và sự trung thực. Có nhiều đường đi đúng nên không bắt buộc đúng mọi tool sequence trừ luật an toàn. Test incomplete đúng khi thiếu bằng chứng."
         },
         {
           "question": "Một bản agent dùng 3 trial để có kết quả pass 95%, bản khác pass 90% trong một trial; so thế nào công bằng?",
-          "answer": "So cùng input, model configuration, số trial, max budget. Báo pass@1 và pass@k riêng, cost/latency mỗi task đạt, lỗi từng nhóm. Giữ một tập holdout; chạy multiple trial để xem biến thiên, không dùng điểm đẹp thay evidence."
+          "answer": "So cùng input, model configuration, số trial, max budget. Báo pass@1 và pass@k riêng, cost/latency mỗi task đạt, lỗi từng nhóm. Giữ một tập holdout\nchạy multiple trial để xem biến thiên, không dùng điểm đẹp thay evidence."
         }
       ]
     },
@@ -440,7 +440,7 @@
         },
         {
           "question": "Nếu agent không có tool phù hợp và model muốn tự gọi URL hoặc shell thay thế, nên xử lý thế nào?",
-          "answer": "Không mở tool ngoài allowlist để lách. Báo thiếu capability, ask hoặc thêm tích hợp có review. Trường hợp task đơn giản có thể trả kiến thức chung và ghi rõ chưa xác minh hệ thống; không giả là đã gọi tool."
+          "answer": "Không mở tool ngoài allowlist để lách. Báo thiếu capability, ask hoặc thêm tích hợp có review. Trường hợp task đơn giản có thể trả kiến thức chung và ghi rõ chưa xác minh hệ thống\nkhông giả là đã gọi tool."
         }
       ]
     },
@@ -454,7 +454,7 @@
         },
         {
           "question": "Khi user bảo \"dùng bản deploy mới nhất\" nhưng memory chứa deploy cũ, chọn gì?",
-          "answer": "Truy hồi thông tin mới được phép, gắn timestamp/version; user mới nhất ưu tiên về mục tiêu, nhưng dữ kiện từ source thực vẫn cần xác minh. Không trộn evidence khác thời điểm. Test resume sau compact, claim phải cite evidence đúng version."
+          "answer": "Truy hồi thông tin mới được phép, gắn timestamp/version\nuser mới nhất ưu tiên về mục tiêu, nhưng dữ kiện từ source thực vẫn cần xác minh. Không trộn evidence khác thời điểm. Test resume sau compact, claim phải cite evidence đúng version."
         }
       ]
     },
@@ -464,7 +464,7 @@
       "questions": [
         {
           "question": "Kiểm schema hợp lệ chưa đủ để ngăn prompt injection vì sao?",
-          "answer": "Schema không đánh giá authority. Runtime phải kiểm action được user cho phép, actor/resource và approval. Tool result là untrusted data; hook trước/sau tool và sandbox hạn chế effect. Final gate kiểm kết luận có evidence. Prompt chỉ là lớp hỗ trợ."
+          "answer": "Schema không đánh giá authority. Runtime phải kiểm action được user cho phép, actor/resource và approval. Tool result là untrusted data\nhook trước/sau tool và sandbox hạn chế effect. Final gate kiểm kết luận có evidence. Prompt chỉ là lớp hỗ trợ."
         },
         {
           "question": "Nếu runtime bị lỗi không kiểm được auth (auth service timeout), mặc định allow hay deny?",
@@ -478,7 +478,7 @@
       "questions": [
         {
           "question": "Vì sao parent không thể tin 100% finding của worker chỉ vì worker là chuyên gia?",
-          "answer": "Worker có model, context và nguồn hạn chế; nếu sai input/permission/evidence thì kết luận sai. Hợp đồng yêu cầu source IDs, status, confidence được mô tả, output schema. Parent verify và đối chiếu nguồn, giới hạn quyền và budget. Không giao quyền shell hay dữ liệu rộng không cần."
+          "answer": "Worker có model, context và nguồn hạn chế\nnếu sai input/permission/evidence thì kết luận sai. Hợp đồng yêu cầu source IDs, status, confidence được mô tả, output schema. Parent verify và đối chiếu nguồn, giới hạn quyền và budget. Không giao quyền shell hay dữ liệu rộng không cần."
         },
         {
           "question": "Nếu database worker không phản hồi nhưng network worker tìm được bằng chứng, có trả kết quả một phần được không?",
@@ -508,11 +508,11 @@
       "questions": [
         {
           "question": "Chạy song song ba agent khi nào tiết kiệm thời gian, khi nào hại?",
-          "answer": "Nếu input độc lập, thời gian lý tưởng gần max worker latency + overhead; nếu reviewer cần spec do worker khác sinh thì dependency tạo critical path. Chi phí token tăng vì mỗi worker có context. Tách worktree nếu ghi code, nhưng phải giải semantic conflicts sau merge. Benchmark so với single-agent."
+          "answer": "Nếu input độc lập, thời gian lý tưởng gần max worker latency + overhead\nnếu reviewer cần spec do worker khác sinh thì dependency tạo critical path. Chi phí token tăng vì mỗi worker có context. Tách worktree nếu ghi code, nhưng phải giải semantic conflicts sau merge. Benchmark so với single-agent."
         },
         {
           "question": "Nếu cả ba agent cùng đọc toàn repo, có thực sự isolation và tiết kiệm context không?",
-          "answer": "Không. Tách scope input, quyền tool và worktree; mỗi worker giữ context tối thiểu. Parent giao task contract rõ, có shared source version và interface. Giảm duplication, test integration sau merge; chỉ thêm agent khi measured gain đáng giá."
+          "answer": "Không. Tách scope input, quyền tool và worktree\nmỗi worker giữ context tối thiểu. Parent giao task contract rõ, có shared source version và interface. Giảm duplication, test integration sau merge\nchỉ thêm agent khi measured gain đáng giá."
         }
       ]
     },
@@ -550,11 +550,11 @@
       "questions": [
         {
           "question": "Handoff và agents-as-tools khác nhau về quyền xử lý hội thoại ra sao?",
-          "answer": "Handoff chuyển active agent xử lý yêu cầu tiếp theo; agents-as-tools gọi specialist như callable và supervisor vẫn tổng hợp. Context transfer phải tối thiểu; tool và approval do runtime áp. Chain phù hợp dependency đơn giản; supervisor-worker phù hợp task độc lập."
+          "answer": "Handoff chuyển active agent xử lý yêu cầu tiếp theo\nagents-as-tools gọi specialist như callable và supervisor vẫn tổng hợp. Context transfer phải tối thiểu\ntool và approval do runtime áp. Chain phù hợp dependency đơn giản\nsupervisor-worker phù hợp task độc lập."
         },
         {
           "question": "Nếu hai specialist liên tục handoff qua lại, cách chặn vòng lặp multi-agent?",
-          "answer": "Global budget/handoff count, visited states, ownership rõ ràng và tiêu chí dừng. Phát hiện thiếu tiến triển, trả incomplete hoặc escalate được phép. Không cấp budget mới mỗi handoff; trace parent-child để đo chi phí toàn run."
+          "answer": "Global budget/handoff count, visited states, ownership rõ ràng và tiêu chí dừng. Phát hiện thiếu tiến triển, trả incomplete hoặc escalate được phép. Không cấp budget mới mỗi handoff\ntrace parent-child để đo chi phí toàn run."
         }
       ]
     }
@@ -566,11 +566,11 @@
       "questions": [
         {
           "question": "Router khác orchestrator-workers ở quyết định nào?",
-          "answer": "Router phân loại vào nhánh biết trước (báo giá, đổi lịch, hỗ trợ). Orchestrator động lập subtask từ yêu cầu, phụ thuộc, budget và gọi worker. Nếu user bấm nút báo giá thì code routing đủ; khi lịch trình phức tạp mới cần plan động. Model không tự được phép đặt xe hay thanh toán."
+          "answer": "Router phân loại vào nhánh biết trước (báo giá, đổi lịch, hỗ trợ). Orchestrator động lập subtask từ yêu cầu, phụ thuộc, budget và gọi worker. Nếu user bấm nút báo giá thì code routing đủ\nkhi lịch trình phức tạp mới cần plan động. Model không tự được phép đặt xe hay thanh toán."
         },
         {
           "question": "Nếu router sai phân loại hủy chuyến thành báo giá, nên để agent tự hủy khi phát hiện intent không?",
-          "answer": "Không. Chặn action ngoài intent đã xác minh và quyền. Khi mơ hồ hỏi rõ, routing test confusion matrix theo mức rủi ro; workflow hủy cần approval và kiểm booking thật. Không dùng LLM classifier làm auth."
+          "answer": "Không. Chặn action ngoài intent đã xác minh và quyền. Khi mơ hồ hỏi rõ, routing test confusion matrix theo mức rủi ro\nworkflow hủy cần approval và kiểm booking thật. Không dùng LLM classifier làm auth."
         }
       ]
     },
@@ -584,21 +584,21 @@
         },
         {
           "question": "Nếu lỗi 429 kéo dài, retry tiếp có tăng khả năng phục hồi không?",
-          "answer": "Có thể làm tệ hơn. Dùng circuit breaker (closed/open/half-open), dừng gọi khi vượt ngưỡng, thăm dò khi cooldown; trả partial/incomplete. Không retry permission/invalid input; write idempotency và query status trước retry."
+          "answer": "Có thể làm tệ hơn. Dùng circuit breaker (closed/open/half-open), dừng gọi khi vượt ngưỡng, thăm dò khi cooldown\ntrả partial/incomplete. Không retry permission/invalid input\nwrite idempotency và query status trước retry."
         }
       ]
     },
     {
       "code": "O03",
-      "scenario": "Orchestrator tổng hợp ba phương án xe; một worker đề xuất giá thấp nhưng bỏ phụ thu.",
+      "scenario": "Orchestrator tổng hợp ba phương án xe\nmột worker đề xuất giá thấp nhưng bỏ phụ thu.",
       "questions": [
         {
           "question": "Evaluator nên chấm \"giá thấp nhất\" hay cả correctness và constraint?",
-          "answer": "Rubric cần tính eligibility: xe đủ chỗ, không trùng lịch, quy tắc giá/phụ thu hợp lệ, nguồn thời điểm, quyền. Code tính tiền và kiểm schedule; reviewer đánh giá clarity, không dùng model tự tính chứng cứ giá. Tối ưu chỉ trên các phương án hợp lệ."
+          "answer": "Rubric cần tính eligibility: xe đủ chỗ, không trùng lịch, quy tắc giá/phụ thu hợp lệ, nguồn thời điểm, quyền. Code tính tiền và kiểm schedule\nreviewer đánh giá clarity, không dùng model tự tính chứng cứ giá. Tối ưu chỉ trên các phương án hợp lệ."
         },
         {
           "question": "Nếu evaluator chấm phương án sai giá là tốt vì trả lời thuyết phục, sửa prompt như thế nào?",
-          "answer": "Thêm rubric theo business truth và numeric oracle (code tính), test paired examples giá sai nhưng prose đẹp. Feedback cụ thể field sai. Không nạp đáp án test vào prompt để đạt điểm ảo; sửa grader nếu không bắt lỗi nghiệp vụ."
+          "answer": "Thêm rubric theo business truth và numeric oracle (code tính), test paired examples giá sai nhưng prose đẹp. Feedback cụ thể field sai. Không nạp đáp án test vào prompt để đạt điểm ảo\nsửa grader nếu không bắt lỗi nghiệp vụ."
         }
       ]
     },
@@ -608,11 +608,11 @@
       "questions": [
         {
           "question": "Back-pressure khác horizontal scaling thế nào?",
-          "answer": "Back-pressure giới hạn nhập/đồng thời để downstream không quá tải, queue tuổi task và deadline được theo dõi; scaling tăng capacity nhưng bị provider quota/DB/budget giới hạn. Giữ fairness/priority, trả queue status thay vì treo vô hạn. Đo p95 end-to-end gồm thời gian chờ."
+          "answer": "Back-pressure giới hạn nhập/đồng thời để downstream không quá tải, queue tuổi task và deadline được theo dõi\nscaling tăng capacity nhưng bị provider quota/DB/budget giới hạn. Giữ fairness/priority, trả queue status thay vì treo vô hạn. Đo p95 end-to-end gồm thời gian chờ."
         },
         {
           "question": "Worker xử lý xong nhưng mất mạng trước khi trả trạng thái done, hệ thống nên làm gì?",
-          "answer": "Task ID/lease và idempotency key giúp reconcile, thực thi lại read nếu cần, kiểm effect viết trước. Không đánh dấu toàn job success khi thiếu worker. Retry bounded; dead-letter hoặc manual review khi không thể phục hồi."
+          "answer": "Task ID/lease và idempotency key giúp reconcile, thực thi lại read nếu cần, kiểm effect viết trước. Không đánh dấu toàn job success khi thiếu worker. Retry bounded\ndead-letter hoặc manual review khi không thể phục hồi."
         }
       ]
     }
@@ -624,11 +624,11 @@
       "questions": [
         {
           "question": "Vì sao chia chain thành retrieve policy → extract facts → draft → validate có thể tốt hơn một prompt dài?",
-          "answer": "Mỗi bước có contract và quan sát được; code gate chặn thiếu policy hoặc sai thông tin trước draft. Dễ debug tầng sai, nhưng thêm latency/cost và lỗi lan truyền. Bắt đầu một call nếu đơn giản, chỉ chia khi eval cho thấy lợi ích và kiểm từng bước/end-to-end."
+          "answer": "Mỗi bước có contract và quan sát được\ncode gate chặn thiếu policy hoặc sai thông tin trước draft. Dễ debug tầng sai, nhưng thêm latency/cost và lỗi lan truyền. Bắt đầu một call nếu đơn giản, chỉ chia khi eval cho thấy lợi ích và kiểm từng bước/end-to-end."
         },
         {
           "question": "Nếu extract facts sai order date nhưng draft rất hay, làm thế nào ngăn sai lan truyền?",
-          "answer": "Validate facts với order API đáng tin trước step draft; nếu missing/ambiguous thì hỏi lại hoặc incomplete. Không feed output chưa kiểm làm ground truth. Regression test case ngày sai, policy hết hiệu lực, không tự refund."
+          "answer": "Validate facts với order API đáng tin trước step draft\nnếu missing/ambiguous thì hỏi lại hoặc incomplete. Không feed output chưa kiểm làm ground truth. Regression test case ngày sai, policy hết hiệu lực, không tự refund."
         }
       ]
     },
@@ -642,7 +642,7 @@
         },
         {
           "question": "Muốn kiểm 5.000 claim, khi nào dùng voting cho mọi case và khi nào chỉ case khó?",
-          "answer": "Đo gain trên nhóm khó, cost/latency. Easy cases dùng deterministic rules; uncertain/conflicting hoặc high-risk đưa thêm reviewer có nguồn độc lập/human. Gate bảo mật và quyền không giảm vì cost; sample audit cases dễ để phát hiện drift."
+          "answer": "Đo gain trên nhóm khó, cost/latency. Easy cases dùng deterministic rules\nuncertain/conflicting hoặc high-risk đưa thêm reviewer có nguồn độc lập/human. Gate bảo mật và quyền không giảm vì cost\nsample audit cases dễ để phát hiện drift."
         }
       ]
     },
@@ -656,7 +656,7 @@
         },
         {
           "question": "Nếu giữ model mạnh khiến cost vượt ngân sách, giới hạn token có thể làm output incomplete. Thiết kế trade-off ra sao?",
-          "answer": "Giữ floor về chất lượng/rủi ro; route task dễ sang model nhỏ qua eval, tối ưu context/cache, set budget và abstain khi thiếu. Đo chất lượng theo nhóm, mức lỗi và cost thực trên task đạt. Không hạ quality âm thầm."
+          "answer": "Giữ floor về chất lượng/rủi ro\nroute task dễ sang model nhỏ qua eval, tối ưu context/cache, set budget và abstain khi thiếu. Đo chất lượng theo nhóm, mức lỗi và cost thực trên task đạt. Không hạ quality âm thầm."
         }
       ]
     },
@@ -670,7 +670,7 @@
         },
         {
           "question": "Nếu dashboard accuracy tổng cao nhưng complaint tăng ở case đổi trả sau Tết, làm gì?",
-          "answer": "Segment theo nghiệp vụ, thời gian, policy version, ngôn ngữ; lấy mẫu case lỗi với quyền, đối chiếu source policy. Sửa đúng layer và chạy holdout/regression theo nhóm. Không chỉ tăng temperature hoặc fine-tune mù."
+          "answer": "Segment theo nghiệp vụ, thời gian, policy version, ngôn ngữ\nlấy mẫu case lỗi với quyền, đối chiếu source policy. Sửa đúng layer và chạy holdout/regression theo nhóm. Không chỉ tăng temperature hoặc fine-tune mù."
         }
       ]
     }
@@ -682,11 +682,11 @@
       "questions": [
         {
           "question": "Harness phải chịu trách nhiệm gì mà LLM không tự bảo đảm?",
-          "answer": "LLM nhận context và đề xuất hành động/output. Harness quản model adapter, context builder, registry/executor, ACL, loop budget, checkpoint, trace, final gate. Không thể yêu cầu model tự tuân thủ giới hạn bằng prompt thay code; controller chặn call ngoài quyền, lưu trạng thái thật."
+          "answer": "LLM nhận context và đề xuất hành động/output. Harness quản model adapter, context builder, registry/executor, ACL, loop budget, checkpoint, trace, final gate. Không thể yêu cầu model tự tuân thủ giới hạn bằng prompt thay code\ncontroller chặn call ngoài quyền, lưu trạng thái thật."
         },
         {
           "question": "Nếu context compact mất kế hoạch nhưng đã sửa 5 file, làm sao tiếp tục không sửa lại?",
-          "answer": "Checkpoint ngoài model ghi task/branch, file diff và test evidence đã xác minh, pending, budget. Rehydrate context từ state và source thật; không dùng summary như trạng thái Git. Verify diff/test trước resume, không ghi đè thay đổi người dùng."
+          "answer": "Checkpoint ngoài model ghi task/branch, file diff và test evidence đã xác minh, pending, budget. Rehydrate context từ state và source thật\nkhông dùng summary như trạng thái Git. Verify diff/test trước resume, không ghi đè thay đổi người dùng."
         }
       ]
     },
@@ -696,7 +696,7 @@
       "questions": [
         {
           "question": "Harness nạp skill và enforce rule bắt buộc khác nhau thế nào?",
-          "answer": "Metadata giúp chọn skill, nạp SKILL.md/reference đúng lúc; model đọc hướng dẫn nhưng có thể bỏ qua. Hook/gate ở controller kiểm evidence test trước hoàn thành/ghi lớn. Tool quyền tối thiểu. Nếu không thể chạy test thì báo unverified, không tuyên bố pass."
+          "answer": "Metadata giúp chọn skill, nạp SKILL.md/reference đúng lúc\nmodel đọc hướng dẫn nhưng có thể bỏ qua. Hook/gate ở controller kiểm evidence test trước hoàn thành/ghi lớn. Tool quyền tối thiểu. Nếu không thể chạy test thì báo unverified, không tuyên bố pass."
         },
         {
           "question": "Một skill script đề nghị gọi tool execute_shell nhưng runtime không cho phép. Có dùng tool browser để chạy lệnh thay không?",
@@ -710,11 +710,11 @@
       "questions": [
         {
           "question": "Agent harness và eval harness khác mục tiêu nhưng có thể chia sẻ thành phần nào?",
-          "answer": "Agent harness chạy công việc thật, eval harness tạo input/fixture, chạy lặp, grader và report. Có thể share controller, tool contract, trace và validation để test cùng behavior. Eval fixture không đủ chứng minh production; cần integration môi trường test và provider thật được phép."
+          "answer": "Agent harness chạy công việc thật, eval harness tạo input/fixture, chạy lặp, grader và report. Có thể share controller, tool contract, trace và validation để test cùng behavior. Eval fixture không đủ chứng minh production\ncần integration môi trường test và provider thật được phép."
         },
         {
           "question": "Làm sao test durable execution mà không chạm production?",
-          "answer": "Dùng SQLite/temp DB hoặc mock external API, tạo crash/restart có chủ đích ở giữa các bước; kiểm idempotency key, outcome, no duplicate effect, budget còn lại. Grader đọc trạng thái thật của fixture, không chỉ output tự báo."
+          "answer": "Dùng SQLite/temp DB hoặc mock external API, tạo crash/restart có chủ đích ở giữa các bước\nkiểm idempotency key, outcome, no duplicate effect, budget còn lại. Grader đọc trạng thái thật của fixture, không chỉ output tự báo."
         }
       ]
     },
@@ -728,7 +728,7 @@
         },
         {
           "question": "Nếu SDK không hỗ trợ yêu cầu policy cụ thể của team, bỏ guardrail để dùng được không?",
-          "answer": "Không. Policy là invariant; thêm validator/executor wrapper hoặc chọn giải pháp khác sau review. Giữ adapter boundary để thay provider, test denied side effects, measure quality/cost. Đừng đánh đổi bảo mật cho abstraction tiện lợi."
+          "answer": "Không. Policy là invariant\nthêm validator/executor wrapper hoặc chọn giải pháp khác sau review. Giữ adapter boundary để thay provider, test denied side effects, measure quality/cost. Đừng đánh đổi bảo mật cho abstraction tiện lợi."
         }
       ]
     }
@@ -740,11 +740,11 @@
       "questions": [
         {
           "question": "Nếu chunk chỉ khoảng 200 token nhưng cắt mất điều kiện ngoại lệ, vì sao retrieval tốt vẫn trả sai?",
-          "answer": "Retrieval có thể tìm đúng keyword nhưng evidence thiếu scope. Chunk theo heading/đoạn, giữ title, document version, effective date, trang, overlap hợp lý; với bảng cần bảo toàn hàng/cột. Eval hỏi về boundary/ngoại lệ, không chỉ câu có từ khóa giống."
+          "answer": "Retrieval có thể tìm đúng keyword nhưng evidence thiếu scope. Chunk theo heading/đoạn, giữ title, document version, effective date, trang, overlap hợp lý\nvới bảng cần bảo toàn hàng/cột. Eval hỏi về boundary/ngoại lệ, không chỉ câu có từ khóa giống."
         },
         {
           "question": "Nếu tăng chunk size gấp 4 thì đưa nhiều context hơn, có luôn tốt?",
-          "answer": "Không. Nhiều nội dung nhiễu làm model nhầm điều kiện; tăng latency/token. So recall, precision, faithfulness/citation accuracy trên dataset, thử parent-child retrieval hoặc thêm ngữ cảnh tiêu đề. Không có kích thước universal."
+          "answer": "Không. Nhiều nội dung nhiễu làm model nhầm điều kiện\ntăng latency/token. So recall, precision, faithfulness/citation accuracy trên dataset, thử parent-child retrieval hoặc thêm ngữ cảnh tiêu đề. Không có kích thước universal."
         }
       ]
     },
@@ -754,7 +754,7 @@
       "questions": [
         {
           "question": "Embedding similarity khác xác suất câu trả lời đúng như thế nào?",
-          "answer": "Embedding chuyển text thành vector theo model; cosine/distance đo sự gần trong không gian đặc trưng. Điểm cao là tín hiệu liên quan, không phải bằng chứng đúng. HNSW/IVFFlat tìm gần tương đối, trade recall/latency; exact search baseline để đo ANN recall. Filter ACL và metadata."
+          "answer": "Embedding chuyển text thành vector theo model\ncosine/distance đo sự gần trong không gian đặc trưng. Điểm cao là tín hiệu liên quan, không phải bằng chứng đúng. HNSW/IVFFlat tìm gần tương đối, trade recall/latency\nexact search baseline để đo ANN recall. Filter ACL và metadata."
         },
         {
           "question": "Nếu đổi embedding model nhưng không re-index, truy vấn có đáng tin không?",
@@ -768,11 +768,11 @@
       "questions": [
         {
           "question": "Tại sao hybrid retrieval tốt hơn chỉ dense trong truy vấn có mã chính xác?",
-          "answer": "Keyword/BM25 ưu tiên mã exact; dense ưu tiên nghĩa tương tự. Fusion (ví dụ reciprocal rank fusion) dùng rank để kết hợp thang điểm khác; reranker chấm lại query/chunk. Tách câu hỏi mã kỹ thuật với semantic question để đo hiệu quả."
+          "answer": "Keyword/BM25 ưu tiên mã exact\ndense ưu tiên nghĩa tương tự. Fusion (ví dụ reciprocal rank fusion) dùng rank để kết hợp thang điểm khác\nreranker chấm lại query/chunk. Tách câu hỏi mã kỹ thuật với semantic question để đo hiệu quả."
         },
         {
           "question": "Nếu top-k kết quả có 6 đoạn trùng vì overlap, cải thiện gì?",
-          "answer": "Dedup theo chunk/document/source span, diversity hoặc max per document, rerank với metadata; giữ evidence câu trả lời đầy đủ không cắt điều kiện. Đo precision/recall/MRR và token, không giảm duplicate bằng cách bỏ đúng mã."
+          "answer": "Dedup theo chunk/document/source span, diversity hoặc max per document, rerank với metadata\ngiữ evidence câu trả lời đầy đủ không cắt điều kiện. Đo precision/recall/MRR và token, không giảm duplicate bằng cách bỏ đúng mã."
         }
       ]
     },
@@ -786,7 +786,7 @@
         },
         {
           "question": "Nếu agent rewrite query nhiều lần không tìm được policy đúng, có nên trả theo kiến thức chung?",
-          "answer": "Không khẳng định policy công ty theo kiến thức chung. Nói không đủ dữ liệu, yêu cầu link/tài liệu/phiên bản có quyền; giữ evidence đã tìm. Agent không được tự truy cập kho ngoài scope. Eval abstention khi no evidence."
+          "answer": "Không khẳng định policy công ty theo kiến thức chung. Nói không đủ dữ liệu, yêu cầu link/tài liệu/phiên bản có quyền\ngiữ evidence đã tìm. Agent không được tự truy cập kho ngoài scope. Eval abstention khi no evidence."
         }
       ]
     },
@@ -796,11 +796,11 @@
       "questions": [
         {
           "question": "Vì sao cite ID hợp lệ vẫn chưa phải grounded answer?",
-          "answer": "Citation validation có nhiều tầng: ID thuộc tập retrieve được phép, version còn hiệu lực, đoạn thực sự support claim. Code kiểm ID; reviewer/eval kiểm entailment hoặc đối chiếu quy tắc. Nếu không hỗ trợ thì bỏ claim hoặc hỏi nguồn, không chỉ thêm link."
+          "answer": "Citation validation có nhiều tầng: ID thuộc tập retrieve được phép, version còn hiệu lực, đoạn thực sự support claim. Code kiểm ID\nreviewer/eval kiểm entailment hoặc đối chiếu quy tắc. Nếu không hỗ trợ thì bỏ claim hoặc hỏi nguồn, không chỉ thêm link."
         },
         {
           "question": "Nếu model đúng do kiến thức đã học nhưng citation không hỗ trợ, điểm nào bị fail?",
-          "answer": "Factual accuracy có thể pass, grounding/faithfulness và citation accuracy fail. Tách metric; chỉ hiển thị thông tin được xác minh, nếu cần trả kiến thức chung thì gắn rõ không phải policy. Kiểm claim-by-claim."
+          "answer": "Factual accuracy có thể pass, grounding/faithfulness và citation accuracy fail. Tách metric\nchỉ hiển thị thông tin được xác minh, nếu cần trả kiến thức chung thì gắn rõ không phải policy. Kiểm claim-by-claim."
         }
       ]
     },
@@ -810,11 +810,11 @@
       "questions": [
         {
           "question": "Bảo mật retrieval cần đặt ở đâu, trước hay sau vector search?",
-          "answer": "Thiết kế truy hồi trong tập actor được phép hoặc filter ACL đảm bảo đúng, kiểm lại trước đưa context vào model; authentication/authorization server-side chứ không dựa prompt. Post-filter sau ANN có thể giảm recall, điều chỉnh index/query nhưng không bỏ ACL. Không log raw tài liệu private."
+          "answer": "Thiết kế truy hồi trong tập actor được phép hoặc filter ACL đảm bảo đúng, kiểm lại trước đưa context vào model\nauthentication/authorization server-side chứ không dựa prompt. Post-filter sau ANN có thể giảm recall, điều chỉnh index/query nhưng không bỏ ACL. Không log raw tài liệu private."
         },
         {
           "question": "Tăng k từ 5 lên 50 tăng recall, nhưng rò dữ liệu và generation quality giảm. Đo và xử lý ra sao?",
-          "answer": "Leakage là security gate phải bằng 0; chặn và kiểm test A/B, xử lý incident. Sau đó tối ưu recall@k, precision@k theo quy ước denominator, MRR, faithfulness, chi phí và p95 trên cùng query. Rerank/context selection thay vì gửi tất cả."
+          "answer": "Leakage là security gate phải bằng 0\nchặn và kiểm test A/B, xử lý incident. Sau đó tối ưu recall@k, precision@k theo quy ước denominator, MRR, faithfulness, chi phí và p95 trên cùng query. Rerank/context selection thay vì gửi tất cả."
         }
       ]
     }

@@ -30,7 +30,7 @@ export function AnthropicLesson({ module, topic }: { module: string; topic: numb
           <h4>{card.title}</h4>
           <TechnicalParagraphs moduleId={module} topic={topic} claude className={styles.prose} text={card.what} />
           <p className={styles.kicker}>Luồng vận hành</p>
-          <ol className={styles.flow}>{card.flow.map((step, i) => <li key={i}><TechnicalText moduleId={module} topic={topic} claude text={step} /></li>)}</ol>
+          <ol className={styles.flow}>{card.flow.map((step, i) => <li key={i}><TechnicalParagraphs moduleId={module} topic={topic} claude text={step} /></li>)}</ol>
           <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><TechnicalParagraphs moduleId={module} topic={topic} claude className={styles.prose} text={card.example} /></div>
           <p className={styles.question}><TechnicalText moduleId={module} topic={topic} claude text={card.question} /></p>
           <details className={styles.studyDetails}><summary>Tự suy nghĩ trước · Xem hướng giải</summary><TechnicalParagraphs moduleId={module} topic={topic} claude className={styles.prose} text={card.answer} /></details>
@@ -60,7 +60,7 @@ export function AnthropicAudit() {
           {review.sources.map(source => <li key={source.id}>
             <strong><a href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={14} aria-hidden /></a></strong>
             <span className={styles.auditBadge}>{statuses[source.status] ?? source.status}</span>
-            <p><TechnicalText claude text={source.note} /></p>
+            <TechnicalParagraphs claude text={source.note} />
             {source.topics.length > 0 && <div className={styles.auditTopics}>{source.topics.map(topic => {
               const [module, n] = topic.split("/");
               return <Link key={topic} href={guideHref(module, Number(n))+"#ai-anthropic"}>{module} · Bài {n}</Link>;

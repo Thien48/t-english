@@ -46,7 +46,7 @@ describe("technical prose formatting", () => {
     const rows=splitReadingPassage(card.what);
     expect(rows.some(row=>row.startsWith("end_turn"))).toBe(true);
     expect(rows.some(row=>row.startsWith("max_tokens"))).toBe(true);
-    expect(rows.join(" ")).toBe(card.what);
+    expect(rows.join(" ")).toBe(card.what.replace(/\s+/g," "));
     expect(splitReadingPassage('Ví dụ: "read_logs; max_tokens là nhãn".')).toEqual(['Ví dụ: "read_logs; max_tokens là nhãn".']);
     expect(splitReadingPassage("Skill dùng SKILL.md làm entry point. Nó giữ metadata.").join(" ")).toBe("Skill dùng SKILL.md làm entry point. Nó giữ metadata.");
   });
@@ -54,6 +54,12 @@ describe("technical prose formatting", () => {
     const passages = [...Object.values(beginner).flatMap(lessons=>lessons.flatMap(lesson=>[lesson.explanation,lesson.walkthrough,lesson.answer,lesson.challenge.hint,lesson.challenge.answer])), ...anthropic.cards.flatMap(card=>[card.what,card.example,card.answer,card.lab])];
     const normalize=(text:string)=>text.replace(/\s+/g," ").trim();
     for(const passage of passages) expect(normalize(splitReadingPassage(passage).join(" "))).toBe(normalize(passage));
+  });
+  it("keeps authored independent rows separate even when the next idea begins with a continuation word", () => {
+    expect(splitReadingPassage("Harness kiểm budget.\nTuy nhiên, chi phí thực vẫn phải đo.")).toEqual(["Harness kiểm budget.", "Tuy nhiên, chi phí thực vẫn phải đo."]);
+    expect(splitReadingPassage("Đọc log; xác thực quyền; chạy gate.")).toEqual(["Đọc log;", "xác thực quyền;", "chạy gate."]);
+    expect(splitReadingPassage('Ví dụ: "read_logs; max_tokens là nhãn".')).toHaveLength(1);
+    expect(splitReadingPassage("Kiểm `a;b` trước; không thay mã.")).toEqual(["Kiểm `a;b` trước;", "không thay mã."]);
   });
   it("preserves the specialized Attention explanation instead of matching a contained generic term", () => {
     const input = "Attention (cơ chế chú ý) không kiểm chứng sự thật.";

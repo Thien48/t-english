@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Popover } from "radix-ui";
 import { X, ArrowRight, Info } from "lucide-react";
 import styles from "./diagram-node-overlay.module.css";
-import { InlineTerms } from "./technical-render";
+import { ReadingRows } from "./technical-render";
 
 export type DiagramNode = {
   id: string;
@@ -68,7 +68,7 @@ export function DiagramNodeOverlay({nodes, width, height, portalContainer, mode 
             onEscapeKeyDown={e=>{e.preventDefault();close();}}>
             <div className={styles.header}><div><span>Sơ đồ · giải thích node</span><h4 id={`${prefix}-${node.id}`}>{node.label}</h4></div><Popover.Close ref={closeButton} className={styles.close} aria-label="Đóng giải thích node"><X size={18} aria-hidden/></Popover.Close></div>
             <div className={styles.body} tabIndex={0} role="region" aria-label="Nội dung giải thích node">
-              <p><InlineTerms text={node.detail}/></p>
+              <ReadingRows text={node.detail}/>
               {node.incoming.length>0&&<div className={styles.relations}><strong>Nhận từ</strong><ul>{node.incoming.map((e,i)=><li key={i}><span>{e.source}</span><ArrowRight size={14} aria-hidden/><span>{e.label}</span></li>)}</ul></div>}
               {node.outgoing.length>0&&<div className={styles.relations}><strong>Đi tiếp khi</strong><ul>{node.outgoing.map((e,i)=><li key={i} data-kind={e.kind}><span>{e.label}</span><ArrowRight size={14} aria-hidden/><span>{e.target}</span></li>)}</ul></div>}
               {!node.outgoing.length&&<p className={styles.terminal}>Điểm kết thúc của nhánh này.</p>}

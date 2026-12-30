@@ -528,7 +528,7 @@ test("Attention note previews on hover and opens on tap or keyboard without cove
     await expect(dialog).not.toBeVisible();
   }
   await page.getByText("Đọc thêm: Lý thuyết chuyên sâu", { exact: true }).click();
-  const deepTrigger = page.getByRole("button", { name: "Attention giúp một token sử dụng ngữ cảnh; xác suất cao không đồng nghĩa với sự thật." });
+  const deepTrigger = page.getByRole("button", { name: "Attention giúp một token sử dụng ngữ cảnh" });
   await deepTrigger.click();
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("link", { name: /Hugging Face/ })).toBeAttached();
@@ -816,4 +816,22 @@ test("best practice has practical gates and primary links across every topic",as
       if(module==="G8"&&topic===1){await panel.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath("harness-best-practice.png")});}
     }
   }
+});
+
+test("authored knowledge bullets remain separate on desktop and mobile in both themes", async ({page}, info) => {
+  await page.goto("/ai-engineering?module=10&topic=1#ai-theory");
+  const passage=page.locator("#ai-theory [data-technical-passage]").first();
+  await expect(passage).toBeVisible();
+  const rows=passage.locator(":scope > [data-reading-row]");
+  await expect(rows).toHaveCount(4);
+  await expect(rows.nth(0)).toContainText("Vision-language");
+  await expect(rows.nth(1)).toContainText("image generation");
+  await expect(rows.nth(1)).not.toContainText("Vision-language");
+  expect(await passage.evaluate(el => getComputedStyle(el).listStyleType)).toBe("disc");
+  expect(await rows.first().evaluate(el => getComputedStyle(el).display)).toBe("list-item");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({path:info.outputPath("authored-bullets-light.png"),fullPage:true});
+  await page.evaluate(()=>document.documentElement.classList.add("dark"));
+  await page.screenshot({path:info.outputPath("authored-bullets-dark.png"),fullPage:true});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

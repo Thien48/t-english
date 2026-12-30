@@ -3,7 +3,7 @@
   "00": "Hiểu vì sao AI có thể trả lời rất tự nhiên nhưng vẫn sai, cách nó đọc câu và các yếu tố ảnh hưởng tốc độ, chi phí.",
   "G1": "Học cách giao việc cho AI như viết yêu cầu rõ ràng cho đồng đội, rồi kiểm tra kết quả thay vì chỉ tin câu trả lời.",
   "G2": "Đóng gói những việc thường làm thành hướng dẫn tái sử dụng, chọn đúng lúc và kiểm tra kết quả.",
-  "G3": "Kết nối AI với dữ liệu và hàm backend thật, không để model tự đoán hay vượt quyền. MCP theo revision 2026-07-28: stateless request, Elicitation qua MRTR; Roots/Sampling đã deprecated.",
+  "G3": "Kết nối AI với dữ liệu và hàm backend thật, không để model tự đoán hay vượt quyền. MCP theo revision 2026-07-28: stateless request, Elicitation qua MRTR\nRoots/Sampling đã deprecated.",
   "G4": "Cho AI tự chọn bước tiếp theo, gọi công cụ, kiểm tra kết quả và dừng đúng lúc.",
   "G5": "Tìm hiểu khi nào nên chia việc cho nhiều agent, cách giao việc và ghép kết quả đáng tin.",
   "G6": "Thiết kế người điều phối giúp các công việc hoàn thành đúng thứ tự, trong ngân sách và xử lý được sự cố.",

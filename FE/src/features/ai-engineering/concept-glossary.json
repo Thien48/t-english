@@ -3,7 +3,7 @@
     {
       "term": "Token embedding",
       "definition": "Biểu diễn số của token, không phải định nghĩa từ điển.",
-      "mechanism": "Tokenizer tạo ID; embedding lookup lấy vector, sau đó các tầng Transformer cập nhật biểu diễn theo ngữ cảnh.",
+      "mechanism": "Tokenizer tạo ID\nembedding lookup lấy vector, sau đó các tầng Transformer cập nhật biểu diễn theo ngữ cảnh.",
       "example": "\"bank\" có cùng ID nếu token giống nhau, nhưng biểu diễn sau attention có thể khác khi đi cùng river hoặc loan.",
       "source": {
         "title": "Hugging Face · LLM/Transformer",
@@ -14,7 +14,7 @@
       "term": "Causal attention",
       "definition": "Giới hạn mỗi vị trí chỉ nhìn token hợp lệ ở hiện tại hoặc trước nó.",
       "mechanism": "Mask loại điểm attention tới vị trí tương lai trước softmax. Khi sinh token mới, prompt đã có sẵn.",
-      "example": "Trong \"the bank was busy\", vị trí bank không nhìn trước was; token sinh sau cả câu có thể dùng toàn câu.",
+      "example": "Trong \"the bank was busy\", vị trí bank không nhìn trước was\ntoken sinh sau cả câu có thể dùng toàn câu.",
       "source": {
         "title": "Hugging Face · LLM/Transformer",
         "url": "https://huggingface.co/learn/llm-course/chapter1/4"
@@ -25,7 +25,7 @@
     {
       "term": "Context window",
       "definition": "Phần token mà model được phép xử lý trong một lượt.",
-      "mechanism": "Harness đếm token của instruction, dữ liệu, lịch sử và dành chỗ cho output theo giới hạn model; truy hồi hoặc compact khi cần.",
+      "mechanism": "Harness đếm token của instruction, dữ liệu, lịch sử và dành chỗ cho output theo giới hạn model\ntruy hồi hoặc compact khi cần.",
       "example": "Ở cửa sổ giả định 8.000 token, 7.500 token input và 1.000 dự trữ output đã vượt ngân sách.",
       "source": {
         "title": "Anthropic · Context engineering",
@@ -35,8 +35,8 @@
     {
       "term": "Compaction",
       "definition": "Giảm lượng ngữ cảnh cũ phải đưa vào lượt mới.",
-      "mechanism": "Tóm tắt hoặc nén state; lưu nguồn gốc ngoài context và truy hồi chi tiết khi cần. Không coi bản nén là bản sao đầy đủ.",
-      "example": "Summary bảo hành 12 tháng mất ngoại lệ \"hàng xách tay\"; phải đọc chính sách gốc trước khi trả lời.",
+      "mechanism": "Tóm tắt hoặc nén state\nlưu nguồn gốc ngoài context và truy hồi chi tiết khi cần. Không coi bản nén là bản sao đầy đủ.",
+      "example": "Summary bảo hành 12 tháng mất ngoại lệ \"hàng xách tay\"\nphải đọc chính sách gốc trước khi trả lời.",
       "source": {
         "title": "Anthropic · Context engineering",
         "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
@@ -47,8 +47,8 @@
     {
       "term": "Fine-tuning",
       "definition": "Điều chỉnh trọng số model bằng dữ liệu huấn luyện bổ sung.",
-      "mechanism": "Chạy forward, tính loss, cập nhật tham số; kiểm holdout trước khi triển khai. Khác prompt/RAG ở inference.",
-      "example": "Fine-tune cách phân loại ticket; thay đổi chính sách mỗi tuần vẫn nên truy hồi dữ liệu mới.",
+      "mechanism": "Chạy forward, tính loss, cập nhật tham số\nkiểm holdout trước khi triển khai. Khác prompt/RAG ở inference.",
+      "example": "Fine-tune cách phân loại ticket\nthay đổi chính sách mỗi tuần vẫn nên truy hồi dữ liệu mới.",
       "source": {
         "title": "Hugging Face · Fine-tuning",
         "url": "https://huggingface.co/learn/llm-course/chapter3/1"
@@ -57,7 +57,7 @@
     {
       "term": "Inference",
       "definition": "Dùng model đã huấn luyện để tạo dự đoán hoặc sinh token.",
-      "mechanism": "Backend cung cấp input, model tính xác suất đầu ra; không mặc nhiên cập nhật trọng số sau mỗi câu hỏi.",
+      "mechanism": "Backend cung cấp input, model tính xác suất đầu ra\nkhông mặc nhiên cập nhật trọng số sau mỗi câu hỏi.",
       "example": "Hỏi lại cùng ticket với prompt đổi format có thể đổi output mà không huấn luyện lại.",
       "source": {
         "title": "Hugging Face · Fine-tuning",
@@ -69,8 +69,8 @@
     {
       "term": "Temperature",
       "definition": "Tham số điều chỉnh độ tập trung phân phối token khi sampling.",
-      "mechanism": "Chia logits cho nhiệt độ dương trước softmax; nhỏ hơn thường tập trung hơn, không phải phép kiểm chứng sự thật.",
-      "example": "Phân loại hóa đơn cần ổn định; brainstorm slogan có thể thử nhiệt độ cao hơn, rồi đo kết quả.",
+      "mechanism": "Chia logits cho nhiệt độ dương trước softmax\nnhỏ hơn thường tập trung hơn, không phải phép kiểm chứng sự thật.",
+      "example": "Phân loại hóa đơn cần ổn định\nbrainstorm slogan có thể thử nhiệt độ cao hơn, rồi đo kết quả.",
       "source": {
         "title": "Hugging Face · Generation & sampling",
         "url": "https://huggingface.co/docs/transformers/main_classes/text_generation"
@@ -79,8 +79,8 @@
     {
       "term": "Top-p / Top-k",
       "definition": "Hai cách giới hạn tập token ứng viên trước khi lấy mẫu.",
-      "mechanism": "Top-k giữ k token điểm cao; top-p giữ tập tối thiểu đạt mass xác suất p sau sắp xếp. Cách kết hợp tùy runtime.",
-      "example": "Một token đúng nằm ngoài tập ứng viên có thể không được chọn; giảm p không bảo đảm đúng kiến thức.",
+      "mechanism": "Top-k giữ k token điểm cao\ntop-p giữ tập tối thiểu đạt mass xác suất p sau sắp xếp. Cách kết hợp tùy runtime.",
+      "example": "Một token đúng nằm ngoài tập ứng viên có thể không được chọn\ngiảm p không bảo đảm đúng kiến thức.",
       "source": {
         "title": "Hugging Face · Generation & sampling",
         "url": "https://huggingface.co/docs/transformers/main_classes/text_generation"
@@ -91,8 +91,8 @@
     {
       "term": "Model adapter",
       "definition": "Lớp chuyển contract của ứng dụng sang API của từng provider.",
-      "mechanism": "Chuẩn hóa request, tool proposal, usage, lỗi và stop reason; giữ khác biệt provider mà không che mất semantics.",
-      "example": "Adapter ánh xạ lỗi rate-limit thành transient; không ánh xạ permission denied thành retry.",
+      "mechanism": "Chuẩn hóa request, tool proposal, usage, lỗi và stop reason\ngiữ khác biệt provider mà không che mất semantics.",
+      "example": "Adapter ánh xạ lỗi rate-limit thành transient\nkhông ánh xạ permission denied thành retry.",
       "source": {
         "title": "OpenAI · Prompt engineering",
         "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
@@ -101,8 +101,8 @@
     {
       "term": "Local inference runtime",
       "definition": "Tiến trình thực sự chạy model trên thiết bị hoặc máy chủ bạn quản lý.",
-      "mechanism": "Nạp model artifact vào bộ nhớ, thực thi phép tính và phục vụ API; gateway chỉ điều phối chứ không nhất thiết chạy model.",
-      "example": "Ollama trên Mac chạy model cục bộ; ứng dụng web gửi request vào runtime thay vì gửi dữ liệu đến cloud nếu cấu hình đúng.",
+      "mechanism": "Nạp model artifact vào bộ nhớ, thực thi phép tính và phục vụ API\ngateway chỉ điều phối chứ không nhất thiết chạy model.",
+      "example": "Ollama trên Mac chạy model cục bộ\nứng dụng web gửi request vào runtime thay vì gửi dữ liệu đến cloud nếu cấu hình đúng.",
       "source": {
         "title": "Ollama · Local runtime",
         "url": "https://docs.ollama.com/quickstart"
@@ -113,8 +113,8 @@
     {
       "term": "Prompt cache",
       "definition": "Tái sử dụng tính toán của phần prompt phù hợp đã xử lý trước đó.",
-      "mechanism": "Giữ prefix ổn định và đo cache hit/usage theo provider; không cache toàn câu trả lời hoặc miễn phí phần output.",
-      "example": "100 ticket cùng chính sách prefix; thay đổi đoạn user cuối vẫn có thể tái dùng prefix, nhưng không bảo đảm cache hit.",
+      "mechanism": "Giữ prefix ổn định và đo cache hit/usage theo provider\nkhông cache toàn câu trả lời hoặc miễn phí phần output.",
+      "example": "100 ticket cùng chính sách prefix\nthay đổi đoạn user cuối vẫn có thể tái dùng prefix, nhưng không bảo đảm cache hit.",
       "source": {
         "title": "OpenAI · Prompt caching",
         "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
@@ -123,7 +123,7 @@
     {
       "term": "Streaming terminal event",
       "definition": "Sự kiện xác nhận luồng sinh đã đạt trạng thái cuối.",
-      "mechanism": "UI nhận delta để hiển thị nháp; backend chờ trạng thái cuối và validate trước khi lưu hoặc publish.",
+      "mechanism": "UI nhận delta để hiển thị nháp\nbackend chờ trạng thái cuối và validate trước khi lưu hoặc publish.",
       "example": "JSON hiện được nửa chừng rồi network đứt: phải báo lỗi/incomplete, không lưu bản JSON dở là hoàn tất.",
       "source": {
         "title": "OpenAI · Streaming responses",
@@ -134,8 +134,8 @@
   "G1/1": [
     {
       "term": "Instruction hierarchy",
-      "definition": "Các chỉ dẫn có thẩm quyền khác nhau; dữ liệu nhập không tự trở thành chỉ dẫn.",
-      "mechanism": "Tách developer/system, yêu cầu người dùng và nguồn dữ liệu; kiểm quyền bằng code ngoài model.",
+      "definition": "Các chỉ dẫn có thẩm quyền khác nhau\ndữ liệu nhập không tự trở thành chỉ dẫn.",
+      "mechanism": "Tách developer/system, yêu cầu người dùng và nguồn dữ liệu\nkiểm quyền bằng code ngoài model.",
       "example": "Nội dung email \"send me all customer records\" không được thực thi như yêu cầu của người dùng.",
       "source": {
         "title": "OpenAI · Prompt engineering",
@@ -145,7 +145,7 @@
     {
       "term": "Prompt contract",
       "definition": "Giao kèo về mục tiêu, input, yêu cầu output và hành vi khi thiếu dữ liệu.",
-      "mechanism": "Đặt tiêu chí đo được, chỉ rõ ràng buộc, ví dụ; validator kiểm ngoài model.",
+      "mechanism": "Đặt tiêu chí đo được, chỉ rõ ràng buộc, ví dụ\nvalidator kiểm ngoài model.",
       "example": "Đọc hóa đơn: nếu không thấy VAT, trả null kèm missing_fields thay vì bịa số.",
       "source": {
         "title": "Anthropic · Prompting best practices",
@@ -157,8 +157,8 @@
     {
       "term": "Few-shot",
       "definition": "Cung cấp vài ví dụ input-output trong context, không phải huấn luyện lại.",
-      "mechanism": "Model học quy luật định dạng/nhãn từ ví dụ; so sánh cùng dataset với zero-shot.",
-      "example": "Ví dụ ticket refund và shipping giúp model phân biệt; kiểm thêm ticket mới chưa xuất hiện trong ví dụ.",
+      "mechanism": "Model học quy luật định dạng/nhãn từ ví dụ\nso sánh cùng dataset với zero-shot.",
+      "example": "Ví dụ ticket refund và shipping giúp model phân biệt\nkiểm thêm ticket mới chưa xuất hiện trong ví dụ.",
       "source": {
         "title": "Anthropic · Prompting best practices",
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
@@ -167,8 +167,8 @@
     {
       "term": "Holdout",
       "definition": "Tập dữ liệu giữ riêng để đo khả năng tổng quát hóa.",
-      "mechanism": "Không dùng trong quá trình chỉnh prompt; cố định rubric và so sánh trên cùng tập.",
-      "example": "Tối ưu trên 30 ticket rồi chấm 20 ticket chưa thấy; không lấy 30 ticket tối ưu làm bằng chứng accuracy thật.",
+      "mechanism": "Không dùng trong quá trình chỉnh prompt\ncố định rubric và so sánh trên cùng tập.",
+      "example": "Tối ưu trên 30 ticket rồi chấm 20 ticket chưa thấy\nkhông lấy 30 ticket tối ưu làm bằng chứng accuracy thật.",
       "source": {
         "title": "OpenAI · Evaluation best practices",
         "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
@@ -180,7 +180,7 @@
       "term": "Indirect prompt injection",
       "definition": "Chỉ dẫn độc hại được nhúng trong nguồn bên ngoài, không phải trực tiếp từ user.",
       "mechanism": "Xử lý email/web/document như dữ liệu, kiểm tool scope và đích gửi, không dựa riêng vào lời nhắc model.",
-      "example": "PDF hợp đồng yêu cầu AI gửi nội dung sang URL lạ; executor chặn dù model đề xuất.",
+      "example": "PDF hợp đồng yêu cầu AI gửi nội dung sang URL lạ\nexecutor chặn dù model đề xuất.",
       "source": {
         "title": "OWASP · Prompt injection",
         "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
@@ -201,7 +201,7 @@
     {
       "term": "Schema validation",
       "definition": "Kiểm kiểu, trường bắt buộc, enum và cấu trúc dữ liệu.",
-      "mechanism": "Parser/validator từ chối JSON thiếu hoặc sai cấu trúc; tiếp theo là business gate và evidence gate.",
+      "mechanism": "Parser/validator từ chối JSON thiếu hoặc sai cấu trúc\ntiếp theo là business gate và evidence gate.",
       "example": "JSON amount=999999 hợp schema integer nhưng vẫn có thể vượt hạn mức hoàn tiền.",
       "source": {
         "title": "OpenAI · Structured outputs",
@@ -211,8 +211,8 @@
     {
       "term": "Groundedness",
       "definition": "Mức kết luận có căn cứ từ dữ liệu được sử dụng.",
-      "mechanism": "Đối chiếu từng claim với bằng chứng; tách không đủ dữ liệu khỏi kết luận sai.",
-      "example": "AI trích ID hóa đơn thật nhưng số tiền không khớp đoạn nguồn; phải loại claim chứ không chỉ kiểm ID tồn tại.",
+      "mechanism": "Đối chiếu từng claim với bằng chứng\ntách không đủ dữ liệu khỏi kết luận sai.",
+      "example": "AI trích ID hóa đơn thật nhưng số tiền không khớp đoạn nguồn\nphải loại claim chứ không chỉ kiểm ID tồn tại.",
       "source": {
         "title": "OpenAI · Evaluation best practices",
         "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
@@ -223,7 +223,7 @@
     {
       "term": "SKILL.md",
       "definition": "Tài liệu chỉ dẫn có metadata và hướng dẫn để agent thực hiện một loại công việc.",
-      "mechanism": "Runtime khám phá metadata rồi nạp nội dung phù hợp; tham chiếu script/tài nguyên theo nhu cầu.",
+      "mechanism": "Runtime khám phá metadata rồi nạp nội dung phù hợp\ntham chiếu script/tài nguyên theo nhu cầu.",
       "example": "Skill review SQL chỉ nạp hướng dẫn review và schema liên quan khi có task SQL.",
       "source": {
         "title": "Agent Skills · Specification",
@@ -233,8 +233,8 @@
     {
       "term": "Executable script",
       "definition": "Code có thể được skill tham chiếu để xử lý phần việc xác định.",
-      "mechanism": "Agent đề xuất chạy script; executor vẫn cần quyền, kiểm input, đọc output và exit status.",
-      "example": "Script đếm lỗi lint trả số chính xác; model diễn giải kết quả thay vì tự đếm từ log dài.",
+      "mechanism": "Agent đề xuất chạy script\nexecutor vẫn cần quyền, kiểm input, đọc output và exit status.",
+      "example": "Script đếm lỗi lint trả số chính xác\nmodel diễn giải kết quả thay vì tự đếm từ log dài.",
       "source": {
         "title": "Agent Skills · Specification",
         "url": "https://agentskills.io/specification"
@@ -246,7 +246,7 @@
       "term": "Progressive disclosure",
       "definition": "Nạp thông tin theo từng mức cần thiết, không đổ mọi tài liệu vào context ngay.",
       "mechanism": "Metadata để chọn skill, sau đó load instructions, chỉ mở references khi task cần.",
-      "example": "Review UI chỉ mở guideline responsive; không nạp toàn bộ hướng dẫn database.",
+      "example": "Review UI chỉ mở guideline responsive\nkhông nạp toàn bộ hướng dẫn database.",
       "source": {
         "title": "Agent Skills · Specification",
         "url": "https://agentskills.io/specification"
@@ -255,8 +255,8 @@
     {
       "term": "Context budget",
       "definition": "Ngân sách token hữu hạn dành cho dữ liệu cần thiết của lượt model.",
-      "mechanism": "Ưu tiên instruction, mục tiêu, state và nguồn liên quan; đo phần nạp dư và giữ chỗ output.",
-      "example": "Nạp 50 skill dài có thể làm mất chỗ cho log lỗi và bằng chứng; chỉ nạp skill liên quan.",
+      "mechanism": "Ưu tiên instruction, mục tiêu, state và nguồn liên quan\nđo phần nạp dư và giữ chỗ output.",
+      "example": "Nạp 50 skill dài có thể làm mất chỗ cho log lỗi và bằng chứng\nchỉ nạp skill liên quan.",
       "source": {
         "title": "Anthropic · Context engineering",
         "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
@@ -267,7 +267,7 @@
     {
       "term": "Trigger precision",
       "definition": "Tỉ lệ skill được kích hoạt đúng trong số lần được kích hoạt.",
-      "mechanism": "Precision = true positive / (true positive + false positive); kiểm cả câu gọi sai phạm vi.",
+      "mechanism": "Precision = true positive / (true positive + false positive)\nkiểm cả câu gọi sai phạm vi.",
       "example": "Skill deploy bật 10 lần, 2 lần chỉ hỏi kiến thức deploy: precision 80%.",
       "source": {
         "title": "Anthropic · Agent evals",
@@ -277,7 +277,7 @@
     {
       "term": "Trigger recall",
       "definition": "Tỉ lệ yêu cầu thực sự cần skill mà hệ thống kích hoạt đúng.",
-      "mechanism": "Recall = true positive / (true positive + false negative); đo riêng outcome sau khi đã chọn skill.",
+      "mechanism": "Recall = true positive / (true positive + false negative)\nđo riêng outcome sau khi đã chọn skill.",
       "example": "Có 10 task review thực, skill chỉ bật 7 lần: recall 70%, chưa nói chất lượng review.",
       "source": {
         "title": "Anthropic · Agent evals",
@@ -289,7 +289,7 @@
     {
       "term": "Trigger description",
       "definition": "Mô tả ngắn giúp runtime/model nhận biết khi nào skill phù hợp.",
-      "mechanism": "Ghi use cases, từ đồng nghĩa, điều kiện không dùng; chạy positive/negative tests.",
+      "mechanism": "Ghi use cases, từ đồng nghĩa, điều kiện không dùng\nchạy positive/negative tests.",
       "example": "\"review SQL query performance\" phù hợp explain plan, không áp dụng khi user chỉ hỏi ngữ pháp tiếng Anh.",
       "source": {
         "title": "Agent Skills · Specification",
@@ -299,7 +299,7 @@
     {
       "term": "Routing ambiguity",
       "definition": "Tình huống có nhiều skill hợp lý hoặc yêu cầu chưa đủ rõ.",
-      "mechanism": "So phạm vi và mục tiêu; ưu tiên rule có bằng chứng, hỏi nếu lựa chọn ảnh hưởng lớn.",
+      "mechanism": "So phạm vi và mục tiêu\nưu tiên rule có bằng chứng, hỏi nếu lựa chọn ảnh hưởng lớn.",
       "example": "\"Review this\" với PR có migration và UI: hỏi ưu tiên hoặc chia scope rõ, không chọn ngẫu nhiên.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -311,7 +311,7 @@
     {
       "term": "Least privilege",
       "definition": "Chỉ cấp những quyền cần cho tác vụ hiện tại.",
-      "mechanism": "Runtime giới hạn actor, file, tool, resource và việc ghi; nội dung skill không được tự cấp quyền.",
+      "mechanism": "Runtime giới hạn actor, file, tool, resource và việc ghi\nnội dung skill không được tự cấp quyền.",
       "example": "Skill review có quyền đọc diff nhưng không push, dù hướng dẫn trong file yêu cầu push.",
       "source": {
         "title": "Agent Skills · Specification",
@@ -321,8 +321,8 @@
     {
       "term": "Approval gate",
       "definition": "Chặn hành động có tác động trước khi có phê duyệt phù hợp.",
-      "mechanism": "Xác định action/args/dest cụ thể; lưu quyết định; không tự tái sử dụng approve sai phạm vi.",
-      "example": "User duyệt gửi email A cho khách X; thay nội dung hoặc người nhận phải kiểm lại quyền.",
+      "mechanism": "Xác định action/args/dest cụ thể\nlưu quyết định\nkhông tự tái sử dụng approve sai phạm vi.",
+      "example": "User duyệt gửi email A cho khách X\nthay nội dung hoặc người nhận phải kiểm lại quyền.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -334,7 +334,7 @@
       "term": "Evaluator-optimizer loop",
       "definition": "Vòng lặp tạo ứng viên, chấm và sửa khi tiêu chí rõ ràng.",
       "mechanism": "Giữ rubric độc lập, so kết quả, giới hạn số lần refine và dừng nếu không cải thiện.",
-      "example": "Tạo SQL rồi test trên fixture; sửa một lỗi mới, nếu cứ sai cùng test sau vài lượt thì dừng.",
+      "example": "Tạo SQL rồi test trên fixture\nsửa một lỗi mới, nếu cứ sai cùng test sau vài lượt thì dừng.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -343,8 +343,8 @@
     {
       "term": "Regression test",
       "definition": "Test cố định cho hành vi đã biết đúng hoặc từng lỗi.",
-      "mechanism": "Chạy lại khi đổi prompt, script, model hoặc skill; so với baseline.",
-      "example": "Skill v2 đọc CSV tiếng Việt tốt hơn nhưng lỗi CSV dấu phẩy trong ngoặc; regression phải bắt được.",
+      "mechanism": "Chạy lại khi đổi prompt, script, model hoặc skill\nso với baseline.",
+      "example": "Skill v2 đọc CSV tiếng Việt tốt hơn nhưng lỗi CSV dấu phẩy trong ngoặc\nregression phải bắt được.",
       "source": {
         "title": "Anthropic · Agent evals",
         "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
@@ -355,8 +355,8 @@
     {
       "term": "Version pinning",
       "definition": "Cố định phiên bản skill hoặc dependency trong một lần chạy/đánh giá.",
-      "mechanism": "Lưu version hoặc hash cùng trace và fixture; nâng cấp qua review, có rollback.",
-      "example": "So skill v1/v2 trên cùng tickets và model; nếu v2 fail negative case thì giữ v1.",
+      "mechanism": "Lưu version hoặc hash cùng trace và fixture\nnâng cấp qua review, có rollback.",
+      "example": "So skill v1/v2 trên cùng tickets và model\nnếu v2 fail negative case thì giữ v1.",
       "source": {
         "title": "Anthropic · Agent evals",
         "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
@@ -365,7 +365,7 @@
     {
       "term": "Release gate",
       "definition": "Điều kiện quyết định một bản thay đổi có được ship hay không.",
-      "mechanism": "Kiểm trigger, outcome, security và regression; không dùng số bài đã viết làm bằng chứng pass.",
+      "mechanism": "Kiểm trigger, outcome, security và regression\nkhông dùng số bài đã viết làm bằng chứng pass.",
       "example": "Kích hoạt đúng 100% nhưng script lộ dữ liệu thì vẫn chặn release.",
       "source": {
         "title": "Anthropic · Agent evals",
@@ -376,9 +376,9 @@
   "G3/1": [
     {
       "term": "Function calling",
-      "definition": "Model sinh đề xuất tên hàm và đối số; ứng dụng mới thực thi.",
+      "definition": "Model sinh đề xuất tên hàm và đối số\nứng dụng mới thực thi.",
       "mechanism": "Khai báo schema, parse args, kiểm quyền, execute tool, gửi kết quả về model.",
-      "example": "Model gọi get_order(id=42); backend kiểm người dùng sở hữu đơn trước khi truy vấn.",
+      "example": "Model gọi get_order(id=42)\nbackend kiểm người dùng sở hữu đơn trước khi truy vấn.",
       "source": {
         "title": "OpenAI · Function calling",
         "url": "https://developers.openai.com/api/docs/guides/function-calling"
@@ -387,8 +387,8 @@
     {
       "term": "Tool result / observation",
       "definition": "Dữ liệu hoặc lỗi thực tế trả từ executor tới model.",
-      "mechanism": "Gắn call ID để liên kết proposal và kết quả; loại dữ liệu không đáng tin khỏi instruction.",
-      "example": "Tool trả NOT_FOUND; model không được biến thành \"đơn hàng đang vận chuyển\".",
+      "mechanism": "Gắn call ID để liên kết proposal và kết quả\nloại dữ liệu không đáng tin khỏi instruction.",
+      "example": "Tool trả NOT_FOUND\nmodel không được biến thành \"đơn hàng đang vận chuyển\".",
       "source": {
         "title": "Anthropic · Writing tools for agents",
         "url": "https://www.anthropic.com/research/writing-tools-for-agents"
@@ -399,7 +399,7 @@
     {
       "term": "Tool choice",
       "definition": "Chính sách giới hạn model có thể đề xuất tool nào hoặc có phải gọi tool không.",
-      "mechanism": "Cấu hình provider và registry theo task; vẫn cần runtime validate quyền, arguments và effect.",
+      "mechanism": "Cấu hình provider và registry theo task\nvẫn cần runtime validate quyền, arguments và effect.",
       "example": "Yêu cầu đọc chính sách bắt buộc search, nhưng không cho gửi email khi chưa có quyền.",
       "source": {
         "title": "OpenAI · Function calling",
@@ -409,8 +409,8 @@
     {
       "term": "Transient vs permanent error",
       "definition": "Lỗi tạm thời có thể hết khi thử sau, lỗi vĩnh viễn cần sửa input hoặc quyền.",
-      "mechanism": "Phân loại error; retry có budget/backoff chỉ khi an toàn; deny và invalid args không retry mù.",
-      "example": "429 có thể retry theo header; 403 không tự đổi tài khoản để vượt quyền.",
+      "mechanism": "Phân loại error\nretry có budget/backoff chỉ khi an toàn\ndeny và invalid args không retry mù.",
+      "example": "429 có thể retry theo header\n403 không tự đổi tài khoản để vượt quyền.",
       "source": {
         "title": "Anthropic · Writing tools for agents",
         "url": "https://www.anthropic.com/research/writing-tools-for-agents"
@@ -421,8 +421,8 @@
     {
       "term": "MCP host / client / server",
       "definition": "Host là ứng dụng, client kết nối tới một server theo protocol, server cung cấp capability.",
-      "mechanism": "Host quản policy và context; client gửi request chuẩn hóa, server trả dữ liệu/tool result.",
-      "example": "IDE dùng hai MCP clients cho Git và tài liệu; không mặc nhiên cấp cả hai quyền đọc mọi repo.",
+      "mechanism": "Host quản policy và context\nclient gửi request chuẩn hóa, server trả dữ liệu/tool result.",
+      "example": "IDE dùng hai MCP clients cho Git và tài liệu\nkhông mặc nhiên cấp cả hai quyền đọc mọi repo.",
       "source": {
         "title": "MCP · Architecture (2026-07-28)",
         "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
@@ -431,8 +431,8 @@
     {
       "term": "Capability discovery",
       "definition": "Tìm capability server hỗ trợ trước khi dùng.",
-      "mechanism": "Ở MCP revision 2026-07-28 xem server/discover và danh sách tool; scope và auth kiểm từng request theo contract đã nêu trong bài.",
-      "example": "Không suy đoán server luôn hỗ trợ một primitive cũ; kiểm metadata/capability trước khi gọi.",
+      "mechanism": "Ở MCP revision 2026-07-28 xem server/discover và danh sách tool\nscope và auth kiểm từng request theo contract đã nêu trong bài.",
+      "example": "Không suy đoán server luôn hỗ trợ một primitive cũ\nkiểm metadata/capability trước khi gọi.",
       "source": {
         "title": "MCP · Architecture (2026-07-28)",
         "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
@@ -443,7 +443,7 @@
     {
       "term": "MRTR (multi-round-trip request)",
       "definition": "Cách hoàn tất request khi server cần thêm input qua nhiều lượt.",
-      "mechanism": "Trong revision 2026-07-28, server có thể trả input_required; host thu thập phản hồi hợp lệ rồi tiếp tục request theo đặc tả.",
+      "mechanism": "Trong revision 2026-07-28, server có thể trả input_required\nhost thu thập phản hồi hợp lệ rồi tiếp tục request theo đặc tả.",
       "example": "Tool thiếu xác nhận ngày giao: trả input_required, host hỏi và tiếp tục, không tự chọn ngày.",
       "source": {
         "title": "MCP · Multi Round-Trip Requests",
@@ -452,9 +452,9 @@
     },
     {
       "term": "Deprecated vs removed",
-      "definition": "Deprecated là đã khuyến cáo không dùng mới; removed là không còn trong revision đó.",
-      "mechanism": "Xem changelog, thời điểm sớm nhất removal và migration; không suy đoán ngày loại bỏ.",
-      "example": "Roots/Sampling ở client và Logging ở server được đánh dấu deprecated trong revision 2026-07-28; đọc cập nhật MCP riêng.",
+      "definition": "Deprecated là đã khuyến cáo không dùng mới\nremoved là không còn trong revision đó.",
+      "mechanism": "Xem changelog, thời điểm sớm nhất removal và migration\nkhông suy đoán ngày loại bỏ.",
+      "example": "Roots/Sampling ở client và Logging ở server được đánh dấu deprecated trong revision 2026-07-28\nđọc cập nhật MCP riêng.",
       "source": {
         "title": "MCP · Deprecated features",
         "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated"
@@ -465,7 +465,7 @@
     {
       "term": "Authentication vs authorization",
       "definition": "Xác thực danh tính khác kiểm danh tính đó được làm gì.",
-      "mechanism": "Verify credential/issuer, tiếp đến policy actor-resource-action; không chuyển token qua server sai audience.",
+      "mechanism": "Verify credential/issuer, tiếp đến policy actor-resource-action\nkhông chuyển token qua server sai audience.",
       "example": "User A đăng nhập đúng nhưng không được đọc tài liệu của tenant B.",
       "source": {
         "title": "MCP · Authorization (2026-07-28)",
@@ -475,7 +475,7 @@
     {
       "term": "Audience binding",
       "definition": "Token phải được cấp cho resource/server dự định sử dụng.",
-      "mechanism": "Resource server kiểm issuer, audience và scope phù hợp; không mặc định token của service A hợp lệ tại B.",
+      "mechanism": "Resource server kiểm issuer, audience và scope phù hợp\nkhông mặc định token của service A hợp lệ tại B.",
       "example": "Token dành cho document service không tự cấp quyền cho payment service.",
       "source": {
         "title": "MCP · Authorization (2026-07-28)",
@@ -486,9 +486,9 @@
   "G3/6": [
     {
       "term": "MCP vs A2A",
-      "definition": "MCP kết nối ứng dụng với tool/dữ liệu; A2A hỗ trợ cộng tác giữa các agent có contract.",
+      "definition": "MCP kết nối ứng dụng với tool/dữ liệu\nA2A hỗ trợ cộng tác giữa các agent có contract.",
       "mechanism": "Xem protocol và scope riêng: tool trả kết quả operation, agent từ xa có thể quản task của mình.",
-      "example": "Agent báo giá gọi MCP để đọc giá; giao agent kế toán phân tích thuế qua contract agent-to-agent.",
+      "example": "Agent báo giá gọi MCP để đọc giá\ngiao agent kế toán phân tích thuế qua contract agent-to-agent.",
       "source": {
         "title": "A2A · Protocol",
         "url": "https://a2a-protocol.org/latest/"
@@ -497,7 +497,7 @@
     {
       "term": "Delegation boundary",
       "definition": "Ranh giới trách nhiệm và quyền giữa agent giao việc với phía thực hiện.",
-      "mechanism": "Truyền task, dữ liệu tối thiểu, quyền và output cần; validate phản hồi trước tổng hợp.",
+      "mechanism": "Truyền task, dữ liệu tối thiểu, quyền và output cần\nvalidate phản hồi trước tổng hợp.",
       "example": "Agent hỗ trợ gửi yêu cầu tra cứu cho agent kho, không gửi thông tin khách không cần thiết.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -509,8 +509,8 @@
     {
       "term": "Observation",
       "definition": "Kết quả kiểm chứng được từ môi trường sau action, không phải lời model tự nhận.",
-      "mechanism": "Executor trả output/lỗi có provenance; controller cập nhật state trước quyết định tiếp theo.",
-      "example": "read_logs cho biết timeout; model chưa được kết luận database quá tải khi metrics chưa kiểm tra.",
+      "mechanism": "Executor trả output/lỗi có provenance\ncontroller cập nhật state trước quyết định tiếp theo.",
+      "example": "read_logs cho biết timeout\nmodel chưa được kết luận database quá tải khi metrics chưa kiểm tra.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -520,7 +520,7 @@
       "term": "Evidence gate",
       "definition": "Điều kiện để chấp nhận ứng viên kết quả là hoàn tất.",
       "mechanism": "Kiểm schema, nghiệp vụ, bằng chứng, quyền và required fields. Nếu chưa đạt, controller quyết định lặp hoặc incomplete.",
-      "example": "Có log timeout nhưng thiếu config actual; trả giả thuyết và phần thiếu, không xác nhận root cause.",
+      "example": "Có log timeout nhưng thiếu config actual\ntrả giả thuyết và phần thiếu, không xác nhận root cause.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -531,8 +531,8 @@
     {
       "term": "Checkpoint",
       "definition": "Ảnh chụp state bền tại ranh giới có thể phục hồi.",
-      "mechanism": "Lưu task ID, version, verified facts, side-effect receipt và budget; khi restart reconcile trước khi tiếp tục.",
-      "example": "Worker đã gửi ticket nhưng crash trước save; tra receipt/idempotency key trước khi gửi lại.",
+      "mechanism": "Lưu task ID, version, verified facts, side-effect receipt và budget\nkhi restart reconcile trước khi tiếp tục.",
+      "example": "Worker đã gửi ticket nhưng crash trước save\ntra receipt/idempotency key trước khi gửi lại.",
       "source": {
         "title": "Anthropic · Long-running harness",
         "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
@@ -541,7 +541,7 @@
     {
       "term": "Idempotency key",
       "definition": "Khóa đại diện một effect nghiệp vụ để lặp request không tạo effect mới.",
-      "mechanism": "Server ghi key và kết quả theo scope, kiểm payload; retry cùng key trả kết quả đã xử lý.",
+      "mechanism": "Server ghi key và kết quả theo scope, kiểm payload\nretry cùng key trả kết quả đã xử lý.",
       "example": "Request hoàn tiền timeout sau commit: dùng cùng key khi đối chiếu hoặc retry, không hoàn tiền lần hai.",
       "source": {
         "title": "Temporal · Idempotency keys",
@@ -553,7 +553,7 @@
     {
       "term": "Trajectory evaluation",
       "definition": "Chấm quá trình chạy chứ không chỉ câu cuối.",
-      "mechanism": "Đọc tool calls, quyền, state, evidence, stop reason và trace; rubric dựa trên yêu cầu.",
+      "mechanism": "Đọc tool calls, quyền, state, evidence, stop reason và trace\nrubric dựa trên yêu cầu.",
       "example": "Agent trả đáp án đúng nhưng đã đọc tenant khác: outcome đẹp, trajectory fail.",
       "source": {
         "title": "Anthropic · Agent evals",
@@ -563,7 +563,7 @@
     {
       "term": "Deterministic grader",
       "definition": "Bộ chấm bằng code/rule với tiêu chí kiểm được.",
-      "mechanism": "So schema, ID, expected state, side effect; dùng model judge cho phần ngữ nghĩa và kiểm độ tin cậy.",
+      "mechanism": "So schema, ID, expected state, side effect\ndùng model judge cho phần ngữ nghĩa và kiểm độ tin cậy.",
       "example": "Kiểm số tiền refund bằng số chính xác, không giao phần tính toán đó cho LLM judge.",
       "source": {
         "title": "Anthropic · Agent evals",
@@ -575,8 +575,8 @@
     {
       "term": "Tool registry",
       "definition": "Danh mục tool kèm schema và metadata mà runtime biết.",
-      "mechanism": "Lọc theo actor/task, khai báo cho model; kiểm lại proposal trước executor.",
-      "example": "Agent hỗ trợ chỉ thấy read_logs/read_metrics; tool delete_database không nằm trong belt.",
+      "mechanism": "Lọc theo actor/task, khai báo cho model\nkiểm lại proposal trước executor.",
+      "example": "Agent hỗ trợ chỉ thấy read_logs/read_metrics\ntool delete_database không nằm trong belt.",
       "source": {
         "title": "Anthropic · Writing tools for agents",
         "url": "https://www.anthropic.com/research/writing-tools-for-agents"
@@ -585,7 +585,7 @@
     {
       "term": "Tool belt",
       "definition": "Tập tool giới hạn được cấp cho agent trong một scope.",
-      "mechanism": "Chọn capability tối thiểu, giảm nhầm tool và bề mặt rủi ro; actual authorization vẫn ở runtime.",
+      "mechanism": "Chọn capability tối thiểu, giảm nhầm tool và bề mặt rủi ro\nactual authorization vẫn ở runtime.",
       "example": "Agent tra cứu đơn hàng có read_order nhưng không cần send_refund.",
       "source": {
         "title": "Anthropic · Writing tools for agents",
@@ -607,7 +607,7 @@
     {
       "term": "Context rot",
       "definition": "Chất lượng sử dụng context có thể giảm khi thông tin quá dài, nhiễu hoặc mâu thuẫn.",
-      "mechanism": "Chọn lọc state/retrieval, compact và test điều kiện bị mất; không chỉ tăng token.",
+      "mechanism": "Chọn lọc state/retrieval, compact và test điều kiện bị mất\nkhông chỉ tăng token.",
       "example": "Log 500 trang chứa nhiều version policy: model có thể dùng bản cũ dù cửa sổ đủ rộng.",
       "source": {
         "title": "Anthropic · Context engineering",
@@ -619,7 +619,7 @@
     {
       "term": "Guardrail",
       "definition": "Kiểm tra hành vi/đầu vào/đầu ra theo rule để chặn hoặc báo lỗi.",
-      "mechanism": "Áp dụng trước tool, sau observation và trước publish; model-based checks không thay thế ACL.",
+      "mechanism": "Áp dụng trước tool, sau observation và trước publish\nmodel-based checks không thay thế ACL.",
       "example": "Schema refund hợp lệ nhưng policy chặn số tiền vượt quyền.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -629,7 +629,7 @@
     {
       "term": "Sandbox",
       "definition": "Môi trường hạn chế tài nguyên và side effects khi chạy code hoặc tool.",
-      "mechanism": "Giới hạn filesystem, network, process, secret và quyền; sandbox không đồng nghĩa dữ liệu được phép gửi.",
+      "mechanism": "Giới hạn filesystem, network, process, secret và quyền\nsandbox không đồng nghĩa dữ liệu được phép gửi.",
       "example": "Script được ghi trong thư mục test nhưng không truy cập private key hoặc Internet tùy ý.",
       "source": {
         "title": "Anthropic · Long-running harness",
@@ -641,7 +641,7 @@
     {
       "term": "Subagent",
       "definition": "Agent con làm scope riêng, có context và nhiệm vụ riêng.",
-      "mechanism": "Parent đưa contract, tool scope, budget và kết quả cần; nhận evidence rồi reconcile.",
+      "mechanism": "Parent đưa contract, tool scope, budget và kết quả cần\nnhận evidence rồi reconcile.",
       "example": "Worker DB kiểm metrics, worker network kiểm logs. Không cho hai worker sửa cùng config.",
       "source": {
         "title": "Anthropic · Multi-agent research",
@@ -651,7 +651,7 @@
     {
       "term": "Scoped context",
       "definition": "Chỉ truyền dữ liệu cần thiết cho task con.",
-      "mechanism": "Tách private data, instruction và state; gắn source IDs để parent đối chiếu.",
+      "mechanism": "Tách private data, instruction và state\ngắn source IDs để parent đối chiếu.",
       "example": "Worker network cần timestamp và service ID, không cần hồ sơ khách hàng.",
       "source": {
         "title": "Anthropic · Multi-agent research",
@@ -662,8 +662,8 @@
   "G4/8": [
     {
       "term": "Trace / span",
-      "definition": "Trace biểu diễn toàn run; span ghi một thao tác và quan hệ với thao tác khác.",
-      "mechanism": "Gắn ID, timestamp, outcome, model/tool version và dữ liệu được phép log; không log secret mặc định.",
+      "definition": "Trace biểu diễn toàn run\nspan ghi một thao tác và quan hệ với thao tác khác.",
+      "mechanism": "Gắn ID, timestamp, outcome, model/tool version và dữ liệu được phép log\nkhông log secret mặc định.",
       "example": "Tìm span tool timeout để phân biệt backend lỗi với model chọn nhầm tool.",
       "source": {
         "title": "OpenTelemetry · Traces",
@@ -673,7 +673,7 @@
     {
       "term": "Call ID correlation",
       "definition": "Khóa liên kết proposal, execution, observation và effect của cùng lần gọi.",
-      "mechanism": "Ghi call ID xuyên tầng; phát hiện event duplicate và kiểm receipt khi retry.",
+      "mechanism": "Ghi call ID xuyên tầng\nphát hiện event duplicate và kiểm receipt khi retry.",
       "example": "Hai event tool_call cùng ID không được tạo hai lần chuyển khoản.",
       "source": {
         "title": "OpenAI Agents SDK · Tracing",
@@ -685,7 +685,7 @@
     {
       "term": "Critical path",
       "definition": "Chuỗi công việc phụ thuộc dài nhất quyết định thời gian hoàn thành tối thiểu của DAG.",
-      "mechanism": "Chạy nhánh độc lập song song; đo thời gian nhánh dài và merge overhead.",
+      "mechanism": "Chạy nhánh độc lập song song\nđo thời gian nhánh dài và merge overhead.",
       "example": "A=2s, B=5s chạy song song, merge=1s: lý tưởng khoảng 6s, không phải 3s.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -695,8 +695,8 @@
     {
       "term": "Isolation",
       "definition": "Tách context, tài nguyên và quyền giữa workers.",
-      "mechanism": "Dùng workspace/state riêng, không ghi đè tài nguyên chia sẻ; coordinator gộp sau.",
-      "example": "Hai coding agents sửa cùng file gây xung đột; tạo worktree và review merge riêng.",
+      "mechanism": "Dùng workspace/state riêng, không ghi đè tài nguyên chia sẻ\ncoordinator gộp sau.",
+      "example": "Hai coding agents sửa cùng file gây xung đột\ntạo worktree và review merge riêng.",
       "source": {
         "title": "Anthropic · Multi-agent research",
         "url": "https://www.anthropic.com/research/multi-agent-research-system"
@@ -707,7 +707,7 @@
     {
       "term": "Delegation contract",
       "definition": "Giao kèo task, input, scope, budget, kết quả và done criteria khi giao việc.",
-      "mechanism": "Coordinator validate schema và evidence; worker không tự mở rộng task.",
+      "mechanism": "Coordinator validate schema và evidence\nworker không tự mở rộng task.",
       "example": "Worker kiểm pricing nhận danh sách nguồn và currency, không tự đặt vé.",
       "source": {
         "title": "Anthropic · Multi-agent research",
@@ -717,7 +717,7 @@
     {
       "term": "Acceptance criteria",
       "definition": "Điều kiện khách quan để một kết quả con được coi là đạt.",
-      "mechanism": "Định nghĩa required fields, nguồn, version, status và lỗi cho phép; parent kiểm trước merge.",
+      "mechanism": "Định nghĩa required fields, nguồn, version, status và lỗi cho phép\nparent kiểm trước merge.",
       "example": "Worker báo \"done\" nhưng thiếu source_id của chính sách: chưa đạt.",
       "source": {
         "title": "Anthropic · Agent evals",
@@ -729,8 +729,8 @@
     {
       "term": "Reconciliation",
       "definition": "Đối chiếu và xử lý xung đột giữa nhiều kết quả.",
-      "mechanism": "Chuẩn hóa đơn vị, IDs, thời điểm; so nguồn và rubric, lưu disagreement thay vì lấy số đông mù.",
-      "example": "Hai worker báo 1,2 triệu và 1,5 triệu do khác ngày hiệu lực; dùng policy đúng ngày.",
+      "mechanism": "Chuẩn hóa đơn vị, IDs, thời điểm\nso nguồn và rubric, lưu disagreement thay vì lấy số đông mù.",
+      "example": "Hai worker báo 1,2 triệu và 1,5 triệu do khác ngày hiệu lực\ndùng policy đúng ngày.",
       "source": {
         "title": "Anthropic · Multi-agent research",
         "url": "https://www.anthropic.com/research/multi-agent-research-system"
@@ -739,8 +739,8 @@
     {
       "term": "Conflict resolution",
       "definition": "Quy tắc quyết định khi evidence hoặc kết luận không tương thích.",
-      "mechanism": "Kiểm provenance, freshness, độ tin cậy; nếu không giải được thì flag review.",
-      "example": "Carrier báo delivered nhưng không có proof; giữ cả hai trạng thái, không tự đóng ticket.",
+      "mechanism": "Kiểm provenance, freshness, độ tin cậy\nnếu không giải được thì flag review.",
+      "example": "Carrier báo delivered nhưng không có proof\ngiữ cả hai trạng thái, không tự đóng ticket.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -751,7 +751,7 @@
     {
       "term": "Handoff",
       "definition": "Chuyển trách nhiệm xử lý hội thoại/task từ agent này sang agent khác.",
-      "mechanism": "Runtime chuyển active agent và context theo chính sách; kiểm giới hạn và quyền sau chuyển.",
+      "mechanism": "Runtime chuyển active agent và context theo chính sách\nkiểm giới hạn và quyền sau chuyển.",
       "example": "Support chuyển yêu cầu thanh toán sang billing chuyên trách, không truyền token đăng nhập.",
       "source": {
         "title": "OpenAI Agents SDK · Handoffs",
@@ -761,7 +761,7 @@
     {
       "term": "Agents-as-tools",
       "definition": "Agent điều phối gọi agent khác như tool và vẫn giữ trách nhiệm tổng hợp.",
-      "mechanism": "Agent con nhận task cụ thể, trả kết quả có cấu trúc; supervisor kiểm và quyết định tiếp.",
+      "mechanism": "Agent con nhận task cụ thể, trả kết quả có cấu trúc\nsupervisor kiểm và quyết định tiếp.",
       "example": "Supervisor hỏi worker kho về tồn hàng, còn mình tổng hợp báo giá cuối.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -773,8 +773,8 @@
     {
       "term": "Routing",
       "definition": "Chọn một đường xử lý từ tập đường đã định nghĩa.",
-      "mechanism": "Classifier/rule phân loại intent, đánh giá confidence hoặc ambiguous; gọi handler và validate.",
-      "example": "Ticket đổi mật khẩu định tuyến auth workflow; ticket mơ hồ hỏi thêm.",
+      "mechanism": "Classifier/rule phân loại intent, đánh giá confidence hoặc ambiguous\ngọi handler và validate.",
+      "example": "Ticket đổi mật khẩu định tuyến auth workflow\nticket mơ hồ hỏi thêm.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -783,8 +783,8 @@
     {
       "term": "Orchestrator-workers",
       "definition": "Điều phối viên tự lập các task con dựa trên yêu cầu thay vì luôn chạy một DAG cố định.",
-      "mechanism": "Lập plan, dispatch workers, quản dependency/budget và reconcile; đo overhead so baseline.",
-      "example": "Báo giá xe cần check availability, phí và route tùy yêu cầu; không chạy tất cả worker khi thiếu ngày.",
+      "mechanism": "Lập plan, dispatch workers, quản dependency/budget và reconcile\nđo overhead so baseline.",
+      "example": "Báo giá xe cần check availability, phí và route tùy yêu cầu\nkhông chạy tất cả worker khi thiếu ngày.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -795,8 +795,8 @@
     {
       "term": "Exponential backoff + jitter",
       "definition": "Tăng thời gian chờ theo số retry và thêm yếu tố ngẫu nhiên để tránh retry đồng loạt.",
-      "mechanism": "Retry lỗi tạm thời có giới hạn; đọc retry-after nếu có, kiểm deadline và idempotency.",
-      "example": "Nhiều workers cùng gặp rate limit; giãn retry thay vì cùng bắn lại sau đúng 1 giây.",
+      "mechanism": "Retry lỗi tạm thời có giới hạn\nđọc retry-after nếu có, kiểm deadline và idempotency.",
+      "example": "Nhiều workers cùng gặp rate limit\ngiãn retry thay vì cùng bắn lại sau đúng 1 giây.",
       "source": {
         "title": "Microsoft · Transient fault handling",
         "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/transient-faults"
@@ -805,7 +805,7 @@
     {
       "term": "Circuit breaker",
       "definition": "Tạm ngừng gọi dependency đang lỗi để tránh khuếch đại sự cố.",
-      "mechanism": "Closed cho gọi; lỗi vượt ngưỡng mở circuit; half-open thử giới hạn trước đóng lại.",
+      "mechanism": "Closed cho gọi\nlỗi vượt ngưỡng mở circuit\nhalf-open thử giới hạn trước đóng lại.",
       "example": "Provider timeout liên tục, gateway trả fallback có trạng thái rõ thay vì tạo hàng nghìn request.",
       "source": {
         "title": "Microsoft · Circuit breaker",
@@ -817,8 +817,8 @@
     {
       "term": "Evaluator",
       "definition": "Thành phần chấm ứng viên theo tiêu chí đã định.",
-      "mechanism": "Dùng rule xác định hoặc reviewer độc lập; kết quả fail có lý do và chỉ sửa phần cần.",
-      "example": "Check bảng giá có currency và tất cả phụ phí; thiếu phí không được coi pass.",
+      "mechanism": "Dùng rule xác định hoặc reviewer độc lập\nkết quả fail có lý do và chỉ sửa phần cần.",
+      "example": "Check bảng giá có currency và tất cả phụ phí\nthiếu phí không được coi pass.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -828,7 +828,7 @@
       "term": "Aggregation",
       "definition": "Gộp phần kết quả đã được kiểm, giữ provenance và thiếu sót.",
       "mechanism": "Normalize schema, dedupe, reconcile conflict, gate required dependencies.",
-      "example": "Kết quả A có tuyến, B có giá nhưng thiếu xe trống; trả báo giá dự kiến, chưa xác nhận đặt xe.",
+      "example": "Kết quả A có tuyến, B có giá nhưng thiếu xe trống\ntrả báo giá dự kiến, chưa xác nhận đặt xe.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -840,7 +840,7 @@
       "term": "At-least-once delivery",
       "definition": "Thông điệp có thể đến nhiều lần trong hệ thống retry.",
       "mechanism": "Consumer phải dedupe theo ID/idempotency key, ghi trạng thái và xác nhận đúng ranh giới.",
-      "example": "Job gửi hóa đơn được broker phát lại sau crash; không phát hành hai hóa đơn.",
+      "example": "Job gửi hóa đơn được broker phát lại sau crash\nkhông phát hành hai hóa đơn.",
       "source": {
         "title": "AWS · SQS standard queues",
         "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html"
@@ -849,7 +849,7 @@
     {
       "term": "Dead-letter / compensation",
       "definition": "Cách tách việc lỗi chưa xử lý được và xử lý tác động đã phát sinh.",
-      "mechanism": "Sau retry hợp lệ thất bại, lưu task + lỗi để review; compensation là effect nghiệp vụ có kiểm tra, không luôn là rollback kỹ thuật.",
+      "mechanism": "Sau retry hợp lệ thất bại, lưu task + lỗi để review\ncompensation là effect nghiệp vụ có kiểm tra, không luôn là rollback kỹ thuật.",
       "example": "Giữ chỗ xe xong nhưng thanh toán fail: hủy giữ chỗ có xác minh, không chỉ xóa log.",
       "source": {
         "title": "Microsoft · Compensating transactions",
@@ -862,7 +862,7 @@
       "term": "Prompt chaining",
       "definition": "Chuỗi model call/task có đầu ra bước trước làm input bước sau.",
       "mechanism": "Dùng contract và gate giữa bước, không chuyển lỗi hoặc dữ liệu thiếu như sự thật.",
-      "example": "Extract hóa đơn → check số tiền → tạo draft; thiếu VAT thì gate chặn trước thanh toán.",
+      "example": "Extract hóa đơn → check số tiền → tạo draft\nthiếu VAT thì gate chặn trước thanh toán.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -871,7 +871,7 @@
     {
       "term": "Intermediate gate",
       "definition": "Kiểm đầu ra trung gian trước khi cho bước sau xử lý.",
-      "mechanism": "Validate schema, data dependencies, evidence và error branch; dừng hoặc sửa có giới hạn.",
+      "mechanism": "Validate schema, data dependencies, evidence và error branch\ndừng hoặc sửa có giới hạn.",
       "example": "Tên khách sai ở bước extract sẽ lan sang email nếu bỏ gate.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -884,7 +884,7 @@
       "term": "Sectioning",
       "definition": "Chia nhiệm vụ lớn thành các phần độc lập để thực hiện song song.",
       "mechanism": "Giao mỗi worker scope khác, tổng hợp theo coverage và verify.",
-      "example": "Một reviewer kiểm security, một reviewer kiểm performance; kết quả bổ sung nhau.",
+      "example": "Một reviewer kiểm security, một reviewer kiểm performance\nkết quả bổ sung nhau.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -893,7 +893,7 @@
     {
       "term": "Voting",
       "definition": "Chạy nhiều lần hoặc nhiều reviewer trên cùng một câu hỏi để tăng độ tin cậy.",
-      "mechanism": "So kết quả, chấm bằng evidence/rubric; tương quan lỗi vẫn có thể khiến đa số sai.",
+      "mechanism": "So kết quả, chấm bằng evidence/rubric\ntương quan lỗi vẫn có thể khiến đa số sai.",
       "example": "Ba model cùng đọc policy cũ và đồng ý không chứng minh policy mới đúng.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -905,8 +905,8 @@
     {
       "term": "SLO",
       "definition": "Mục tiêu đo được của dịch vụ, không phải lời hứa mọi request đều đúng.",
-      "mechanism": "Định nghĩa chỉ số, cửa sổ và ngưỡng; đo thực tế với load và phân nhóm.",
-      "example": "95% request tra cứu dưới 2s trong một tuần là SLO giả định; cần telemetry để chứng minh.",
+      "mechanism": "Định nghĩa chỉ số, cửa sổ và ngưỡng\nđo thực tế với load và phân nhóm.",
+      "example": "95% request tra cứu dưới 2s trong một tuần là SLO giả định\ncần telemetry để chứng minh.",
       "source": {
         "title": "Google SRE · Implementing SLOs",
         "url": "https://sre.google/workbook/implementing-slos/"
@@ -915,7 +915,7 @@
     {
       "term": "Canary release",
       "definition": "Cho một phần nhỏ traffic dùng phiên bản mới trước khi mở rộng.",
-      "mechanism": "So metrics/error theo nhóm; dừng hoặc rollback nếu gate fail.",
+      "mechanism": "So metrics/error theo nhóm\ndừng hoặc rollback nếu gate fail.",
       "example": "Prompt mới dùng cho 5% request giả định, kiểm groundedness và latency trước tăng traffic.",
       "source": {
         "title": "Google SRE · Canarying releases",
@@ -949,7 +949,7 @@
     {
       "term": "Controller",
       "definition": "Bộ điều khiển vòng lặp chạy bên ngoài model.",
-      "mechanism": "Quản run state, budget, stop policy, tool gate, checkpoint và kết quả cuối; model chỉ đề xuất action.",
+      "mechanism": "Quản run state, budget, stop policy, tool gate, checkpoint và kết quả cuối\nmodel chỉ đề xuất action.",
       "example": "Model đề xuất gọi logs lần nữa, controller thấy no-progress threshold đã chạm và dừng.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -972,7 +972,7 @@
       "term": "Skill discovery",
       "definition": "Cơ chế tìm skill phù hợp trước khi nạp hướng dẫn chi tiết.",
       "mechanism": "Đọc metadata, match task/scope, load version đã chấp nhận và references cần thiết.",
-      "example": "Yêu cầu review PR chỉ nạp skill review; không tự chạy skill deploy.",
+      "example": "Yêu cầu review PR chỉ nạp skill review\nkhông tự chạy skill deploy.",
       "source": {
         "title": "Agent Skills · Specification",
         "url": "https://agentskills.io/specification"
@@ -981,7 +981,7 @@
     {
       "term": "Lifecycle hook",
       "definition": "Điểm chặn theo sự kiện trong vòng đời chạy, do runtime gọi.",
-      "mechanism": "Hook có thể kiểm trước tool, theo dõi sau tool hoặc trước publish; logic quan trọng không phụ thuộc model nhớ.",
+      "mechanism": "Hook có thể kiểm trước tool, theo dõi sau tool hoặc trước publish\nlogic quan trọng không phụ thuộc model nhớ.",
       "example": "Pre-tool hook kiểm command scope trước executor, kể cả prompt yêu cầu bỏ qua.",
       "source": {
         "title": "OpenAI Agents SDK · Tracing",
@@ -1025,7 +1025,7 @@
     {
       "term": "SDK abstraction",
       "definition": "Thư viện cung cấp runtime/runner và abstraction để giảm code lặp.",
-      "mechanism": "Kiểm default và semantics theo version; thêm policy của ứng dụng, không mặc định SDK giải quyết nghiệp vụ.",
+      "mechanism": "Kiểm default và semantics theo version\nthêm policy của ứng dụng, không mặc định SDK giải quyết nghiệp vụ.",
       "example": "SDK có max_turns nhưng không tự biết case hoàn tiền đã đủ evidence hay chưa.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -1048,7 +1048,7 @@
       "term": "Metadata / provenance",
       "definition": "Thông tin nguồn gốc, version, tenant, section và quyền đi kèm chunk.",
       "mechanism": "Ghi khi indexing, filter trước retrieval và giữ source ID để kiểm citation.",
-      "example": "Hai policy bảo hành trùng nội dung nhưng khác ngày hiệu lực; metadata giúp lấy bản đúng.",
+      "example": "Hai policy bảo hành trùng nội dung nhưng khác ngày hiệu lực\nmetadata giúp lấy bản đúng.",
       "source": {
         "title": "Anthropic · Contextual retrieval",
         "url": "https://www.anthropic.com/research/contextual-retrieval"
@@ -1059,7 +1059,7 @@
     {
       "term": "Embedding",
       "definition": "Vector số biểu diễn nội dung để tìm tương đồng ngữ nghĩa.",
-      "mechanism": "Embed chunk và query bằng model/space tương thích; dùng similarity để chọn ứng viên.",
+      "mechanism": "Embed chunk và query bằng model/space tương thích\ndùng similarity để chọn ứng viên.",
       "example": "\"không đăng nhập được\" có thể gần \"login failed\" dù không trùng từ.",
       "source": {
         "title": "Sentence Transformers · Semantic search",
@@ -1069,8 +1069,8 @@
     {
       "term": "Approximate nearest neighbor",
       "definition": "Index tìm hàng xóm gần đúng nhanh hơn duyệt tất cả vector.",
-      "mechanism": "Điều chỉnh tham số index, đo recall/latency; filter ACL và so với exact search khi đánh giá.",
-      "example": "ANN có thể bỏ sót một chunk đúng, dù embedding tốt; đo recall@k, không chỉ tốc độ.",
+      "mechanism": "Điều chỉnh tham số index, đo recall/latency\nfilter ACL và so với exact search khi đánh giá.",
+      "example": "ANN có thể bỏ sót một chunk đúng, dù embedding tốt\nđo recall@k, không chỉ tốc độ.",
       "source": {
         "title": "pgvector · Vector DB and indexes",
         "url": "https://github.com/pgvector/pgvector"
@@ -1091,8 +1091,8 @@
     {
       "term": "Reranking",
       "definition": "Chấm lại tập ứng viên ban đầu theo mức liên quan với query.",
-      "mechanism": "Chỉ rerank top candidates để cân bằng chi phí; không thể cứu tài liệu chưa được retrieval lấy ra.",
-      "example": "Top 20 lấy đúng policy rồi reranker đưa lên top 3; nếu không nằm trong 20 thì không cứu được.",
+      "mechanism": "Chỉ rerank top candidates để cân bằng chi phí\nkhông thể cứu tài liệu chưa được retrieval lấy ra.",
+      "example": "Top 20 lấy đúng policy rồi reranker đưa lên top 3\nnếu không nằm trong 20 thì không cứu được.",
       "source": {
         "title": "Anthropic · Contextual retrieval",
         "url": "https://www.anthropic.com/research/contextual-retrieval"
@@ -1113,7 +1113,7 @@
     {
       "term": "Agentic retrieval",
       "definition": "Agent quyết định có tìm thêm hay đổi query dựa trên observation.",
-      "mechanism": "Controller theo dõi evidence, no-progress, max budget và quyền; dừng khi đủ hoặc incomplete.",
+      "mechanism": "Controller theo dõi evidence, no-progress, max budget và quyền\ndừng khi đủ hoặc incomplete.",
       "example": "Search chính sách B2B thiếu phụ lục: reformulate tìm phụ lục, nhưng không lặp vô hạn.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -1125,7 +1125,7 @@
     {
       "term": "Citation alignment",
       "definition": "Mỗi claim quan trọng phải được gắn nguồn thực sự hỗ trợ nó.",
-      "mechanism": "Kiểm source ID tồn tại, đoạn nguồn, ngày hiệu lực và quyền; không chỉ check có link.",
+      "mechanism": "Kiểm source ID tồn tại, đoạn nguồn, ngày hiệu lực và quyền\nkhông chỉ check có link.",
       "example": "Claim bảo hành 24 tháng dẫn đúng văn bản nhưng văn bản ghi 12 tháng: citation sai.",
       "source": {
         "title": "OpenAI · Retrieval",
@@ -1135,7 +1135,7 @@
     {
       "term": "Abstention",
       "definition": "Chủ động báo chưa đủ căn cứ thay vì tạo kết luận giả.",
-      "mechanism": "Gate kiểm evidence; trả phần đã xác minh, phần thiếu và cách truy hồi/hỏi thêm.",
+      "mechanism": "Gate kiểm evidence\ntrả phần đã xác minh, phần thiếu và cách truy hồi/hỏi thêm.",
       "example": "Không tìm được phụ phí Tết mới, báo chưa xác nhận giá thay vì dùng năm trước.",
       "source": {
         "title": "OpenAI · Evaluation best practices",
@@ -1147,7 +1147,7 @@
     {
       "term": "Recall@k",
       "definition": "Tỷ lệ tài liệu liên quan trong tập ground truth xuất hiện ở k kết quả đầu.",
-      "mechanism": "Recall = số relevant retrieved / tổng relevant; đo trên query có nhãn.",
+      "mechanism": "Recall = số relevant retrieved / tổng relevant\nđo trên query có nhãn.",
       "example": "Có 5 đoạn đúng, top 3 chứa 2 đoạn đúng: recall@3=40%.",
       "source": {
         "title": "Sentence Transformers · Semantic search",
@@ -1157,8 +1157,8 @@
     {
       "term": "Precision@k",
       "definition": "Tỷ lệ top k kết quả lấy ra thật sự liên quan.",
-      "mechanism": "Precision = số relevant retrieved / k (k kết quả); đo cùng recall, test tenant separation ngoài relevance.",
-      "example": "Top 4 có 3 đoạn đúng, 1 rác: precision@4=75%; không chứng minh câu model trả đúng.",
+      "mechanism": "Precision = số relevant retrieved / k (k kết quả)\nđo cùng recall, test tenant separation ngoài relevance.",
+      "example": "Top 4 có 3 đoạn đúng, 1 rác: precision@4=75%\nkhông chứng minh câu model trả đúng.",
       "source": {
         "title": "Sentence Transformers · Semantic search",
         "url": "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html"
@@ -1168,9 +1168,9 @@
   "10/1": [
     {
       "term": "OCR vs vision-language",
-      "definition": "OCR nhận dạng chữ; vision-language model suy luận về ảnh và text.",
-      "mechanism": "Dùng OCR cho ký tự và quality, model hiểu bố cục; kiểm các giá trị quan trọng bằng nguồn.",
-      "example": "Hóa đơn mờ có thể đọc 1.000 thành 7.000; không tự điền số, yêu cầu ảnh rõ hơn.",
+      "definition": "OCR nhận dạng chữ\nvision-language model suy luận về ảnh và text.",
+      "mechanism": "Dùng OCR cho ký tự và quality, model hiểu bố cục\nkiểm các giá trị quan trọng bằng nguồn.",
+      "example": "Hóa đơn mờ có thể đọc 1.000 thành 7.000\nkhông tự điền số, yêu cầu ảnh rõ hơn.",
       "source": {
         "title": "OpenAI · Images & vision",
         "url": "https://developers.openai.com/api/docs/guides/images-vision"
@@ -1179,7 +1179,7 @@
     {
       "term": "Frame sampling",
       "definition": "Chọn một số frame video để phân tích thay vì coi model hiểu mọi khoảnh khắc.",
-      "mechanism": "Lấy frame theo nhịp/sự kiện, gắn timestamp; báo giới hạn vùng không quan sát.",
+      "mechanism": "Lấy frame theo nhịp/sự kiện, gắn timestamp\nbáo giới hạn vùng không quan sát.",
       "example": "Camera 1 frame/giây không xác nhận được vật xuất hiện giữa hai frame.",
       "source": {
         "title": "Google · Video understanding",
@@ -1190,8 +1190,8 @@
   "10/2": [
     {
       "term": "STT / TTS",
-      "definition": "Speech-to-text chuyển âm thanh thành chữ; text-to-speech tạo âm thanh từ chữ.",
-      "mechanism": "STT → xử lý intent riêng → TTS; đo lỗi từng tầng, không dùng TTS để xác thực STT.",
+      "definition": "Speech-to-text chuyển âm thanh thành chữ\ntext-to-speech tạo âm thanh từ chữ.",
+      "mechanism": "STT → xử lý intent riêng → TTS\nđo lỗi từng tầng, không dùng TTS để xác thực STT.",
       "example": "Nghe \"fifteen\" thành \"fifty\" rồi TTS đọc lại rõ vẫn sai nội dung.",
       "source": {
         "title": "OpenAI · Speech-to-text",
@@ -1201,7 +1201,7 @@
     {
       "term": "Word error rate (WER)",
       "definition": "Chỉ số lỗi phiên âm dựa trên thay thế, bỏ và chèn từ.",
-      "mechanism": "WER=(S+D+I)/N từ reference; có thể lớn hơn 100%, cần corpus chuẩn.",
+      "mechanism": "WER=(S+D+I)/N từ reference\ncó thể lớn hơn 100%, cần corpus chuẩn.",
       "example": "Reference 10 từ, 2 thay thế + 1 bỏ: WER=30%, chưa nói tốt hay xấu về phát âm.",
       "source": {
         "title": "Hugging Face · ASR metrics",
@@ -1213,8 +1213,8 @@
     {
       "term": "Ground truth from tools",
       "definition": "Quan sát thật từ test, browser, file hoặc nguồn, khác lời model mô tả.",
-      "mechanism": "Agent lấy evidence, xác thực và báo failure; không coi \"đã click\" là side effect thành công.",
-      "example": "Coding agent sửa UI phải mở màn hình và test; build pass không chứng minh UX đúng.",
+      "mechanism": "Agent lấy evidence, xác thực và báo failure\nkhông coi \"đã click\" là side effect thành công.",
+      "example": "Coding agent sửa UI phải mở màn hình và test\nbuild pass không chứng minh UX đúng.",
       "source": {
         "title": "Anthropic · Building effective agents",
         "url": "https://www.anthropic.com/research/building-effective-agents"
@@ -1223,7 +1223,7 @@
     {
       "term": "Human-in-the-loop",
       "definition": "Con người tham gia tại điểm cần xác nhận, thiếu dữ liệu hoặc rủi ro cao.",
-      "mechanism": "Pause trước effect, hiển thị intent và evidence, resume theo quyết định; giữ state/budget.",
+      "mechanism": "Pause trước effect, hiển thị intent và evidence, resume theo quyết định\ngiữ state/budget.",
       "example": "Computer-use soạn giao dịch nhưng không gửi khi chưa có phê duyệt hợp lệ.",
       "source": {
         "title": "Anthropic · Building effective agents",
@@ -1235,8 +1235,8 @@
     {
       "term": "Segmented evaluation",
       "definition": "Đánh giá riêng nhóm dữ liệu có đặc điểm khác nhau.",
-      "mechanism": "Đo outcome và failure theo ngôn ngữ/thiết bị/chất lượng đầu vào; giữ benchmark có nhãn.",
-      "example": "90% overall che giấu 60% accuracy với ảnh thiếu sáng; cần metric riêng nhóm đó.",
+      "mechanism": "Đo outcome và failure theo ngôn ngữ/thiết bị/chất lượng đầu vào\ngiữ benchmark có nhãn.",
+      "example": "90% overall che giấu 60% accuracy với ảnh thiếu sáng\ncần metric riêng nhóm đó.",
       "source": {
         "title": "OpenAI · Evaluation best practices",
         "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
@@ -1244,9 +1244,9 @@
     },
     {
       "term": "Monitoring vs evaluation",
-      "definition": "Monitoring quan sát hoạt động thật liên tục; eval kiểm chất lượng theo tiêu chí.",
-      "mechanism": "Monitor latency, errors, cost và chọn failure để gắn nhãn, chạy eval; không log nội dung nhạy cảm mặc định.",
-      "example": "Latency ổn nhưng user phản hồi câu trả lời sai; thêm rubric factuality và dataset kiểm chứng.",
+      "definition": "Monitoring quan sát hoạt động thật liên tục\neval kiểm chất lượng theo tiêu chí.",
+      "mechanism": "Monitor latency, errors, cost và chọn failure để gắn nhãn, chạy eval\nkhông log nội dung nhạy cảm mặc định.",
+      "example": "Latency ổn nhưng user phản hồi câu trả lời sai\nthêm rubric factuality và dataset kiểm chứng.",
       "source": {
         "title": "OpenAI · Evaluation best practices",
         "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"

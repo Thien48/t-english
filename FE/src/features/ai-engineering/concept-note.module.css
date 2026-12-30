@@ -120,3 +120,19 @@
   overflow-wrap: anywhere;
 }
 .definitionTerm { color: var(--accent); font-weight: var(--weight-strong); }
+
+/* Native list items make independent ideas scannable without losing inline terms. */
+ul.readingPassage {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+.readingPassage > .readingRow {
+  display: list-item;
+  padding-inline-start: .2rem;
+  border: 0;
+}
+.readingPassage > .readingRow::marker { color: var(--accent); }
+.inlineReading { white-space: pre-line; }
+.noteList { margin: 6px 0; padding-inline-start: 1.25rem; list-style: disc; }
+.noteList > li { margin-block: 4px; overflow-wrap: anywhere; }
+.noteList > li::marker { color: var(--accent); }
