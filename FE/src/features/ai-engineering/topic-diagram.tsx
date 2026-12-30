@@ -61,11 +61,30 @@ function CompactionVisual() {
   </section>;
 }
 
+function getTopicVisual(data: DiagramData, moduleId: string, topic: number) {
+  const agent = moduleId === "G4" ? agentDiagrams[data.code as keyof typeof agentDiagrams] : undefined;
+  return agent ? {...agent,assetId:data.code} : allTopics[`${moduleId}/${topic}`];
+}
+
+// Reuse the exact same Archify asset and hotspot metadata as the detailed
+// operation panel. The theory view deliberately omits the long trace and gates.
+export function TheoryDiagramPreview({ data, moduleId, topic }: { data: DiagramData; moduleId: string; topic: number }) {
+  const archify = getTopicVisual(data,moduleId,topic);
+  const textProps = {moduleId,topic};
+  return <figure className={styles.theoryDiagram} data-theory-diagram={`${moduleId}/${topic}`}>
+    <figcaption className={styles.heading}>
+      <div className={styles.kicker}><Layers3 size={17} aria-hidden /><span>Archify · Hình dung cơ chế</span></div>
+      <strong>{data.title}</strong>
+      <TechnicalParagraphs text={data.caption} {...textProps}/>
+    </figcaption>
+    <div className={styles.archifyCanvas}><DiagramViewer id={archify.assetId} diagram={archify} topic nodes={hotspots[archify.assetId]} regionLabel="Sơ đồ Archify trong lý thuyết" /></div>
+  </figure>;
+}
+
 export function TopicDiagram({ data, moduleId, topic }: { data: DiagramData; moduleId: string; topic: number }) {
   const internal = moduleId === "00" && topic === 1;
   const compaction = moduleId === "00" && topic === 2;
-  const agent = moduleId === "G4" ? agentDiagrams[data.code as keyof typeof agentDiagrams] : undefined;
-  const archify = agent ? {...agent,assetId:data.code} : allTopics[`${moduleId}/${topic}`];
+  const archify = getTopicVisual(data,moduleId,topic);
   const textProps = {moduleId,topic};
   const isLoop = data.code === "F01" || data.code === "A01" || data.code === "H01" || data.code === "S06" || data.code === "O03";
   return <figure className={styles.diagram} aria-labelledby="topic-diagram-title">

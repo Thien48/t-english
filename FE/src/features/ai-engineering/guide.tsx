@@ -10,7 +10,7 @@ import questionLadders from "./question-ladders.json";
 import { WorkedChallenge } from "./worked-challenge";
 import moduleIntros from "./module-intros.json";
 import { ModuleDiagram } from "./module-diagram";
-import { TopicDiagram } from "./topic-diagram";
+import { TopicDiagram, TheoryDiagramPreview } from "./topic-diagram";
 import { BestPracticeLesson, hasBestPractice } from "./best-practices";
 import topicDiagrams from "./topic-diagrams.json";
 import sourceAudit from "./source-audit.json";
@@ -19,7 +19,7 @@ import { AnthropicLesson, AnthropicAudit, hasAnthropicAddition } from "./anthrop
 import { AnthropicComparison } from "./anthropic-comparison";
 import { LessonSections, type LessonPart } from "./lesson-sections";
 import { TheoryLesson } from "./theory-lesson";
-import { PracticalExample } from "./practical-example";
+import { PracticalExample, PracticalExamplePreview } from "./practical-example";
 import { getLessonTerms, TechnicalText, TechnicalParagraphs } from "./technical-text";
 import { ConceptGlossary } from "./concept-glossary";
 import { StopPolicyLesson } from "./stop-policy-lesson";
@@ -99,6 +99,8 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         <TheoryLesson moduleId={moduleId} topic={topic}
           terms={<ReadingParagraphs {...termContext} text={beginner.explanation} attentionNote={code === "F01" ? "Attention (cơ chế chú ý)" : undefined} />}
           glossary={<ConceptGlossary moduleId={moduleId} topic={topic} />}
+          diagram={<TheoryDiagramPreview data={topicDiagrams[moduleId][topic - 1]} moduleId={moduleId} topic={topic} />}
+          casePreview={<PracticalExamplePreview moduleId={moduleId} topic={topic} />}
           exampleExtra={code === "F01" ? <BankExamples /> : undefined} />
         <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs {...termContext} text={theory} /><ReadingParagraphs {...termContext} text={detailed.concept} attentionNote={code === "F01" ? "Attention giúp một token sử dụng ngữ cảnh" : undefined} /></details>
       </section>) },

@@ -19,7 +19,7 @@ export function groupLessonParts<T extends {id:string}>(parts:readonly T[]){
 
 export const lessonPartPurposes:Record<string,string> = {
   "ai-scenario":"Hiểu vấn đề thực tế và lý do cần kiến thức này.",
-  "ai-theory":"Nắm bản chất, cơ chế, ví dụ và những điều dễ hiểu sai.",
+  "ai-theory":"Nắm bản chất, đối chiếu cơ chế với sơ đồ, đọc ví dụ và những điều dễ hiểu sai.",
   "ai-example":"Đọc tình huống hoàn chỉnh, đầu vào, cách xử lý, kết quả, lý do và trường hợp sai.",
   "ai-steps":"Theo dõi luồng xử lý từng bước và sơ đồ vận hành.",
   "ai-practice":"Tự áp dụng vào tình huống hoặc Python lab với tiêu chí kiểm thử.",

@@ -406,3 +406,15 @@
 .caseNext p { color:var(--muted); margin-top:4px; line-height:1.55; font-size:var(--text-secondary); }
 .caseNext > a { min-height:44px; display:inline-flex; align-items:center; }
 .caseStudy .casePayloadText { font-family:inherit; font-size:1rem; line-height:1.7; }
+
+/* One reading surface: diagram first on narrow screens, alongside the
+   explanation when enough room is available. Never force a horizontal scroll. */
+.theoryMechanismLayout { display:grid; gap:var(--space-4); min-width:0; align-items:start; grid-template-columns:minmax(0,1fr); }
+.theoryMechanismLayout > div { min-width:0; }
+.theoryMechanismText,.theoryCaseBody { display:grid; gap:var(--space-3); min-width:0; }
+.theoryMechanismText > .textLink,.theoryCaseBody > .textLink { justify-self:start; gap:6px; color:var(--accent); font-weight:var(--weight-strong); }
+.theoryMechanismText > .textLink svg,.theoryCaseBody > .textLink svg { flex:none; }
+.theoryCaseBody { padding-block:var(--space-3) var(--space-2); }
+@media (min-width:1100px) {
+  .theoryMechanismLayout { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+}

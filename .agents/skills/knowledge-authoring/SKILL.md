@@ -98,6 +98,13 @@ Output: "Fixture kiểm logic, vẫn cần eval tích hợp với model thật."
 - Preserve existing runnable exercises and production labs. If a topic has no separate lab, state that clearly instead of implying a graded challenge is a completed implementation. Link to the lab (when present) or the independent challenge.
 - Validate every topic's six blocks, technical consistency, explicit safety/failure contrast and mobile reading layout. Keep the theory and case examples complementary, not text duplicates.
 
+## Connect theory, visualization and operation
+
+- In every theory lesson, show the existing topic Archify diagram alongside the ordered mechanism; on mobile, stack the diagram above the mechanism. Use the same exported asset/hotspot metadata as detailed operation, including accessible zoom and node inspection. Do not redraw a divergent diagram or imply a one-to-one mapping from teaching bullets to graph nodes unless authored.
+- Keep the separate Vận hành panel intact: detailed stages, branch/stop conditions, module diagram and technical trace. Link to it from the theory mechanism.
+- Keep the short concept illustration in theory. Offer an independently collapsible walkthrough of the same practical case's scenario and processing steps, linking to the full case with input, expected/observed output, rationale and failure. Do not author duplicate variants of the same case.
+- Check every topic's diagram identity against Vận hành; test open/close, focus, hover/tap, section navigation, text-size preferences and layout across desktop, tablet and phone.
+
 ## Publish gate (instruction + few-shot + validation)
 
 1. Review all affected sections, including foundations, G1–G9, application modules, supplemental Anthropic, best practices, labs, glossary and deep-dive answers.

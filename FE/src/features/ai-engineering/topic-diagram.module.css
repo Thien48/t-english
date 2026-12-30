@@ -70,3 +70,7 @@
 .readingFlow summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--accent); font-weight: var(--weight-strong); }
 .readingFlow ol { list-style: decimal; margin: 0; padding: 8px 0 4px 22px; display: grid; gap: 12px; }
 .readingFlow ul { list-style: disc; padding-left: 20px; margin: 4px 0 0; }
+
+/* A lightweight view of the same source diagram, next to the theory steps. */
+.theoryDiagram { display:grid; gap:var(--space-3); min-width:0; margin:0; padding:var(--space-3); border:1px solid var(--line); border-radius:var(--radius-control); background:var(--detail); align-self:start; }
+.theoryDiagram .heading strong { color:var(--text); font-weight:var(--weight-strong); line-height:1.45; text-wrap:balance; }

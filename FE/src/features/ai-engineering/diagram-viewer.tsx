@@ -10,7 +10,7 @@ type Diagram = { title: string; alt: string; width: number; height: number };
 const MIN_ZOOM = 15;
 const MAX_ZOOM = 250;
 
-export function DiagramViewer({ id, diagram, topic = false, nodes = [] }: { id: string; diagram: Diagram; topic?: boolean; nodes?: DiagramNode[] }) {
+export function DiagramViewer({ id, diagram, topic = false, nodes = [], regionLabel }: { id: string; diagram: Diagram; topic?: boolean; nodes?: DiagramNode[]; regionLabel?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -63,7 +63,7 @@ export function DiagramViewer({ id, diagram, topic = false, nodes = [] }: { id: 
   const hasNodes = nodes.length > 0;
   const canInspect = hasNodes && nodes.every(node=>node.width * zoom / 100 >= 44 && node.height * zoom / 100 >= 44);
   return <>
-    <div className={styles.diagramScroll} role="region" aria-label={topic ? "Sơ đồ Archify chủ đề" : "Sơ đồ toàn module"}>
+    <div className={styles.diagramScroll} role="region" aria-label={regionLabel ?? (topic ? "Sơ đồ Archify chủ đề" : "Sơ đồ toàn module")}>
       {(["light", "dark"] as const).map(selectedTheme => <div key={selectedTheme} className={selectedTheme === "light" ? styles.lightDiagram : styles.darkDiagram}>
         <div className={styles.diagramPreviewFrame}>
           <button type="button" className={styles.diagramPreviewButton} onClick={event => show(event, selectedTheme)} aria-label={`Mở sơ đồ ${diagram.title} ở kích thước lớn`}>

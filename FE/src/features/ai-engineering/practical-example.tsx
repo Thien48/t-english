@@ -22,6 +22,24 @@ function formatPayload(text: string) {
   catch { return { text, structured:false }; }
 }
 
+// An optional short path through the *same* case, not a second authored example.
+export function PracticalExamplePreview({moduleId,topic}:{moduleId:string;topic:number}) {
+  const lesson=cases[`${moduleId}/${topic}`];
+  const termContext={moduleId,topic};
+  return <details className={styles.studyDetails} data-theory-case-preview>
+    <summary>Theo dõi cách xử lý qua ví dụ thực tế</summary>
+    <div className={styles.theoryCaseBody}>
+      <strong>{lesson.title}</strong>
+      <p className={styles.caseNote}>Tình huống giả lập. Đây là luồng rút gọn, không phải kết quả chạy thật.</p>
+      <TechnicalParagraphs {...termContext} className={styles.prose} text={lesson.scenario} />
+      <ol className={styles.answerSteps} aria-label="Các bước xử lý trong ví dụ thực tế">{lesson.steps.map((step,index) =>
+        <li key={index}><span className={styles.answerStepNumber} aria-hidden="true">{index+1}</span><p><TechnicalText {...termContext} text={step}/></p></li>
+      )}</ol>
+      <a className={styles.textLink} href="#ai-example">Xem đầu vào, kết quả và trường hợp sai <ArrowRight size={17} aria-hidden /></a>
+    </div>
+  </details>;
+}
+
 export function PracticalExample({ moduleId, topic, hasLab, priorNote }: {
   moduleId: string; topic: number; hasLab: boolean; priorNote?: string;
 }) {
