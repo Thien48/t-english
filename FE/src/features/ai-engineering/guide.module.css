@@ -390,3 +390,19 @@
 .misconceptions p:last-child > strong { color:var(--accent); }
 .sectionPurpose { margin:0; color:var(--muted); font-size:var(--text-secondary); line-height:1.55; }
 .sectionPurpose strong { color:var(--text); }
+
+/* Worked examples: chronological reading, explicit comparison, and a visible
+   bridge to independent practice. Reuse the handbook's semantic tokens. */
+.caseTitle { margin:0; font-size:1.1rem; line-height:1.45; font-weight:var(--weight-strong); text-wrap:balance; }
+.caseBlock { display:grid; gap:var(--space-2); min-width:0; }
+.caseBlock h4 { display:flex; align-items:center; gap:8px; margin:0; color:var(--accent); font-size:1rem; font-weight:var(--weight-strong); line-height:1.45; }
+.caseBlock h4 svg { flex:none; }
+.caseBlock p { max-width:76ch; line-height:1.75; }
+.caseContrast { display:grid; gap:var(--space-3); grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+.caseContrast > .caseBlock { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-control); padding:var(--space-3); align-content:start; }
+.caseContrast > .caseBlock:last-child h4 { color:var(--text); }
+.caseNext { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-3); padding-top:var(--space-3); border-top:1px solid var(--line); }
+.caseNext > div { min-width:0; flex:1 1 240px; }
+.caseNext p { color:var(--muted); margin-top:4px; line-height:1.55; font-size:var(--text-secondary); }
+.caseNext > a { min-height:44px; display:inline-flex; align-items:center; }
+.caseStudy .casePayloadText { font-family:inherit; font-size:1rem; line-height:1.7; }

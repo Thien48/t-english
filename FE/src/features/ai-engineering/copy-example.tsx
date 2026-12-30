@@ -16,6 +16,6 @@ export function CopyExample({ input, output }: { input: string; output: string }
   }
   return <div className={styles.copyWrap}>
     <button type="button" className={styles.copyButton} onClick={copy}>{status === "copied" ? <Check size={17} aria-hidden /> : <Copy size={17} aria-hidden />}{status === "copied" ? "Đã sao chép" : "Sao chép ví dụ"}</button>
-    <span className={styles.copyStatus} role="status">{status === "failed" ? "Không sao chép được. Bạn có thể chọn văn bản bên dưới." : status === "copied" ? "Đã sao chép đầu vào và kết quả." : ""}</span>
+    <span className={styles.copyStatus} role="status">{status === "failed" ? "Không sao chép được. Bạn có thể chọn trực tiếp văn bản trong ví dụ." : status === "copied" ? "Đã sao chép đầu vào và kết quả." : ""}</span>
   </div>;
 }

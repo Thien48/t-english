@@ -25,8 +25,8 @@ export function TheoryLesson({moduleId,topic,terms,glossary,exampleExtra}:{
       )}</ol>
     </section>
     <section className={styles.theoryBlock} data-theory-part="example">
-      <h4>Ví dụ xuyên suốt</h4>
-      <p className={styles.caseNote}>Tình huống minh họa, không phải số đo production.</p>
+      <h4>Ví dụ minh họa khái niệm</h4>
+      <p className={styles.caseNote}>Minh họa ngắn một khái niệm. Xem tình huống đầy đủ trong phần Ví dụ thực tế.</p>
       <TechnicalParagraphs className={styles.prose} text={lesson.example}/>
       {exampleExtra}
     </section>

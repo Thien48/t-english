@@ -89,6 +89,15 @@ Output: "Fixture kiểm logic, vẫn cần eval tích hợp với model thật."
 - Make examples countable or observable (e.g. exact records, measured time under a given assumption, rejected action, changed state). Label invented figures and data. Do not claim actual benchmarks or implementation results. Define terms with actor/inputs/outputs and limitations, not synonyms or unrelated examples.
 - Navigation follows the learning journey: Hiểu kiến thức (scenario/theory/example), Áp dụng (operation/lab/best practice), Đào sâu (production/deep reading/comparison), Đánh giá và tổng kết (self-check/challenge/source review/sources). The selected section explains its role. Preserve bookmarks and all existing sections when groups or order change.
 
+## Two levels of examples (concept vs application)
+
+- Keep the theory illustration short (2–4 sentences), focused on a single relationship rather than a full trace.
+- In the separately named "Ví dụ thực tế" panel, author a topic-specific case: scenario (actor, task, state, constraints) → input → ordered processing (who/what acts and what it checks) → expected output → reason why the design works → contrasting wrong case.
+- If simulated observed output differs from the expected outcome, label them separately. Never imply a real run or production data.
+- Few-shot: theory: "Agent báo đã tạo 10 câu, DB chỉ có 8. Grader kiểm outcome, không tin vào lời tự báo hoàn thành." Practical example: create 10 A2 Past Simple questions with a single correct answer each; collect trace, verify database count/schema and level/answer rubric; expected 10 valid, observed 8 including 2 off-level (hypothetical), mark fail; contrast grading the agent's success message alone.
+- Preserve existing runnable exercises and production labs. If a topic has no separate lab, state that clearly instead of implying a graded challenge is a completed implementation. Link to the lab (when present) or the independent challenge.
+- Validate every topic's six blocks, technical consistency, explicit safety/failure contrast and mobile reading layout. Keep the theory and case examples complementary, not text duplicates.
+
 ## Publish gate (instruction + few-shot + validation)
 
 1. Review all affected sections, including foundations, G1–G9, application modules, supplemental Anthropic, best practices, labs, glossary and deep-dive answers.

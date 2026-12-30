@@ -20,7 +20,7 @@ test("AI handbook is paginated, bookmarkable and readable", async ({ page }, tes
   await page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first().scrollIntoViewIfNeeded();
   await expect.poll(() => page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first().evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   if (page.viewportSize()!.width <= 700) await expect(page.getByLabel("Luồng đọc trên điện thoại")).toBeVisible();
-  await openPart(page,"Ví dụ");
+  await openPart(page,"Ví dụ thực tế");
   await expect(page.getByRole("heading", { name: /Ví dụ thực tế/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Đầu vào" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Kết quả mong đợi" })).toBeVisible();
@@ -311,7 +311,7 @@ test("MCP lessons teach the published 2026-07-28 revision and label legacy conce
   const reading=graph.getByRole("list",{name:"Luồng vận hành của chủ đề"});
   await expect(reading).toContainText("input_required");
   await expect(reading).toContainText("inputResponses");
-  await openPart(page,"Ví dụ");
+  await openPart(page,"Ví dụ thực tế");
   await expect(page.locator("#ai-example pre").first()).toContainText("elicitation/create");
   await openPart(page,"Nguồn & checkpoint");
   await page.locator("#ai-module-sources summary").click();
@@ -423,16 +423,16 @@ test("lesson menu shows one focused part, preserves deep links, keyboard, histor
   await expect(page.locator("#ai-scenario")).toBeHidden();
   await expect(visibleParts).toHaveCount(1);
   await page.getByRole("navigation",{name:"Phần trước và phần tiếp theo"}).getByRole("link",{name:/Phần tiếp theo Ví dụ/}).click();
-  await expect(active).toHaveText("Ví dụ");
+  await expect(active).toHaveText("Ví dụ thực tế");
   await expect(page.locator("#ai-example")).toBeVisible();
   await expect(page.locator("#ai-theory")).toBeHidden();
   await expect(active).toBeFocused();
   await page.goBack();
   await expect(active).toHaveText("Lý thuyết");
   await page.goForward();
-  await expect(active).toHaveText("Ví dụ");
+  await expect(active).toHaveText("Ví dụ thực tế");
   await page.reload();
-  await expect(active).toHaveText("Ví dụ");
+  await expect(active).toHaveText("Ví dụ thực tế");
   await openPart(page,"So sánh 2 cách");
   await expect(page.locator("#ai-compare")).toBeVisible();
   await expect(visibleParts).toHaveCount(1);
@@ -939,6 +939,9 @@ test("all theory lessons connect concepts to mechanisms, examples and misconcept
       await expect(panel).toBeVisible();
       const blocks=panel.locator("[data-theory-part]");
       expect(await blocks.evaluateAll(els=>els.map(el=>el.getAttribute("data-theory-part")))).toEqual(["nature","mechanism","example","misconceptions","terms"]);
+      const practical=page.locator(`[data-practical-case="${module}/${topic}"]`);
+      await expect(practical).toHaveCount(1);
+      await expect(practical.locator("[data-case-part=processing] li")).toHaveCount(3);
       for(const part of ["nature","mechanism","example","misconceptions"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
       const terms=panel.locator('[data-theory-part="terms"]');
       await expect(terms).not.toHaveAttribute("open","");
@@ -954,7 +957,7 @@ test("all theory lessons connect concepts to mechanisms, examples and misconcept
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
       if(module==="G4"&&topic===3){
         const example=panel.locator('[data-theory-part="example"]');
-        for(const term of ["Task","Trial","Trace","Outcome","Grader","Evaluation","8 câu","fail"])await expect(example).toContainText(term);
+        for(const term of ["Trial","outcome","Grader","8 câu","fail"])await expect(example).toContainText(term);
         await expect(menu.getByRole("group",{name:"Áp dụng"}).getByRole("link")).toHaveText(["Vận hành","Thực chiến","Best practice"]);
         await expect(menu.locator("[data-lesson-purpose]")).toContainText("điều dễ hiểu sai");
         await menu.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath("theory-menu.png")});
@@ -966,4 +969,33 @@ test("all theory lessons connect concepts to mechanisms, examples and misconcept
       }
     }
   }
+});
+
+test("practical examples teach the full case and preserve real lab navigation", async ({page}, info) => {
+  await page.goto("/ai-engineering?module=G4&topic=5#ai-example");
+  const example=page.locator("[data-practical-case]");
+  await expect(example).toBeVisible();
+  expect(await example.locator("[data-case-part]").evaluateAll(els=>els.map(e=>e.getAttribute("data-case-part")))).toEqual(["scenario","input","processing","output","why","wrong"]);
+  await expect(example.locator("[data-case-part=processing] li")).toHaveCount(3);
+  await expect(example.locator("[data-case-part=processing]")).toContainText("session đã xác thực");
+  await expect(example.locator("[data-case-part=wrong]")).toContainText("Context A chứa A2");
+  await expect(example.getByRole("link",{name:"Mở Thử thách"})).toBeVisible();
+  await expect(page.getByRole("navigation",{name:"Trong bài học"}).getByRole("link",{name:"Thực chiến",exact:true})).toHaveCount(0);
+  await example.scrollIntoViewIfNeeded();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await example.screenshot({path:info.outputPath("practical-memory-light.png")});
+  await page.locator("html").evaluate(el=>el.classList.add("dark"));
+  await example.screenshot({path:info.outputPath("practical-memory-dark.png")});
+  await page.goto("/ai-engineering?module=G4&topic=3#ai-example");
+  await expect(example.locator("[data-case-part=output]")).toContainText("10 câu");
+  await expect(example.locator("[data-case-part=observation]")).toContainText("DB chỉ có 8 câu");
+  await expect(example.locator("[data-case-part=observation]")).toContainText("trial FAIL");
+  const note=example.getByText("Đọc thêm: ghi chú kỹ thuật liên quan",{exact:true});
+  await expect(note).toBeVisible();
+  await expect(note.locator("..")).not.toHaveAttribute("open","");
+  await note.click();
+  await expect(note.locator("..")).toContainText("pass@3");
+  await example.getByRole("link",{name:"Mở Thực chiến"}).click();
+  await expect(page.locator("#ai-practice")).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Thực hành & kiểm chứng"})).toBeVisible();
 });

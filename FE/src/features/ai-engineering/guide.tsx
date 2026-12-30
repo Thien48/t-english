@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Lightbulb, ListChecks } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Lightbulb, ListChecks } from "lucide-react";
 import { AppCard } from "@/components/app-card";
 import { notFound } from "next/navigation";
 import content from "./content.json";
@@ -19,7 +19,7 @@ import { AnthropicLesson, AnthropicAudit, hasAnthropicAddition } from "./anthrop
 import { AnthropicComparison } from "./anthropic-comparison";
 import { LessonSections, type LessonPart } from "./lesson-sections";
 import { TheoryLesson } from "./theory-lesson";
-import { CopyExample } from "./copy-example";
+import { PracticalExample } from "./practical-example";
 import { getLessonTerms, TechnicalText, TechnicalParagraphs } from "./technical-text";
 import { ConceptGlossary } from "./concept-glossary";
 import { StopPolicyLesson } from "./stop-policy-lesson";
@@ -41,10 +41,6 @@ function ReadingParagraphs(props: { text: string; moduleId?: string; topic?: num
   return <TechnicalParagraphs {...props} className={styles.prose} />;
 }
 
-function formatExample(text: string) {
-  try { return JSON.stringify(JSON.parse(text), null, 2); } catch { return text; }
-}
-
 export function resolveGuide(search: GuideSearch) {
   if (search.module === undefined && search.topic === undefined) return null;
   const index = sections.findIndex(section => section.n === search.module);
@@ -62,7 +58,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
     <header className={styles.hero} id="lesson-top">
       <p className={styles.tag}>AIM L2c → L3a</p>
       <h1>Cẩm nang AI Engineering</h1>
-      <p>Học từ một bài toán thật, hiểu từng khái niệm rồi đi sâu vào cách xây hệ thống AI. Mỗi bài có ví dụ T-English, sơ đồ, kỹ thuật chi tiết và chuỗi câu hỏi đào sâu qua tình huống doanh nghiệp.</p>
+      <p>Học từ một bài toán thật, hiểu từng khái niệm rồi đi sâu vào cách xây hệ thống AI. Mỗi bài có ví dụ minh họa ngắn, ví dụ thực tế, sơ đồ, kỹ thuật chi tiết và chuỗi câu hỏi đào sâu qua tình huống doanh nghiệp.</p>
       <div className={styles.stats}><span>{sections.length} module</span><span>{total} chủ đề</span><span>{content.refs.length} nguồn đọc sâu</span><span>{total} sơ đồ chủ đề Archify</span><span>{total} best practices</span></div>
     </header>
     <Link className={styles.practiceEntry} href={claudePracticePath}><div><strong>Claude Certification · Thực chiến</strong><p>Lộ trình ôn riêng · 5 hướng năng lực · Bài mô phỏng và Python lab</p></div><ArrowRight size={22} aria-hidden="true"/></Link>
@@ -78,7 +74,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
   </section>;
 
   const { section, index, topic } = selected;
-  const [code, title, theory, operation, example] = section.cards[topic - 1];
+  const [code, title, theory, operation, priorExample] = section.cards[topic - 1];
   const moduleId = section.n as keyof typeof deepContent;
   const termContext = { moduleId, topic };
   const detailed = deepContent[moduleId][topic - 1];
@@ -159,11 +155,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
           </ul>
         </div>
       </section>) }] : []),
-    { id: "ai-example", label: "Ví dụ", body: (<section className={styles.caseStudy} id="ai-example">
-        <p className={styles.kicker}>04 · Đối chiếu dữ liệu</p><h3><BookOpen size={20} aria-hidden /> Ví dụ thực tế · T-English</h3><ReadingParagraphs {...termContext} text={example} /><p className={styles.caseNote}>Tình huống giả lập để học và kiểm thử, không khẳng định tính năng đã triển khai.</p>
-        <CopyExample key={section.n + topic} input={formatExample(detailed.input)} output={formatExample(detailed.output)} />
-        <div className={styles.ioGrid}><div className={styles.io}><h4>Đầu vào</h4><pre>{formatExample(detailed.input)}</pre></div><div className={styles.io}><h4>Kết quả mong đợi</h4><pre>{formatExample(detailed.output)}</pre></div></div>
-      </section>) },
+    { id: "ai-example", label: "Ví dụ thực tế", body: <PracticalExample moduleId={moduleId} topic={topic} hasLab={hasProductionLab(section.n,topic)} priorNote={["G1/2", "G4/3", "G8/1"].includes(`${moduleId}/${topic}`) ? priorExample : undefined} /> },
     { id: "ai-deep-dive", label: "Hỏi sâu", body: (<section id="ai-deep-dive" className={styles.deepDive}>
         <p className={styles.kicker}>04+ · Học bằng cách đặt câu hỏi tiếp nối</p>
         <h3>Hỏi sâu để hiểu bản chất</h3>

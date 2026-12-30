@@ -31,13 +31,18 @@ describe("four-part theory",()=>{
         expect(misconceptions.has(item.mistake),key).toBe(false);
         misconceptions.add(item.mistake);
       }
+      const sentenceCount=[...new Intl.Segmenter("vi",{granularity:"sentence"}).segment(x.example)].length;
+      expect(sentenceCount,key).toBeGreaterThanOrEqual(2);
+      expect(sentenceCount,key).toBeLessThanOrEqual(4);
       expect(examples.has(x.example),key).toBe(false);
       examples.add(x.example);
     }
   });
   it("explains evaluation terms through one observable task and grades the actual outcome",()=>{
     const x=lessons["G4/3"];
-    for(const term of ["Task","Trial","Trace","Outcome","Grader","Evaluation"])expect(x.example).toContain(term);
+    expect(x.example).toContain("Grader");
+    expect(x.example).toContain("outcome");
+    expect(x.example.split(/(?<=\.) +/u).length).toBeLessThanOrEqual(4);
     expect(x.example).toContain("DB chỉ có 8 câu");
     expect(x.example).toContain("fail");
     expect(x.mechanism.join(" ")).toContain("Grader");

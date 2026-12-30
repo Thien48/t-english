@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { splitReadingPassage } from "@/features/ai-engineering/reading-passage";
 import { polishAuthoredReading, polishReadingRow, polishRenderedRows, beginsWithTechnicalLiteral, hasDanglingContinuation } from "@/features/ai-engineering/reading-style";
+import cases from "@/features/ai-engineering/practical-examples.json";
 import content from "@/features/ai-engineering/content.json";
 import deep from "@/features/ai-engineering/deep-content.json";
 import beginner from "@/features/ai-engineering/beginner-content.json";
@@ -20,6 +21,7 @@ import intros from "@/features/ai-engineering/module-intros.json";
 // Enumerate the authored prose, not JSON examples, identifiers, URLs, diagram
 // metadata or prompts. New lessons become covered automatically.
 const passages: string[] = [
+  ...Object.values(cases).flatMap(x => [x.scenario,...x.steps,x.why,x.wrong]),
   ...content.sections.flatMap(s => [s.desc, s.gate, ...s.cards.flatMap(c => c.slice(2))]),
   ...Object.values(deep).flatMap(xs => xs.flatMap(x => [x.concept, x.check, ...x.steps])),
   ...Object.values(beginner).flatMap(xs => xs.flatMap(x => [x.explanation, x.walkthrough, x.answer])),
