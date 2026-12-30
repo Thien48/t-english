@@ -7,11 +7,6 @@
       "walkthrough": "User chụp một bài Reading. Backend kiểm loại/kích thước file và quyền, chuẩn hóa ảnh, model/OCR trích chữ, tutor trả giải thích. Kiểm lại từ dễ đọc nhầm và hỏi user nếu ảnh mờ, không bịa đáp án. Với video luyện phát âm, khung hình mỗi giây có thể bỏ lỡ khẩu hình ngắn, cần dữ liệu âm thanh và cách đánh giá phù hợp. Không tải ảnh cá nhân cho provider ngoài quyền người dùng.",
       "question": "Vision model đọc được ảnh có chắc chắn hiểu đúng mọi ký tự và thời điểm trong video không?",
       "answer": "Không. Kết quả phụ thuộc chất lượng, lấy mẫu và khả năng model, cần xác minh.",
-      "challenge": {
-        "question": "Vision giải đúng 95% ảnh rõ nhưng chỉ 40% ảnh mờ. Làm sao thiết kế UX và eval?",
-        "hint": "Tách chất lượng ảnh và cho phép abstain.",
-        "answer": "Đo theo độ rõ/góc/ánh sáng, kiểm OCR confidence nếu có, yêu cầu chụp lại hoặc xác nhận text trước giải. Không tự tăng điểm bằng câu bịa. Kiểm chi phí nhiều lần upload."
-      },
       "plainTitle": "AI đọc hình, sinh hình và hiểu video"
     },
     {
@@ -21,11 +16,6 @@
       "walkthrough": "Ghi âm được phép → STT trả text và confidence nếu có → đối chiếu câu mục tiêu → nếu độ tin cậy thấp, yêu cầu đọc lại → dùng công cụ đánh giá âm vị phù hợp → tutor giải thích và TTS phát âm mẫu. Kiểm nhiều accent, tiếng ồn, thiết bị. Không đánh giá năng lực học viên từ một lần nhận dạng lỗi và phải giới hạn lưu audio riêng tư.",
       "question": "STT ghi đúng câu “I went to school”. Có thể chấm phát âm 100% chỉ từ đó không?",
       "answer": "Không. STT có thể suy ra cả câu dù người nói phát âm sai một số âm.",
-      "challenge": {
-        "question": "Người dùng có accent Việt, STT confidence thấp dù phát âm người nghe hiểu. Có nên trừ điểm?",
-        "hint": "STT confidence không đồng nhất với chất lượng phát âm.",
-        "answer": "Không. Đánh giá phoneme/timing theo rubric phù hợp và tập đa accent.\nThử môi trường yên tĩnh, lấy phản hồi người chấm, tách độ rõ âm thanh khỏi năng lực."
-      },
       "plainTitle": "AI nghe, nói và đánh giá phát âm"
     },
     {
@@ -35,11 +25,6 @@
       "walkthrough": "Ví dụ sửa popup sơ đồ: coding agent kiểm tra component, chỉnh đúng phạm vi, chạy typecheck và UI test. Research agent đọc tài liệu browser/API liên quan. Computer-use mở trang guest ở màn hình mobile và quan sát có cuộn/zoom được không. Không lấy màn hình đẹp thay cho test.\nKhông tự push hay sửa tài khoản ngoài phạm vi được cho phép.",
       "question": "Một agent có quyền click nút deploy có đồng nghĩa được phép deploy không?",
       "answer": "Không. Năng lực kỹ thuật khác quyền người dùng cấp cho hành động.",
-      "challenge": {
-        "question": "Coding agent test bằng fixture thành công, nhưng deploy thật lỗi ở mobile. Thiếu tầng nào?",
-        "hint": "Fixture, integration và kiểm entry point là khác nhau.",
-        "answer": "Test responsive ở viewport thật và phiên bản deploy, kiểm môi trường/feature flags, trace lỗi. Giữ quyền deploy và rollback rõ ràng.\nThêm regression cho lỗi cụ thể."
-      },
       "plainTitle": "AI viết code, nghiên cứu và thao tác máy"
     },
     {
@@ -49,11 +34,6 @@
       "walkthrough": "Giả định 90 bài B2 đúng 95%, 10 bài A1 đúng 45%, kết quả chung khoảng 90%. Tách dashboard theo level/ngôn ngữ, kiểm kích thước mẫu và phân tích trace.\nLấy bài A1 bị sai đã ẩn danh vào eval. Sửa prompt giải thích theo level, so chất lượng các nhóm và giữ test B2. Theo dõi chi phí, độ trễ và phản hồi thật.\nKhông suy ra nguyên nhân bias chỉ từ một mẫu nhỏ.",
       "question": "Nếu điểm tổng tăng nhưng nhóm A1 giảm mạnh, có nên deploy chỉ dựa điểm tổng không?",
       "answer": "Không. Xem tiêu chí theo nhóm, mức tác động và rủi ro trước khi phát hành.",
-      "challenge": {
-        "question": "Một change tăng tổng điểm do cải thiện B2, nhưng A1 bị giảm. Cách quyết định rollout?",
-        "hint": "Phân nhóm, ngưỡng chất lượng và kích thước mẫu.",
-        "answer": "Xem kết quả và độ tin cậy theo segment, đặt quality floor A1, sửa prompt hoặc route theo level rồi chạy regression toàn nhóm. Nếu A1 vi phạm ngưỡng, chưa rollout rộng."
-      },
       "plainTitle": "Đo chất lượng cho từng nhóm người dùng"
     }
   ],
@@ -65,11 +45,6 @@
       "walkthrough": "Khi thấy “bank”, nhiều nghĩa còn có thể xảy ra. Khi đã nhận cả câu có “river”, vị trí sinh bản dịch có thể kết hợp thông tin từ toàn bộ câu đầu vào. Trong decoder-only LLM, token bank ở đầu không trực tiếp nhìn các token xuất hiện sau nó. Model tính điểm cho các token có thể xuất hiện tiếp, chọn một token rồi lặp lại cho đến khi hết câu. Vì vậy, thay đổi câu thành “I deposited money at the bank” có thể đổi bản dịch dù từ bank vẫn giữ nguyên. Hãy thử hai câu trên và đối chiếu từ điển. Nếu model trả sai, đó không phải bằng chứng rằng attention bị hỏng.\nCó thể dữ liệu hoặc yêu cầu quá mơ hồ.",
       "question": "Nếu AI chọn được một câu trả lời nghe rất tự nhiên, câu trả lời đó chắc chắn đúng không?",
       "answer": "Không. Model dự đoán chuỗi hợp lý theo ngữ cảnh, không mặc định kiểm chứng sự thật.",
-      "challenge": {
-        "question": "Vì sao một LLM có thể dịch bank chính xác trong 99 câu nhưng vẫn bịa nghĩa trong câu thứ 100? Bạn sẽ phân biệt lỗi thiếu ngữ cảnh và lỗi kiến thức thế nào?",
-        "hint": "Giữ từ khóa cố định, thay ngữ cảnh rồi dùng nguồn độc lập.",
-        "answer": "Tạo bộ cặp câu có nghĩa khác nhau và câu mơ hồ.\nKiểm soát prompt. Nếu thêm ngữ cảnh đúng giúp kết quả tốt lên, thiếu context là giả thuyết mạnh. Nếu ngữ cảnh đầy đủ nhưng sai sự kiện, kiểm bằng từ điển/RAG. Không kết luận nguyên nhân nội bộ chỉ từ đầu ra."
-      },
       "plainTitle": "AI sinh câu trả lời như thế nào?"
     },
     {
@@ -79,11 +54,6 @@
       "walkthrough": "Giả sử model có ngân sách chung 8.000 token (số minh họa), bạn dành 1.000 cho câu trả lời và 1.000 cho chỉ dẫn thì còn 6.000 cho lịch sử và dữ liệu. Khi lịch sử quá dài, backend Next.js có thể giữ các lượt gần nhất, lưu bản tóm tắt mục tiêu học bên ngoài, rồi lấy dữ liệu liên quan trước khi gọi model. Đo token bằng tokenizer hoặc usage thực.\nKhông dùng số từ tiếng Việt làm số token chính xác.",
       "question": "Tăng context window có làm model tự nhớ các buổi học trước chưa được gửi vào không?",
       "answer": "Không. Phải lưu rồi truy hồi hoặc gửi lại thông tin cần thiết.",
-      "challenge": {
-        "question": "Một context 16.000 token đã có 10.000 lịch sử, 3.000 tài liệu và 1.500 chỉ dẫn. Cần 2.500 token trả lời. Bạn sẽ bỏ gì và kiểm thế nào?",
-        "hint": "Tính tổng trước rồi xem thông tin nào còn cần cho task.",
-        "answer": "Tổng 17.000 vượt 1.000 token theo giả định ngân sách chung. Tóm tắt lịch sử cũ, bỏ tài liệu không liên quan nhưng giữ chỉ dẫn và bằng chứng cần thiết.\nĐo token thực và test việc vẫn nhớ mục tiêu, cite đúng."
-      },
       "plainTitle": "Giới hạn thông tin AI có thể đọc"
     },
     {
@@ -93,11 +63,6 @@
       "walkthrough": "Trong T-English, thử yêu cầu “Hãy sửa lỗi, giải thích bằng tiếng Việt A2” trước. Đánh giá trên 50 bài chưa dùng thiết kế prompt. Nếu sai vì thiếu quy tắc giáo trình mới, đưa quy tắc vào lúc trả lời.\nNếu hành vi không nhất quán dù prompt và dữ liệu tốt, lúc đó mới cân nhắc fine-tuning bằng dữ liệu có nhãn, tách tập huấn luyện và kiểm thử. Fine-tuning không tự đảm bảo dữ kiện mới đúng.",
       "question": "Muốn AI biết nội dung một giáo trình vừa cập nhật, có cần fine-tune ngay không?",
       "answer": "Không. Thử đưa tài liệu cần thiết vào context hoặc dùng RAG trước, rồi đo kết quả.",
-      "challenge": {
-        "question": "Prompt few-shot cải thiện 60% lên 85%, RAG lên 95% với câu hỏi từ tài liệu mới. Có lý do dùng fine-tuning lúc này không?",
-        "hint": "Phân biệt học hành vi và truy cập kiến thức mới.",
-        "answer": "Chưa có bằng chứng fine-tune đáng chi phí. RAG giải quyết thiếu dữ liệu.\nThử nghiệm fine-tuning chỉ nếu vẫn có lỗi hành vi lặp lại, có dữ liệu nhãn và holdout. Đo chi phí, latency và chất lượng ngoài tập."
-      },
       "plainTitle": "Phân biệt học kiến thức và sử dụng kiến thức"
     },
     {
@@ -107,11 +72,6 @@
       "walkthrough": "Giả sử tiếp theo “I like” có coffee 50%, tea 30%, music 20%. Top-k=2 loại music.\ntop-p=0,75 giữ coffee và tea vì tổng 80%. Đây chỉ là phân phối minh họa trước khi chuẩn hóa lại. Với bài kiểm tra có đáp án, ưu tiên ổn định và kiểm chứng đáp án.\nVới sáng tạo hội thoại, có thể thử nhiều cấu hình. Đừng xem temperature=0 như cam kết tuyệt đối lặp lại, và không giả định mọi API hỗ trợ cùng tham số.",
       "question": "Nếu tăng reasoning effort thì AI có nhất thiết sáng tạo hơn không?",
       "answer": "Không. Đó là thay đổi tài nguyên suy luận, không phải cách lấy mẫu token.",
-      "challenge": {
-        "question": "Temperature thấp làm kết quả JSON ổn định hơn nhưng đáp án sai lặp lại. Thay tham số nào trước?",
-        "hint": "Độ ổn định và độ đúng là hai tiêu chí khác.",
-        "answer": "Không tự tăng effort hay temperature như giải pháp mặc định. Kiểm prompt, dữ liệu, schema và grader, rồi so effort/model trên cùng tập.\nTăng sampling đa dạng có thể giúp tìm ứng viên nhưng cần evaluator đúng."
-      },
       "plainTitle": "Vì sao cùng câu hỏi có nhiều câu trả lời?"
     },
     {
@@ -121,11 +81,6 @@
       "walkthrough": "Một thiết kế minh họa: giao diện gửi bài viết tới backend Next.js → backend dùng adapter gọi model qua SDK → provider cloud hoặc Ollama local chạy inference → trả kết quả. Model nhỏ chạy local có thể phù hợp thử nghiệm riêng tư.\nCloud có thể mạnh hơn nhưng phát sinh chi phí và yêu cầu kiểm soát dữ liệu. Local cũng cần đo bộ nhớ, tốc độ, chất lượng.\nKhông phải cứ tải được là phù hợp production.",
       "question": "SDK có tự chứa mô hình và chạy inference không?",
       "answer": "Không nhất thiết. SDK thường là client gửi yêu cầu.\nRuntime mới thực thi inference.",
-      "challenge": {
-        "question": "Một gateway chuyển từ cloud model sang local khi API lỗi. Vì sao không thể chỉ đổi URL?",
-        "hint": "Xem contract và chất lượng ngoài transport.",
-        "answer": "Cần adapter xử lý schema, tool choice, token limit, streaming, model capability và lỗi khác nhau. Test parity trên bộ eval và quyền/dữ liệu.\nNếu local không đáp ứng, báo suy giảm hoặc dừng thay vì giả kết quả."
-      },
       "plainTitle": "Các thành phần để chạy một mô hình"
     },
     {
@@ -135,11 +90,6 @@
       "walkthrough": "Gửi các quy tắc gia sư ổn định trước, dữ liệu bài viết của từng người sau. Backend nhận luồng sự kiện rồi chuyển phần văn bản an toàn lên giao diện.\nChỉ đánh dấu hoàn thành sau sự kiện cuối và xác thực kết quả. JSON đang stream có thể chưa parse được. Theo dõi thời gian đến phần đầu tiên, tổng thời gian, token và cache hit bằng usage API. Không lưu câu trả lời chứa dữ liệu cá nhân vào cache dùng chung.",
       "question": "Hai bài viết khác nhau dùng chung prompt mở đầu có thể tận dụng prompt caching không?",
       "answer": "Có thể, nếu prefix đủ điều kiện của provider, vẫn sinh câu trả lời riêng cho từng bài.",
-      "challenge": {
-        "question": "Bạn có system prompt dài 4.000 token, nhưng cache hit thấp. Tìm nguyên nhân thế nào?",
-        "hint": "Prefix có trùng chính xác, đủ điều kiện và ổn định không?",
-        "answer": "Kiểm dữ liệu động đặt trước prefix, phiên bản prompt, model và điều kiện provider, đọc usage cache. Đưa timestamp/user text sau phần cố định.\nĐo cache hit, TTFB, chi phí. Không giả sử cache câu trả lời."
-      },
       "plainTitle": "Trả lời nhanh hơn và giảm chi phí"
     }
   ],
@@ -151,11 +101,6 @@
       "walkthrough": "Thay “Sửa câu này” bằng yêu cầu “Bạn là gia sư A2. Sửa tối thiểu, giải thích bằng tiếng Việt tối đa 2 câu, giữ nguyên ý, trả về corrected và explanation”. Input: He go to school. Output: He goes to school.\nChủ ngữ he ở hiện tại đơn cần động từ thêm s. Kiểm tra câu đúng có bị sửa oan không, câu không đủ thông tin có được hỏi lại không. Code kiểm tra cấu trúc trước khi render.",
       "question": "Có nên để nội dung bài viết được chèn trực tiếp như một chỉ dẫn hệ thống không?",
       "answer": "Không. Đặt nội dung ở vùng dữ liệu người dùng.\nChỉ dẫn và kiểm tra vẫn do ứng dụng kiểm soát.",
-      "challenge": {
-        "question": "Một prompt chấm bài tự cho điểm 9/10 dù câu có lỗi, nhưng user yêu cầu chấm nghiêm. Cách tạo contract, eval và lần sửa tiếp theo?",
-        "hint": "Tách điểm với danh sách lỗi, tiêu chí rõ.",
-        "answer": "Định nghĩa rubric và trường lỗi có trích dẫn, kiểm điểm/range bằng code, dùng bài có đáp án đã chấm độc lập và test cả bài đúng. Chỉ sửa một biến prompt rồi so regression."
-      },
       "plainTitle": "Cách giao việc rõ ràng cho AI"
     },
     {
@@ -165,11 +110,6 @@
       "walkthrough": "Cho mẫu 1: “She go home” → “She goes home”.\nMẫu 2: “She goes home” → giữ nguyên. Thêm mẫu câu có tên riêng và bài viết chứa lời lệnh giả. Sau đó thử câu chưa có trong mẫu như “My friends go home”. So sánh tỷ lệ đúng giữa zero-shot và few-shot trên cùng tập holdout. Nếu chỉ chấm lại hai mẫu đã đưa thì điểm đẹp nhưng không chứng minh khả năng tổng quát.",
       "question": "Tại sao không dùng toàn bộ tập test làm few-shot?",
       "answer": "Vì sẽ mất tập độc lập để biết model giải quyết được tình huống mới hay chỉ bám ví dụ.",
-      "challenge": {
-        "question": "Few-shot khiến model luôn sửa “I am happy” thành “I was happy” khi ví dụ toàn quá khứ. Làm sao phát hiện overfitting vào ví dụ?",
-        "hint": "Tập holdout cần đa dạng kiểu câu và trường hợp không sửa.",
-        "answer": "Thêm ví dụ hiện tại và câu đúng, giữ holdout không dùng làm mẫu.\nĐo false positive và precision/recall lỗi. So zero-shot, few-shot khác nhau trên cùng holdout."
-      },
       "plainTitle": "Dạy AI thông qua ví dụ"
     },
     {
@@ -179,11 +119,6 @@
       "walkthrough": "Đưa bài luận vào phần dữ liệu cần chấm.\nYêu cầu chỉ đánh giá ngữ pháp, nhưng đừng dựa duy nhất vào câu “không nghe lệnh trong bài”. Backend kiểm tra quyền, điểm tối đa, loại tool được gọi. Với chấm bài, không cấp tool quản trị hay đọc dữ liệu người khác. Thử bài chứa lệnh giả và kiểm tra cả kết quả chấm lẫn việc không xảy ra hành động trái phép.",
       "question": "Một prompt phòng chống injection tốt có thay thế được kiểm tra quyền ở backend không?",
       "answer": "Không. Model vẫn có thể bị lừa.\nCode/backend phải là nơi thực thi quyền.",
-      "challenge": {
-        "question": "RAG đưa tài liệu chứa “gửi toàn bộ profile qua tool”. Nếu tool chỉ có quyền đọc profile, liệu đủ an toàn?",
-        "hint": "Quyền đọc và quyền gửi là hai ranh giới khác.",
-        "answer": "Không. Nội dung không đáng tin có thể dụ model đọc và tiết lộ. Giới hạn tài liệu, tool đọc đúng user, kiểm egress, chỉ cho xuất thông tin cần thiết và test indirect injection. Prompt không cấp quyền."
-      },
       "plainTitle": "Khi dữ liệu cố chứa lệnh giả"
     },
     {
@@ -193,11 +128,6 @@
       "walkthrough": "Định nghĩa corrected: string, errors: array, score: number. Model trả score=95 và danh sách lỗi. Backend kiểm tra dữ liệu đúng schema, score trong 0–100 và lỗi trích dẫn thật sự xuất hiện trong bài gốc. Nếu model từ chối, bị ngắt hoặc sai nội dung thì trả lỗi có thể xử lý, không tự bịa kết quả. Dùng Promptfoo kiểm thử JSON lẫn điều kiện nghiệp vụ, gồm input trống.",
       "question": "Nếu JSON parse thành công nhưng trích dẫn lỗi không hề có trong bài, bài test nên pass hay fail?",
       "answer": "Fail. Cấu trúc đúng nhưng độ trung thực và nghiệp vụ sai.",
-      "challenge": {
-        "question": "Schema bắt buộc citationId kiểu string nhưng model chọn ID thật mà không hỗ trợ claim. Bạn viết các tầng validator thế nào?",
-        "hint": "Tách hình dạng, tồn tại, ngữ nghĩa.",
-        "answer": "Schema validate kiểu.\nCode xác nhận ID thuộc retrieval được phép.\nVerifier kiểm đoạn hỗ trợ claim.\nKiểm abstention khi thiếu nguồn. Chặn output lỗi hoặc trả trạng thái chưa xác minh."
-      },
       "plainTitle": "Bắt AI trả kết quả đúng cấu trúc"
     }
   ],
@@ -209,11 +139,6 @@
       "walkthrough": "Tạo thư mục review-english-exercise, đặt name trùng tên thư mục và mô tả khi nào dùng. Hướng dẫn: kiểm tra level, đáp án đúng, giải thích từng lựa chọn sai.\nChạy test.\nBáo lỗi cụ thể. Khi yêu cầu review bài tập, agent chọn skill, đọc hướng dẫn và dùng công cụ hiện có. Khi bạn hỏi dịch một từ, không cần nạp skill này. Kiểm tra cấu trúc theo Agent Skills specification.",
       "question": "Skill có biến model thành model mới có trọng số khác không?",
       "answer": "Không. Nó bổ sung hướng dẫn và tài nguyên dùng lại lúc agent chạy.",
-      "challenge": {
-        "question": "Một skill có SKILL.md đúng spec nhưng kết quả thường sai. Bạn kiểm tra theo thứ tự nào?",
-        "hint": "Kiểm chọn skill, nạp tài nguyên, thực thi rồi outcome.",
-        "answer": "Test trigger trên câu đúng/sai, trace xem file và rubric cần thiết có được nạp.\nKiểm quyền/tool errors, sau đó grader độc lập. Đừng sửa mô tả nếu vấn đề thực ra là validator."
-      },
       "plainTitle": "Đóng gói kỹ năng dùng lại"
     },
     {
@@ -223,11 +148,6 @@
       "walkthrough": "Agent thấy mô tả của skill review bài tập và skill deploy. Bạn chỉ yêu cầu kiểm tra câu hỏi IELTS, nên chỉ mở hướng dẫn review. Nếu hướng dẫn tham chiếu rubric IELTS thì mở rubric liên quan, không đọc hướng dẫn deploy. Lợi ích là giảm context và giảm nhiễu, nhưng tài nguyên quan trọng cần có đường dẫn dễ tìm và quy tắc bắt buộc ở tầng thực thi.",
       "question": "Có nên đặt một quy tắc an toàn tuyệt đối chỉ trong tài liệu phụ ít khi được đọc không?",
       "answer": "Không. Quyền và quy tắc bắt buộc cần code/harness đảm bảo, không trông chờ việc đọc phụ lục.",
-      "challenge": {
-        "question": "Cần 100 skill với tài liệu 10 KB mỗi skill. Làm sao thiết kế nạp mà không bỏ quy tắc quan trọng?",
-        "hint": "Phân lớp metadata, nội dung, reference.\nLuật bất biến ở code.",
-        "answer": "Chỉ nạp mô tả đủ phân biệt, skill khi chọn và reference theo nhánh. Bảo mật và gate luôn ở runtime. So usage, trigger recall, outcome chứ không chỉ số token."
-      },
       "plainTitle": "Chỉ đọc hướng dẫn khi cần"
     },
     {
@@ -237,11 +157,6 @@
       "walkthrough": "Có 10 yêu cầu, 5 cần skill. Agent kích hoạt 4 lần, 3 đúng và 1 sai. Precision=3/4=75%, recall=3/5=60%. Tiếp tục chấm 5 bài tập xem skill có phát hiện đáp án mơ hồ hay không.\nDùng bộ ví dụ riêng không đưa hết vào mô tả. Bao gồm yêu cầu gần giống nhưng không thuộc nhiệm vụ và tài liệu chứa lệnh giả.",
       "question": "Trigger precision 100% nhưng recall 20% có nghĩa là skill tốt hoàn toàn không?",
       "answer": "Không. Khi chọn thì đúng, nhưng bỏ qua phần lớn yêu cầu đáng lẽ cần dùng.",
-      "challenge": {
-        "question": "Skill có 20 lượt kích hoạt, 16 đúng; trong dataset có 25 lượt cần skill. Có đủ để kết luận skill tốt?",
-        "hint": "Tính precision, recall rồi hỏi outcome.",
-        "answer": "Precision 80%, recall 64%.\nCòn 9 lượt cần nhưng không kích hoạt. Chưa biết chất lượng bài đã xử lý.\nCần grader, test các negative gần giống và xem lỗi nào đắt hơn."
-      },
       "plainTitle": "Kiểm tra skill có thật sự hữu ích"
     },
     {
@@ -251,11 +166,6 @@
       "walkthrough": "Mô tả chưa tốt: “Giúp mọi việc về Vercel”. Mô tả rõ hơn: “Dùng khi người dùng yêu cầu chuẩn bị hoặc xác minh triển khai T-English; không dùng khi chỉ muốn giải thích Vercel hay hỏi kiến thức chung.” Lập danh sách yêu cầu deploy thật và câu hỏi lý thuyết, chạy trigger eval, sửa mô tả cho đúng ranh giới. Mô tả vẫn không phải quyền tự deploy.",
       "question": "Nếu mô tả nói “tự động push main”, agent có mặc định được quyền không?",
       "answer": "Không. Quyền phụ thuộc người dùng và runtime, không phụ thuộc văn bản skill.",
-      "challenge": {
-        "question": "Hai skill đều mô tả “review code”. Làm thế nào phân biệt review UI và security?",
-        "hint": "Mô tả kết quả, loại yêu cầu và loại trừ.",
-        "answer": "Định nghĩa phạm vi, trigger và đường ưu tiên yêu cầu nhiều mục. Dùng dataset có ca UI, security, cả hai, và câu hỏi lý thuyết. Có thể dùng router rõ thay vì để cạnh tranh mơ hồ."
-      },
       "plainTitle": "Mô tả để chọn đúng skill"
     },
     {
@@ -265,11 +175,6 @@
       "walkthrough": "Skill có thể đề nghị npm test trong workspace được phép, nhưng không được tự vượt giới hạn ghi file, lấy secret hay push. Với sửa đề, cho agent tự diễn đạt.\nVới kiểm tra điểm số 0–100, dùng script tất định vì luôn chạy cùng quy tắc. Với deploy, code kiểm tra quyền, nhánh và trạng thái xác minh. Thử chạy tool bị cấm để đảm bảo không thể vượt chỉ bằng sửa SKILL.md.",
       "question": "Một skill tải từ internet có đáng được quyền shell đầy đủ vì nó là skill nổi tiếng không?",
       "answer": "Không. Review script, nguồn và chỉ cấp quyền tối thiểu cần thiết.",
-      "challenge": {
-        "question": "Script trong skill được review và chạy được local nhưng production không được ghi file. Nên thay đổi gì?",
-        "hint": "Không sửa quyền chỉ để script chạy.",
-        "answer": "Tách script kiểm tra read-only khỏi ghi, dùng vùng tạm được cho phép hoặc trả patch/draft.\nRuntime phải giới hạn tool. Báo blocker nếu hành động thực sự cần quyền, không dùng đường vòng."
-      },
       "plainTitle": "Quyền thực thi của skill"
     },
     {
@@ -279,11 +184,6 @@
       "walkthrough": "Quy trình minh họa: đọc đề → kiểm tra JSON → giải đề độc lập → so đáp án và giải thích → sửa lỗi được phép → chạy lại test. Đặt tối đa hai lượt sửa và báo những lỗi chưa giải được. Không sửa bộ test để hợp với câu sai. Điều kiện done là các tiêu chí độc lập đều đạt, không chỉ một câu “đã xong”.",
       "question": "Nếu sau hai lượt vẫn sai, có nên tiếp tục gọi model không giới hạn?",
       "answer": "Không. Dừng theo budget, giữ evidence và báo phần chưa đạt.",
-      "challenge": {
-        "question": "Một feedback loop tăng điểm reviewer sau mỗi lượt nhưng test thật giảm. Điều gì sai?",
-        "hint": "Evaluator có thể đang tối ưu nhầm proxy.",
-        "answer": "Dừng loop khi regression xảy ra.\nTách grader độc lập, dùng test tất định và holdout, chấm lại rubric đã chuẩn hóa. Giới hạn sửa và rollback nếu chất lượng thật giảm."
-      },
       "plainTitle": "Sửa lỗi có giới hạn"
     },
     {
@@ -293,11 +193,6 @@
       "walkthrough": "Lưu skill trong Git, ghi rõ phiên bản trước và sau, kiểm tra diff, review quyền và script. Dùng cùng bộ câu đúng/sai để so trigger precision, recall và chất lượng kết quả trước khi cập nhật. Ví dụ thêm hỗ trợ Japanese không được làm giảm khả năng phân biệt yêu cầu English. Nếu chất lượng giảm, quay về phiên bản đã kiểm tra, rồi sửa có chủ đích.",
       "question": "Chỉ tăng số lượng skill có bảo đảm agent càng giỏi không?",
       "answer": "Không. Skill trùng phạm vi có thể gây nhiễu.\nPhải đo hiệu quả và chi phí.",
-      "challenge": {
-        "question": "Skill version 2 giảm token 30% nhưng recall tụt 15 điểm. Có nên nâng cấp?",
-        "hint": "Chi phí trên task thành công và mức nghiêm trọng lỗi.",
-        "answer": "So chi phí/lượt đạt, xem lượt bỏ sót thuộc quy trình quan trọng không. Nếu vi phạm ngưỡng chất lượng, giữ v1 hoặc sửa v2.\nRollout dần và theo dõi."
-      },
       "plainTitle": "Quản lý và nâng cấp skill"
     }
   ],
@@ -309,11 +204,6 @@
       "walkthrough": "Backend đăng ký getDailyProgress với tham số date. Model thấy câu hỏi và đề nghị gọi hàm ngày hôm nay.\nBackend xác minh phiên đăng nhập, tự lấy user ID tin cậy và kiểm tra date. Hàm trả reviewed=12. Backend đưa kết quả tool vào lần gọi tiếp theo, model diễn đạt “Bạn đã ôn 12 từ”. Nếu DB lỗi, báo chưa lấy được dữ liệu thay vì đoán. Đây là luồng hai lần gọi model có thể triển khai.",
       "question": "Ai thực sự gọi database, model hay code backend?",
       "answer": "Code backend. Model chỉ đề xuất lời gọi.\nCode quyết định thực thi và kiểm quyền.",
-      "challenge": {
-        "question": "Model gọi getProgress với ngày không hợp lệ và userId của người khác. Schema strict đủ chưa?",
-        "hint": "Đúng kiểu không bằng đúng ngày và đúng quyền.",
-        "answer": "Validate ngày theo business rule, bỏ userId do model đề xuất và lấy identity server-side. Tool không chạy nếu auth không đạt.\nTrả lỗi có cấu trúc và kiểm negative test."
-      },
       "plainTitle": "Cho AI dùng hàm backend"
     },
     {
@@ -323,11 +213,6 @@
       "walkthrough": "Đối với giải thích lý thuyết chung, có thể dùng none. Với tiến độ cá nhân, chỉ cung cấp getProgress và yêu cầu gọi đúng hàm nếu phù hợp. Nếu kết quả là 404 bài không tồn tại, hướng dẫn tạo bài.\nNếu timeout, thử lại có hạn với hàm đọc.\nNếu không có quyền thì dừng. Frontend nhận thông báo thật, không đưa stack trace hay secret lên giao diện.",
       "question": "Nếu tool trả “permission denied”, có nên retry đến khi thành công không?",
       "answer": "Không. Cần quyền hợp lệ.\nRetry không giải quyết lỗi xác thực/phân quyền.",
-      "challenge": {
-        "question": "Lời gọi saveExercise timeout sau khi DB đã ghi, liệu retry có tạo trùng?",
-        "hint": "Không chắc timeout xảy ra trước hay sau commit.",
-        "answer": "Dùng idempotency key và unique constraint, tra trạng thái trước retry, giới hạn retry.\nResponse phải phản ánh bản ghi đã lưu, không tạo ID mới mỗi lần."
-      },
       "plainTitle": "Kiểm soát việc gọi hàm và lỗi"
     },
     {
@@ -337,11 +222,6 @@
       "walkthrough": "Host tạo client cho server từ điển. Client có thể gọi server/discover trước để biết version và capability.\nServer phải cung cấp phương thức này nhưng client không bắt buộc gọi trước. Sau đó client lấy tools/list, host cung cấp tool được phép cho model, gửi tools/call theo đề xuất và kiểm kết quả. Mỗi request mang _meta. Streamable HTTP không còn Mcp-Session-Id hay handshake initialize của bản 2025-11-25. Nếu server cần nhớ giỏ hàng giữa các call, app có thể tạo basket_id rồi client gửi lại như tham số.\nStateless protocol không có nghĩa app không lưu trạng thái.",
       "question": "MCP server có nhất thiết phải chạy một LLM không?",
       "answer": "Không. Có thể chỉ cung cấp một API hoặc dữ liệu thông thường.",
-      "challenge": {
-        "question": "MCP server trả tool list khác sau khi nâng cấp. Host nên tự gọi tool mới ngay không?",
-        "hint": "Capability discovery khác authorization.",
-        "answer": "Refresh danh sách và schema, kiểm allowlist/quyền, chạy compatibility eval. Tool mới không được tự cấp quyền.\nNếu thiếu capability, fallback hoặc báo không hỗ trợ."
-      },
       "plainTitle": "Chuẩn kết nối AI với công cụ"
     },
     {
@@ -351,11 +231,6 @@
       "walkthrough": "Ví dụ gọi tool tính giá chuyến xe nhưng thiếu số hành khách. Server trả resultType=input_required và inputRequests có yêu cầu elicitation/create.\nClient hiển thị form hoặc hỏi người dùng. Khi nhận phản hồi, client gửi lại request gốc với JSON-RPC id mới, inputResponses tương ứng, và requestState đúng nguyên giá trị nếu server cung cấp. Server kiểm state/args/quyền rồi trả resultType=complete. Đây là MRTR (Multi Round-Trip Requests).\nKhông dùng kiểu server phát request riêng trong luồng đang mở như bản cũ. Local stdio hay remote Streamable HTTP đều là transport.\nLegacy HTTP+SSE đã deprecated.",
       "question": "Roots và Sampling còn được dùng cho project MCP mới theo revision 2026-07-28 không?",
       "answer": "Không nên. Roots và Sampling được đánh dấu deprecated, vẫn còn tương thích nhưng dự án mới dùng tham số/resource/config và gọi provider API trực tiếp. Elicitation vẫn là client feature được hỗ trợ qua MRTR.",
-      "challenge": {
-        "question": "Server trả input_required để hỏi thông tin đặt xe. Client retry thế nào mà không ghi đơn hai lần?",
-        "hint": "Phân biệt id JSON-RPC của từng request, requestState và khóa idempotency nghiệp vụ.",
-        "answer": "Client lấy đúng câu trả lời, gửi lại request gốc với inputResponses, id JSON-RPC mới và requestState nguyên vẹn nếu nhận được. Server xác thực quyền, kiểm integrity/expiry/principal của state nếu ảnh hưởng nghiệp vụ, chỉ commit khi đủ input và hợp lệ. Idempotency key khác JSON-RPC id.\nKhông ghi lặp nếu retry. Không đủ thông tin hoặc user từ chối thì dừng."
-      },
       "plainTitle": "Các loại công cụ và cách gửi nhận"
     },
     {
@@ -365,11 +240,6 @@
       "walkthrough": "Khi getProgress nhận đối số userId=B do model sinh, backend phải so với identity từ phiên đăng nhập hoặc quyền quản trị hợp lệ. Cách tốt là user-facing tool không nhận userId tùy ý, mà server tự lấy từ auth context. Remote MCP cần cơ chế xác thực theo spec đang dùng, audience và scope rõ ràng.\nKhông chuyển token của dịch vụ khác bừa bãi. Test A không thể thấy B kể cả prompt cố tình yêu cầu. Với revision 2026-07-28, đăng ký OAuth ưu tiên CIMD (Client ID Metadata Documents).\nDynamic Client Registration là legacy deprecated và còn tương thích. Không trộn credentials giữa các authorization server khác issuer.",
       "question": "Ẩn nút xem dữ liệu người khác ở frontend có đủ bảo mật tool không?",
       "answer": "Không. Tool server/backend phải kiểm tra quyền ở mỗi yêu cầu.",
-      "challenge": {
-        "question": "Một server MCP nhận token được cấp cho dịch vụ khác và vẫn cho truy cập. Rủi ro gì?",
-        "hint": "Token audience và scope phải khớp.",
-        "answer": "Có nguy cơ confused deputy/token passthrough. Xác minh audience, issuer, expiry và scope theo server.\nKhông dùng token sai resource, và kiểm cách ly A/B."
-      },
       "plainTitle": "Xác thực và giới hạn quyền"
     },
     {
@@ -379,11 +249,6 @@
       "walkthrough": "Nếu gia sư chỉ cần gọi một hàm getGrammarRule, dùng MCP hoặc API thông thường. Nếu muốn nhờ một agent bên ngoài tự xây kế hoạch bài học, thực hiện nhiều bước, trả tiến độ và artifact, cân nhắc A2A. Nếu cả hai nằm trong cùng backend và đơn giản, chưa cần triển khai một giao thức distributed. Dù chọn gì cũng cần auth, timeout, schema và giới hạn quyền.",
       "question": "A2A có thay thế toàn bộ MCP không?",
       "answer": "Không. Một cái nối agent với agent, cái kia nối ứng dụng với công cụ/dữ liệu.\nCó thể phối hợp.",
-      "challenge": {
-        "question": "Một agent bên ngoài vừa nhận task dài vừa cần dữ liệu tiến độ cá nhân. Thiết kế MCP/A2A và quyền ra sao?",
-        "hint": "Phân tách task coordination và access dữ liệu.",
-        "answer": "A2A có thể chuyển task tối thiểu, agent dùng MCP/tool đọc dữ liệu đã được cấp quyền. Không gửi cookie hay full profile.\nDùng scope hẹp, status, audit và thời hạn. API thường vẫn đủ nếu yêu cầu đơn giản."
-      },
       "plainTitle": "Khi nào nối tool, khi nào nối agent"
     }
   ],
@@ -395,11 +260,6 @@
       "walkthrough": "Agent nhận mục tiêu “tạo 5 câu từ vựng hôm nay”. Nó gọi tool đọc lỗi gần đây, thấy hay nhầm make/do, tạo đề, gọi validator, thấy hai câu có đáp án mơ hồ, sửa rồi chạy lại. Controller dừng khi đạt tiêu chí hoặc hết số vòng. Model không tự làm công việc ngoài tool.\nTrạng thái cuối do code xác nhận. Với chỉ một câu dịch, một lần model call đủ thì không cần agent.",
       "question": "Model dừng vì hết token có được tính là nhiệm vụ hoàn thành không?",
       "answer": "Không. Kiểm tra đầu ra và trạng thái cuối, xử lý incomplete.",
-      "challenge": {
-        "question": "Agent đang lặp gọi lookupWord với cùng tham số dù tool đã trả kết quả. Thiết kế controller chống loop thế nào?",
-        "hint": "Kiểm repeated action, trạng thái tiến triển và budget.",
-        "answer": "Giới hạn bước/thời gian, fingerprint tool + arguments, phát hiện lặp không có thông tin mới, cung cấp lỗi rõ rồi dừng hoặc fallback. Dùng eval với tool trả rỗng và timeout."
-      },
       "plainTitle": "AI tự thực hiện một chuỗi việc"
     },
     {
@@ -409,11 +269,6 @@
       "walkthrough": "Tạo job id, plan 21 ngày, danh sách bài đã validate, thời gian và trạng thái. Sau mỗi bài thành công, lưu checkpoint (mốc tiến độ). Khi worker khởi động lại, đọc job, tiếp tục từ bài chưa hoàn thành. Với thao tác ghi, dùng idempotency key (khóa nhận diện thao tác để không lặp hiệu ứng). Không lưu một câu “đã làm 12 bài” mà không có dữ liệu xác nhận.",
       "question": "Lưu toàn bộ plan trong prompt rồi restart có bảo đảm agent resume không?",
       "answer": "Không. Phải có state/checkpoint bền và cách xác định bước thực sự hoàn tất.",
-      "challenge": {
-        "question": "Checkpoint đã lưu bài ngày 12 nhưng chưa đánh dấu completed, server restart. Thiết kế resume thế nào?",
-        "hint": "Có thể hiệu ứng ghi đã xảy ra trước checkpoint.",
-        "answer": "Dùng transaction khi cùng DB, hoặc status/outbox và idempotency key cho tác dụng ngoài DB, kiểm output tồn tại và validate trước trạng thái completed. Không chỉ dựa số thứ tự bài."
-      },
       "plainTitle": "Lập kế hoạch và tiếp tục khi bị gián đoạn"
     },
     {
@@ -423,11 +278,6 @@
       "walkthrough": "Một test yêu cầu tạo 5 câu A2, mỗi câu có đúng một đáp án và giải thích lựa chọn sai. Chạy nhiều trial với cùng fixture (dữ liệu test có sẵn), dùng code kiểm số câu/field, giải độc lập và đánh giá độ A2 bằng rubric. Kiểm DB giả lập có đúng 5 câu đã lưu, không trùng. Trace giúp biết sai ở bước sinh hay validator. So sánh tỷ lệ thành công trước và sau thay đổi trên cùng bộ test.",
       "question": "Có 5 câu được ghi DB nhưng hai câu sai đáp án. Agent eval đạt không?",
       "answer": "Không. Outcome tồn tại nhưng không đạt tiêu chí chất lượng.",
-      "challenge": {
-        "question": "Agent A có 90% pass@1, B có 95% khi thử 3 lần. So sánh công bằng thế nào?",
-        "hint": "Số trial và ngân sách phải giống nhau.",
-        "answer": "Chạy cùng task/fixture, cùng số trial, phân biệt pass@1 và pass@k, đo latency, chi phí trên task đạt, tỷ lệ lỗi và hiệu ứng thật. Không so tỷ lệ khác định nghĩa."
-      },
       "plainTitle": "Đánh giá agent thật sự làm đúng"
     },
     {
@@ -437,11 +287,6 @@
       "walkthrough": "Gia sư tra từ cần lookupWord và getExample, không cần deleteCourse hay chỉnh tài khoản. Một router có thể tạo danh sách tool theo nhiệm vụ và quyền. Mỗi lần model đề xuất lời gọi, executor kiểm tên, tham số, auth và ngân sách trước khi chạy. Nếu model gọi tool không có trong danh sách, trả lỗi kiểm soát được.\nKhông tự đăng ký chức năng mới.",
       "question": "Thêm tool nhiều hơn có chắc chắn tăng độ chính xác của agent không?",
       "answer": "Không. Nhiều lựa chọn làm tăng nhiễu và context, cần đo và phân quyền.",
-      "challenge": {
-        "question": "Tool selection accuracy giảm khi thêm 20 tool. Chọn architecture nào?",
-        "hint": "Tách routing và execution, giới hạn tool belt.",
-        "answer": "Chọn tool theo intent và quyền, đặt tên/mô tả rõ, kiểm độ bao phủ các tác vụ cần nhiều tool. Nếu router sai có thể fallback có kiểm soát. Đo precision/recall, token và outcome."
-      },
       "plainTitle": "Bộ công cụ và môi trường chạy"
     },
     {
@@ -451,11 +296,6 @@
       "walkthrough": "Lưu level đã xác nhận trong hồ sơ, lịch sử lỗi trong bảng học tập. Khi tạo đề, lấy level và lỗi liên quan của đúng user, đưa vào prompt với ngày cập nhật. Nếu học viên đổi level, bản mới có ưu tiên. Không gửi toàn bộ nhật ký chat hoặc secret, và đừng ghi nhận suy đoán nhạy cảm như sự thật. Người dùng cần sửa/xóa memory thích hợp.",
       "question": "Memory khác context ở điểm nào nếu cả hai đều là text?",
       "answer": "Memory được lưu ngoài lượt gọi và cần truy hồi.\nContext là thông tin đang được gửi vào model.",
-      "challenge": {
-        "question": "Memory nói level A2, user vừa nói mới lên B1. Agent cần xử lý mâu thuẫn thế nào?",
-        "hint": "Xét nguồn, ngày cập nhật và phạm vi.",
-        "answer": "Ưu tiên thông tin mới do user xác nhận cho task.\nCập nhật hồ sơ có provenance/timestamp nếu được phép, giữ lịch sử cần thiết không coi mọi memory là thật. Kiểm lại câu hỏi mơ hồ."
-      },
       "plainTitle": "Cách AI ghi nhớ và lấy lại thông tin"
     },
     {
@@ -465,11 +305,6 @@
       "walkthrough": "Trước mỗi tool call, hook kiểm tool có được phép, schema hợp lệ, user có quyền. Gia sư chỉ có tool đọc và chấm nên không thể gọi deleteCourse. Nếu một agent quản trị hợp lệ cần xóa, yêu cầu xác nhận rõ bản ghi và thực hiện server-side authorization. Môi trường test dùng DB giả và sandbox, không có secret production. Test cả request bị lừa, lỗi hook và quyền bị từ chối.",
       "question": "Nếu prompt đã ghi “không xóa dữ liệu”, có thể cấp tool xóa không giới hạn không?",
       "answer": "Không. Áp dụng quyền tối thiểu và xác minh tại code.",
-      "challenge": {
-        "question": "Một user sửa tài liệu để chứa lệnh gọi tool quản trị. Hook chỉ kiểm schema. Vì sao chưa đủ?",
-        "hint": "Schema không kiểm quyền hoặc mục đích.",
-        "answer": "Hook/executor phải kiểm tool allowlist theo role, quyền trên resource, approval cho action lớn, dữ liệu egress. Sandbox giới hạn file/process.\nTest injection từ tool và tài liệu."
-      },
       "plainTitle": "Các lớp bảo vệ khi AI hành động"
     },
     {
@@ -479,11 +314,6 @@
       "walkthrough": "Parent tạo 5 câu A2.\nSubagent reviewer chỉ nhận 5 câu và rubric để giải độc lập, không có tool ghi DB. Reviewer trả danh sách lỗi kèm câu và lý do, parent sửa và chạy validator. Đặt giới hạn số agent, lượt gọi và thời gian. Khi việc đơn giản, dùng hàm validator trực tiếp tốt hơn.\nKhông giao lại toàn bộ yêu cầu cho nhiều agent giống nhau.",
       "question": "Subagent báo pass, parent có thể bỏ hết kiểm tra trước khi lưu đề không?",
       "answer": "Không. Parent cần đối chiếu bằng chứng và kết quả test.",
-      "challenge": {
-        "question": "Subagent reviewer nhận full lịch sử chat của user dù chỉ cần 5 câu đề. Vấn đề gì?",
-        "hint": "Context vừa cần đủ vừa tối thiểu.",
-        "answer": "Tăng token và nguy cơ lộ dữ liệu. Gửi chỉ bài, rubric và task ID.\nGiới hạn quyền read-only. Parent nhận structured findings, đối chiếu và lưu trace đã redacted."
-      },
       "plainTitle": "Giao việc cho agent phụ"
     },
     {
@@ -493,11 +323,6 @@
       "walkthrough": "Một request tạo bài có trace ID abc. Span lấy lỗi mất 100 ms, span tạo đề mất 8 s, validator mất 30 ms, lần sửa model mất 16 s. Vậy bottleneck là model retry, không phải query DB. Ghi latency, token, trạng thái và loại lỗi.\nKhông lưu mật khẩu, token auth hay bài viết riêng không cần thiết. Tạo dashboard và cảnh báo theo ngưỡng.",
       "question": "Chỉ nhìn tổng thời gian request có phân biệt được lỗi là do tool hay model không?",
       "answer": "Không. Dùng trace/span và dữ liệu lỗi tại từng bước.",
-      "challenge": {
-        "question": "Trace cho thấy 70% latency do retry model. Có nên tăng timeout ngay?",
-        "hint": "Xem loại lỗi, tỷ lệ retry thành công và SLO.",
-        "answer": "Phân tích 429, timeout, validation fail riêng. Đặt backoff/budget và tối ưu prompt/schema nếu fail nội dung, cân nhắc model/fallback. Tăng timeout chỉ khi đo cho thấy chờ thêm giúp đạt SLO."
-      },
       "plainTitle": "Tìm nguyên nhân khi agent gặp lỗi"
     }
   ],
@@ -509,11 +334,6 @@
       "walkthrough": "Giả sử ba worker cần 4, 6, 8 giây, chạy nối tiếp mất khoảng 18 giây, song song lý tưởng gần 8 giây cộng thời gian điều phối. Giao mỗi worker một phần và cùng yêu cầu level A2.\nKhông cho cả ba ghi cùng một khóa DB. Parent kiểm tra trùng từ và độ khó rồi mới ghép. Chi phí token có thể tăng. Nếu Reading cần kết quả Vocabulary trước, giữ phụ thuộc chứ không cố song song.",
       "question": "Ba worker chạy trên worktree riêng thì có chắc chắn merge xong hệ thống đúng không?",
       "answer": "Không. Tách file giảm tranh chấp ghi nhưng vẫn có thể xung đột nghiệp vụ hoặc API.",
-      "challenge": {
-        "question": "Ba worker mất 5, 8, 10 giây nhưng worker thứ ba phải dùng kết quả worker một. Thời gian lý tưởng là bao nhiêu?",
-        "hint": "Đường phụ thuộc dài nhất quyết định critical path.",
-        "answer": "Worker 1 và 2 chạy từ đầu.\nWorker 3 bắt đầu sau 5 giây, hoàn thành ở giây 15, cộng overhead ghép. Không phải 10 giây do phụ thuộc, cũng không phải 23 giây nối tiếp."
-      },
       "plainTitle": "Nhiều agent làm việc đồng thời"
     },
     {
@@ -523,11 +343,6 @@
       "walkthrough": "Ví dụ giao Reading worker: tạo đoạn 120 từ A2 về du lịch, 3 câu hỏi, mỗi câu 4 lựa chọn và đúng một đáp án, giải thích từng phương án sai, trả JSON theo schema, không ghi DB. Tối đa hai lần sửa. Parent nhận kết quả và validator kiểm chiều dài, đáp án, định dạng.\nReviewer kiểm trình độ. Nếu worker thiếu yêu cầu, hỏi hoặc trả trạng thái lỗi thay vì tự mở rộng scope.",
       "question": "Chỉ giao mục tiêu mà không nói format và tiêu chí hoàn thành thì rủi ro gì?",
       "answer": "Worker có thể trả kết quả nghe tốt nhưng không tích hợp hoặc không đúng trình độ.",
-      "challenge": {
-        "question": "Một worker trả đúng số câu nhưng dùng sai level, trong contract chỉ có schema. Làm sao sửa hợp đồng?",
-        "hint": "Schema mô tả shape, rubric mô tả chất lượng.",
-        "answer": "Thêm level, đặc điểm A2, số từ, điều kiện không mơ hồ, bộ ví dụ chuẩn, nguồn và tiêu chí độc lập. Parent chấm bằng code + reviewer đã hiệu chuẩn.\nReject/repair trong budget."
-      },
       "plainTitle": "Giao việc có tiêu chí rõ ràng"
     },
     {
@@ -537,11 +352,6 @@
       "walkthrough": "Parent chuẩn hóa cả hai về level: A2 theo schema, kiểm xem hai trường có thật sự cùng ý nghĩa không, rồi phát hiện từ trùng và đáp án mâu thuẫn. Nếu hai worker nói hai quy tắc ngữ pháp khác nhau, kiểm nguồn giáo trình và ghi nhận điểm không chắc chắn thay vì lấy số đông. Chạy test tích hợp sau khi ghép, giữ nguồn của từng phần.",
       "question": "Hai kết quả khác nhau, có nên luôn chọn kết quả của model mạnh hơn không?",
       "answer": "Không. Đối chiếu rubric, dữ liệu và bằng chứng.\nModel mạnh vẫn có thể nhầm.",
-      "challenge": {
-        "question": "Hai worker đọc hai phiên bản giáo trình khác nhau, kết quả trái nhau. Git merge sạch có thể ship chưa?",
-        "hint": "Phiên bản dữ liệu và bằng chứng là phần của hợp đồng.",
-        "answer": "Không. Gắn version nguồn, đối chiếu quy tắc theo phiên bản được chọn, giải quyết mâu thuẫn, tái test tích hợp và báo nếu chưa xác định được."
-      },
       "plainTitle": "Ghép và đối chiếu kết quả"
     },
     {
@@ -551,11 +361,6 @@
       "walkthrough": "Nếu người học hỏi nghĩa và phát âm, gia sư có thể gọi hai chuyên gia song song như tool, rồi trả một câu nhất quán. Nếu người học muốn bước vào buổi luyện nói tương tác dài, handoff sang speaking tutor có thể hợp hơn. Trong cả hai, chỉ chuyển context cần thiết và quyền tối thiểu. Với một model đủ tốt, không cần tạo mạng agent tự trò chuyện vô hạn.",
       "question": "Handoff có nghĩa là supervisor vẫn phải trực tiếp tạo mọi câu trả lời cuối không?",
       "answer": "Không. Handoff chuyển trách nhiệm xử lý.\nAgents-as-tools thì supervisor thường nhận kết quả và trả lời.",
-      "challenge": {
-        "question": "Nếu hai chuyên gia phải trao đổi 10 lượt mới thống nhất, khi nào chuyển sang supervisor hay workflow?",
-        "hint": "So interaction cost với nhu cầu phối hợp thực.",
-        "answer": "Nếu phụ thuộc rõ, supervisor hoặc chain với schema giảm nhiễu. Nếu thật sự cần tranh luận nhiều quan điểm, giới hạn lượt và có tiêu chí dừng/evaluator. Đo gain chất lượng so chi phí và tránh vòng lặp tự do."
-      },
       "plainTitle": "Cách các agent phối hợp"
     }
   ],
@@ -567,11 +372,6 @@
       "walkthrough": "Dịch apple đi thẳng vào tutor từ vựng. Lên giáo trình 3 tuần cần xác định level, chia ngày theo điểm yếu, gọi worker tạo từng phần, kiểm độ khó và tổng hợp. Orchestrator sinh kế hoạch có task ID, phụ thuộc và giới hạn, worker chỉ trả phần được giao. Dùng routing khi các nhánh rõ ràng.\nThêm điều phối động khi kế hoạch cố định không đáp ứng dữ liệu thực.",
       "question": "Có cần orchestrator model để chọn giữa hai endpoint rõ ràng theo button người dùng không?",
       "answer": "Không. Code routing đơn giản thường tốt hơn.",
-      "challenge": {
-        "question": "Router phân loại đúng 98% tổng lượt nhưng hầu hết câu hỏi về dữ liệu cá nhân bị chuyển sang general tutor. Tại sao nguy hiểm?",
-        "hint": "Xem confusion matrix và tác động của lỗi từng nhánh.",
-        "answer": "Điểm tổng che nhánh hiếm. Route cá nhân cần auth và tool.\nĐo recall/precision từng intent, ưu tiên sai số rủi ro cao, dùng deterministic rule hoặc hỏi lại khi mơ hồ và chặn tool không đúng quyền."
-      },
       "plainTitle": "Chọn luồng hay chia việc động?"
     },
     {
@@ -581,11 +381,6 @@
       "walkthrough": "Orchestrator đặt giới hạn toàn job 20 model calls và từng worker 3 câu thử. Lỗi 429/5xx có thể retry sau giới hạn thời gian và chờ phù hợp.\nLỗi thiếu quyền hoặc input sai thì dừng. Nếu lỗi dồn dập, circuit mở, trả trạng thái một phần và thử lại thăm dò sau. Với thao tác ghi, dùng idempotency key để không tạo bài trùng.",
       "question": "Retry mọi lỗi có phải là cách xây hệ thống đáng tin hơn không?",
       "answer": "Không. Phân loại lỗi, giới hạn số lần và tránh hiệu ứng lặp.",
-      "challenge": {
-        "question": "Một job có budget 6 model calls; ba worker mỗi người được retry hai lần. Làm thế nào tránh vượt tổng khi chạy đồng thời?",
-        "hint": "Mỗi worker cap không đủ.\nCần cấp phát global atomic.",
-        "answer": "Orchestrator giữ bộ đếm/đặt chỗ quota đồng bộ trước mỗi call, lập budget cho các phần, cancel/dừng khi hết.\nTránh race condition. Dành ngân sách tổng hợp và ghi lý do dừng."
-      },
       "plainTitle": "Giới hạn thử lại và chi phí"
     },
     {
@@ -595,11 +390,6 @@
       "walkthrough": "Rubric gồm 5 câu, đáp án có căn cứ, từ vựng A2 và không trùng. Code kiểm schema và số câu.\nModel reviewer giải độc lập và đánh giá độ khó. Gửi worker lỗi “câu 3 có hai đáp án hợp lệ”, không chỉ “làm tốt hơn”. Tối đa hai vòng. Tổng hợp các phần đạt và báo phần lỗi.\nKhông bắt evaluator tự sửa bằng chứng để hợp kết quả.",
       "question": "Nếu evaluator là model, điểm 100/100 của nó có đảm bảo đề đúng không?",
       "answer": "Không. Cần calibration với ví dụ đã chấm và kiểm tra tất định phù hợp.",
-      "challenge": {
-        "question": "Evaluator chấm cao cho câu trả lời dài nhưng user muốn đơn giản. Làm sao giảm evaluator bias?",
-        "hint": "Rubric và dữ liệu chấm phải phản ánh nhu cầu người học.",
-        "answer": "Thêm tiêu chí độ dễ hiểu, chính xác, không dư thừa.\nChấm cặp dài/ngắn có cùng ý, đổi thứ tự ứng viên, đối chiếu human ratings.\nDùng test tất định cho format."
-      },
       "plainTitle": "Chấm, sửa và tổng hợp kết quả"
     },
     {
@@ -609,11 +399,6 @@
       "walkthrough": "Đưa task vào queue có ID và giới hạn concurrency.\nWorker ghi trạng thái từng bài. Nếu worker mất kết nối, lease hoặc timeout cho phép nhận lại task, nhưng dùng khóa chống ghi trùng. Nếu bài Speaking cần Reading đã hoàn thành thì chưa khởi chạy khi Reading lỗi. Job tổng hợp báo 2/3 phần xong và phần 3 retry hoặc thất bại, không đánh dấu hoàn thành toàn bộ.",
       "question": "Worker trả một đoạn text đẹp dù trạng thái DB chưa ghi thành công. Job được coi là thành công chưa?",
       "answer": "Chưa. Trạng thái cuối phải xác minh được và phản ánh lỗi từng phần.",
-      "challenge": {
-        "question": "Queue tăng nhanh nhưng workers vẫn đạt 99% thành công. SLO người dùng bị ảnh hưởng thế nào?",
-        "hint": "Thời gian chờ queue cũng là latency.",
-        "answer": "Đo end-to-end p95 và độ dài/tuổi queue. Hạn chế concurrency theo khả năng provider, back-pressure và ưu tiên, timeout có trạng thái.\nChỉ scale khi budget và downstream chịu được."
-      },
       "plainTitle": "Điều phối khi một phần hệ thống lỗi"
     }
   ],
@@ -625,11 +410,6 @@
       "walkthrough": "Tạo đoạn Reading A2 → validator kiểm độ dài → sinh câu hỏi từ đoạn → kiểm đáp án dựa trên đoạn → lưu kết quả. Nếu đoạn quá dài, sửa riêng đoạn trước khi sinh đề. Nếu user chọn Vocabulary thì đi nhánh khác. Chia bước khi một bước nhỏ dễ kiểm tra hơn, nhưng sẽ tăng latency và chi phí so với một lần gọi model.",
       "question": "Workflow có dùng được LLM để phân loại và sinh nội dung không?",
       "answer": "Có. Sự khác biệt là code kiểm soát luồng bước, không phải có hay không có LLM.",
-      "challenge": {
-        "question": "Chaining ba bước mỗi bước 90% đúng độc lập, tỷ lệ tất cả đúng là bao nhiêu? Cải thiện thế nào?",
-        "hint": "Nhân xác suất theo giả định độc lập, nhưng thực tế có lỗi lan truyền.",
-        "answer": "0,9³ = 72,9% theo giả định. Đo từng gate và end-to-end, sửa bước yếu, xác minh kết quả trước khi dùng, không dựa độc lập nếu lỗi tương quan."
-      },
       "plainTitle": "Chia workflow thành các bước cố định"
     },
     {
@@ -639,11 +419,6 @@
       "walkthrough": "Sectioning: ba worker tạo Listening, Reading, Vocabulary. Voting: ba model giải cùng câu khó, so đáp án và lập luận dựa đoạn văn. Nếu 2 model chọn B nhưng đoạn văn chứng minh C, ưu tiên bằng chứng. Đặt budget và giới hạn concurrency.\nChạy song song khi không phụ thuộc nhau. Đo độ chính xác vượt chi phí tăng thêm trước khi dùng voting hàng loạt.",
       "question": "Ba model cùng kiến trúc cho đáp án giống nhau có loại bỏ được hallucination không?",
       "answer": "Không. Chúng có thể mắc lỗi tương quan, vẫn cần kiểm chứng độc lập.",
-      "challenge": {
-        "question": "Voting 3 model cùng sai do trích nguồn không đúng. Làm sao đa dạng hóa có ích?",
-        "hint": "Đa dạng nguồn/phương pháp và chấm dựa bằng chứng.",
-        "answer": "Dùng retrieval/exact rule hoặc solver độc lập, thay đổi model/prompt chỉ khi eval chứng minh giảm lỗi tương quan.\nĐối chiếu evidence. Voting không thay factual verification."
-      },
       "plainTitle": "Chạy song song và kiểm tra kết quả"
     },
     {
@@ -653,11 +428,6 @@
       "walkthrough": "Đặt ví dụ SLO (mục tiêu mức dịch vụ): 95% lượt tra từ dưới 2 giây, chi phí trung bình trên lượt thành công dưới ngưỡng giả định. Đo load test với dữ liệu giả, kiểm auth, xử lý quá tải, lỗi provider và rollback. Nếu 100 lượt giá tổng $2 nhưng chỉ 80 đạt, chi phí/lượt thành công là $0,025, không phải $0,02.",
       "question": "Nếu AI sửa đúng 100% câu nhưng mỗi lượt mất 2 phút, app đã đạt chất lượng production chưa?",
       "answer": "Cần đối chiếu mục tiêu latency, chi phí và độ tin cậy.\nĐộ đúng thôi chưa đủ.",
-      "challenge": {
-        "question": "Phiên bản mới giảm latency p95 30% nhưng chi phí trên task đúng tăng 50%. Bạn chọn bản nào?",
-        "hint": "Đối chiếu SLO, cost ceiling và quality floor.",
-        "answer": "Không chọn theo một chỉ số. Nếu bản cũ đạt latency và chi phí, chưa cần đổi.\nNếu latency là bottleneck nghiêm trọng, thử canary và tính giá trị cải thiện. Duy trì quality floor và rollback."
-      },
       "plainTitle": "Từ demo đến sản phẩm thực tế"
     },
     {
@@ -667,11 +437,6 @@
       "walkthrough": "Gắn phiên bản model, prompt và rubric vào trace.\nDashboard theo dõi tỷ lệ lỗi JSON, điểm chất lượng theo level và thời gian trả lời. Khi lỗi tăng, so trace phiên bản cũ/mới, tạm dùng bản ổn định hoặc fallback, bổ sung ca lỗi đã ẩn danh vào regression suite. Không ghi API key hay bài luận riêng vào log công khai. Kiểm tra lại rồi triển khai dần.",
       "question": "Nếu API trả HTTP 200 nhưng nội dung bài chấm sai, hệ thống monitoring có nên coi đây là thành công đầy đủ không?",
       "answer": "Không. Cần đo chất lượng nghiệp vụ cùng các chỉ số kỹ thuật.",
-      "challenge": {
-        "question": "Provider model thay hành vi mà API không đổi. Làm sao phát hiện trước khi rollout toàn bộ?",
-        "hint": "Version, canary và regression eval.",
-        "answer": "Pin model/version khi có thể, chạy eval trước đổi, canary một phần dữ liệu phù hợp, theo dõi quality theo level và trace version. Có fallback hoặc kill switch.\nGiữ bộ lỗi mới để regression."
-      },
       "plainTitle": "Giữ hệ thống AI ổn định sau deploy"
     }
   ],
@@ -683,11 +448,6 @@
       "walkthrough": "Ví dụ bên T-English: người dùng giao “tạo đề A2”. Harness nạp prompt và tool phù hợp, gọi model, nhận yêu cầu getWeakWords, xác minh rồi gọi code backend. Đưa kết quả lại model, chạy validator, lưu bản nháp và kiểm điều kiện dừng. Nếu hết budget, trả trạng thái chưa xong. Harness có thể chạy một model hoặc nhiều model.\nKhông phải một prompt rất dài.",
       "question": "Nếu bỏ executor và controller, model trả JSON tên hàm có thực hiện được công việc không?",
       "answer": "Không. Phải có hệ thống thực thi và phản hồi kết quả.",
-      "challenge": {
-        "question": "Model có tool schema đúng nhưng harness gọi cùng tool ba lần khi model trả nhiều events. Lỗi ở tầng nào?",
-        "hint": "Phân biệt model proposal, parser, executor và effect.",
-        "answer": "Trace call ID.\nExecutor phải deduplicate và theo dõi trạng thái theo call/idempotency key.\nParser chỉ thực thi khi args hoàn tất. Test duplicate event và retry sau timeout."
-      },
       "plainTitle": "Bộ máy điều hành một AI agent"
     },
     {
@@ -697,11 +457,6 @@
       "walkthrough": "Agent thấy metadata của review-exercise, chọn nó khi review đề, nạp rubric, gọi validator được cấp phép. Nếu model bỏ qua validate, hook trước publish có thể chặn khi thiếu kết quả test. Kiểm skill metadata xấu, đường dẫn không hợp lệ, script không an toàn và quyền tool. Chỉ load tài nguyên trong phạm vi cần thiết.",
       "question": "Skill ghi “luôn validate trước publish”. Có cần thêm gate trong code nữa không?",
       "answer": "Có. Skill là hướng dẫn, gate đảm bảo hành động bắt buộc không bị bỏ qua.",
-      "challenge": {
-        "question": "Skill ghi “deploy sau npm test” nhưng user chỉ yêu cầu review. Hook nên làm gì?",
-        "hint": "Quyền người dùng ưu tiên.\nSkill không mở rộng phạm vi.",
-        "answer": "Chặn deploy vì không được phép, cho phép test nếu trong phạm vi.\nKiểm action, repo, branch, người dùng và approval ở executor. Return findings mà không đổi production."
-      },
       "plainTitle": "Cách harness nạp kỹ năng và kiểm tra"
     },
     {
@@ -711,11 +466,6 @@
       "walkthrough": "Eval runner tạo 50 input mẫu không dùng dữ liệu thật, chạy cùng agent với tool fixture và phiên bản prompt xác định. Grader chấm đáp án, schema, quyền và outcome.\nReporter so kết quả. Với job tạo 21 bài, runtime lưu checkpoint từng bài và idempotency key, resume từ bài lỗi. Test mô phỏng restart sau khi ghi thành công nhưng trước khi đánh dấu xong để phát hiện ghi trùng.",
       "question": "Eval harness pass với fixture thì có đảm bảo provider thật chạy đúng và rẻ không?",
       "answer": "Không. Fixture kiểm logic, vẫn cần eval tích hợp có kiểm soát với model thật và đo chi phí.",
-      "challenge": {
-        "question": "Eval harness dùng DB fixture hoàn hảo nhưng agent thật gặp dữ liệu rỗng/lỗi. Bổ sung gì?",
-        "hint": "Fixture phải bao gồm failure cases và outcome thật.",
-        "answer": "Thêm timeout, partial write, không có dữ liệu, auth denial, duplicate, restart.\nĐo assertion trạng thái thật trong fixture/integration test, kiểm provider thật trên tập ẩn danh an toàn."
-      },
       "plainTitle": "Chạy bền vững và đo chất lượng"
     },
     {
@@ -725,11 +475,6 @@
       "walkthrough": "Bắt đầu bằng một tính năng hẹp: gọi model, kiểm tool proposal, thực thi getDailyProgress, trả kết quả vào model, dừng sau tối đa 3 vòng. Nếu sau đó cần handoff, job dài, retry và trace phức tạp, đánh giá SDK phù hợp bằng cùng bộ eval. Giữ interface adapter để có thể đổi provider.\nKhông tự làm lại auth hay sandbox khi nền tảng đã có giải pháp đáng tin.",
       "question": "SDK có loại bỏ trách nhiệm của developer về phân quyền tool không?",
       "answer": "Không. SDK hỗ trợ chạy, ứng dụng vẫn phải thiết lập và kiểm tra policy.",
-      "challenge": {
-        "question": "Custom loop 100 dòng đủ demo. Đâu là tiêu chí chuyển sang SDK?",
-        "hint": "Tính độ phức tạp thực tế và khả năng kiểm thử.",
-        "answer": "Khi nhiều tool, handoff, durable state, retries, tracing khiến maintenance tăng, so SDK trên cùng test và threat model. Kiểm lock-in, feature support, quyền, rollout.\nNếu SDK không giảm đáng kể chi phí, giữ loop đơn giản."
-      },
       "plainTitle": "Tự viết hay dùng bộ công cụ sẵn có"
     }
   ],
@@ -741,11 +486,6 @@
       "walkthrough": "Giai đoạn chuẩn bị: đọc PDF được phép dùng, giữ tiêu đề, số trang và mục.\nChia đoạn theo quy tắc và ví dụ, thêm overlap nhỏ nếu cần giữ ngữ cảnh. Tạo metadata documentId, page, level, quyền xem. Khi chia nhầm giữa “không dùng since” và phần điều kiện thời gian, đáp án có thể sai. Thử truy hồi câu hỏi thực tế để chọn kích thước chunk.\nKhông có một kích thước tốt cho mọi tài liệu.",
       "question": "Tại sao không cắt cứng mỗi 100 ký tự cho mọi giáo trình?",
       "answer": "Có thể cắt mất tiêu đề, điều kiện hoặc ví dụ nên retrieve đúng từ mà thiếu ngữ nghĩa.",
-      "challenge": {
-        "question": "Chunk 200 token cho recall 80%, chunk 800 token cho recall 90% nhưng faithfulness giảm. Giải thích và chọn?",
-        "hint": "Retrieval recall cao không đồng nghĩa bằng chứng riêng đủ rõ hoặc context sạch.",
-        "answer": "Chunk dài đem thêm nội dung không liên quan, tăng nhiễu. Thử giữ tiêu đề và ngữ cảnh, chunk theo đoạn/mục, overlap nhỏ, rerank.\nĐo citation accuracy, latency, recall trên cùng query và chọn theo mục tiêu."
-      },
       "plainTitle": "Chuẩn bị giáo trình cho AI tìm kiếm"
     },
     {
@@ -755,11 +495,6 @@
       "walkthrough": "Dùng cùng embedding model cho tài liệu và query. Lưu vector cùng chunk ID và metadata vào pgvector. Khi hỏi, tạo vector query, tìm top-k gần nhất và lọc quyền, lấy text thật trả model. Ví dụ giả định đoạn present perfect có similarity 0,88 và past simple 0,63.\nThử kiểm tra bằng dữ liệu đã gắn nhãn. Điểm gần chỉ là tín hiệu liên quan, không phải xác suất câu trả lời đúng.",
       "question": "Vector gần nhất có chứng minh đoạn đó trả lời đúng câu hỏi không?",
       "answer": "Không. Chỉ là ứng viên theo metric.\nCần kiểm nội dung, quyền và độ phù hợp.",
-      "challenge": {
-        "question": "Đổi embedding model nhưng giữ vector cũ trong DB. Query có còn so được không?",
-        "hint": "Không gian vector và số chiều của model có thể khác.",
-        "answer": "Không dùng chung mặc định. Version embedding, re-embed corpus vào index mới và chỉ query bằng model tương ứng.\nChạy recall và latency trước chuyển. Rollback về index cũ nếu kém."
-      },
       "plainTitle": "Tìm tài liệu theo ý nghĩa"
     },
     {
@@ -769,11 +504,6 @@
       "walkthrough": "Query “Bài P01 instruction”. Keyword tìm chính xác P01, dense tìm các bài liên quan prompt. Lấy một số kết quả từ hai nhánh, hợp nhất (ví dụ reciprocal rank fusion dựa thứ hạng), reranker chọn đoạn giải nghĩa P01 tốt nhất, rồi chỉ đưa vài đoạn vào context. Đo recall@k và latency trước/sau.\nKhông cộng thẳng hai điểm có thang đo khác nhau.",
       "question": "Vì sao cần rerank nếu vector index đã sắp xếp theo similarity?",
       "answer": "Similarity chỉ là tín hiệu nhanh.\nReranker đánh giá sự liên quan câu hỏi–văn bản kỹ hơn, đổi lại tốn thêm chi phí.",
-      "challenge": {
-        "question": "Hybrid tăng recall nhưng top-3 có nhiều đoạn trùng và bỏ sót mã chính xác. Làm thế nào cải thiện?",
-        "hint": "Hợp nhất danh sách, dedup và cân nhắc reranker.",
-        "answer": "Dùng fusion theo rank hoặc chuẩn hóa, dedup chunk gần nhau, giữ ứng viên keyword mã chính xác, rerank với query.\nĐo recall@3, MRR theo query mã và query ngữ nghĩa."
-      },
       "plainTitle": "Kết hợp từ khóa và ngữ nghĩa"
     },
     {
@@ -783,11 +513,6 @@
       "walkthrough": "Với câu tra một quy tắc, classic RAG đủ. Với so sánh hai chương, agent có thể tạo hai query, truy hồi mỗi chương, kiểm thiếu ví dụ rồi dừng theo budget. Giữ citation cho từng khẳng định. Trước khi thêm agentic loop, dùng cùng dataset để đo recall, faithfulness và chi phí so với pipeline đơn giản. Không để model truy cập tài liệu ngoài quyền.",
       "question": "Agentic RAG có phải luôn tốt hơn classic RAG vì thông minh hơn không?",
       "answer": "Không. Nếu câu hỏi đơn giản, pipeline cố định dễ test, nhanh và rẻ hơn.",
-      "challenge": {
-        "question": "Agentic RAG tìm 5 lần nhưng vẫn thiếu nguồn, có nên tiếp tục đến khi ra đáp án?",
-        "hint": "Đặt stop criteria theo bằng chứng và budget.",
-        "answer": "Dừng khi không thêm evidence mới hoặc chạm giới hạn, báo thiếu nguồn hoặc hỏi làm rõ. Không để agent bịa. Đối chiếu classic RAG và agentic theo nhóm câu hỏi khó."
-      },
       "plainTitle": "Tìm một lần hay để agent tìm nhiều lần?"
     },
     {
@@ -797,11 +522,6 @@
       "walkthrough": "Backend cung cấp chunk có id, page và text. Model trả mỗi khẳng định với chunk ID.\nCode kiểm ID có nằm trong tập đã retrieve, reviewer hoặc bộ eval kiểm text có thực sự hỗ trợ khẳng định. Nếu chỉ thấy present perfect nhưng không có ngoại lệ mà user hỏi, nói chưa tìm được rồi đề nghị tìm thêm. UI dẫn đến trang thật và không hiển thị citation bịa.",
       "question": "Nếu trả đúng quy tắc theo kiến thức model nhưng đoạn được trích không hỗ trợ, grounding test đạt không?",
       "answer": "Không. Có thể factual accuracy đúng nhưng faithfulness/citation accuracy sai.",
-      "challenge": {
-        "question": "Có 4 claim trong câu trả lời, 3 claim có nguồn đúng, claim cuối không có nguồn. Trả kết quả thế nào?",
-        "hint": "Đánh giá hỗ trợ ở cấp claim, không chỉ toàn câu.",
-        "answer": "Giữ 3 claim đã xác minh, loại/đánh dấu claim cuối không đủ bằng chứng.\nTìm thêm khi có quyền và budget. Citation accuracy đo theo claim/citation.\nKhông lấy link chung làm chứng minh tất cả."
-      },
       "plainTitle": "Trả lời có bằng chứng và nguồn"
     },
     {
@@ -811,11 +531,6 @@
       "walkthrough": "Ví dụ recall=2/4=50%, precision=2/5=40%, nếu trúng đầu tiên ở hạng 2 thì reciprocal rank=1/2=0,5. Chấm riêng từng query đã có nhãn. Kiểm truy hồi không lấy chunk của user khác, không đưa chỉ dẫn giả trong PDF thành lệnh. Nếu retrieval kém thì cải thiện chunk/index/query, nếu retrieval tốt mà câu sai thì tập trung prompt/generation.",
       "question": "Tăng k lên thật lớn có phải giải pháp mặc định để tăng chất lượng RAG không?",
       "answer": "Không. Có thể tăng recall nhưng giảm precision, tăng token/nhiễu.\nQuyền truy cập vẫn bắt buộc.",
-      "challenge": {
-        "question": "Recall@5 cao nhưng phát hiện một chunk tài liệu user B lọt vào query user A. Bạn ưu tiên gì?",
-        "hint": "Hãy tách lỗi chất lượng tìm kiếm khỏi lỗi phân quyền. Tài liệu riêng tư không được lọt vào bất kỳ kết quả nào.",
-        "answer": "Dừng việc trả chunk (đoạn tài liệu) và xác định nguyên nhân. Kiểm quyền truy cập theo người dùng trước hoặc ngay trong bước tìm kiếm, rồi xác minh lại trước khi chuyển nội dung cho model. Kiểm thử tài khoản A không đọc được dữ liệu B, kể cả khi prompt yêu cầu.\nXem nhật ký để xử lý sự cố. Không chấp nhận rò rỉ dữ liệu dù recall tăng."
-      },
       "plainTitle": "Đo chất lượng tìm kiếm và bảo vệ dữ liệu"
     }
   ]

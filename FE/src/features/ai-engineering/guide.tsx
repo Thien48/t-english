@@ -7,6 +7,7 @@ import deepContent from "./deep-content.json";
 import beginnerContent from "./beginner-content.json";
 import agentPracticeContent from "./agent-practice.json";
 import questionLadders from "./question-ladders.json";
+import { WorkedChallenge } from "./worked-challenge";
 import moduleIntros from "./module-intros.json";
 import { ModuleDiagram } from "./module-diagram";
 import { TopicDiagram } from "./topic-diagram";
@@ -168,7 +169,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><ReadingParagraphs {...termContext} text={ladder.scenario} /></div>
         {ladder.questions.map((item, i) => <div className={styles.deepQuestion} key={item.question}>
           <p className={styles.kicker}>{i === 0 ? "Câu 1 · Vì sao / cơ chế" : "Câu 2 · Nếu phát sinh lỗi / trade-off"}</p>
-          <h4><TechnicalText {...termContext} text={item.question} /></h4>
+          <div className={styles.questionPrompt}><span>Yêu cầu</span><h4><TechnicalText text={item.question} /></h4></div>
           <details className={styles.studyDetails}>
             <summary>{i === 0 ? "Tự suy nghĩ trước · Xem giải thích nguyên lý" : "Tự suy nghĩ trước · Xem hướng giải"}</summary>
             <ReadingParagraphs {...termContext} text={item.answer} />
@@ -192,7 +193,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
     { id: "ai-check", label: "Tự kiểm tra", body: (<section id="ai-check" className={styles.check}>
         <p className={styles.kicker}>05 · Tự kiểm tra</p>
         <h3><Lightbulb size={20} aria-hidden /> Tự kiểm tra &amp; lỗi thường gặp</h3>
-        <p className={styles.question}><TechnicalText {...termContext} text={beginner.question} /></p>
+        <div className={styles.questionPrompt}><span>Yêu cầu</span><p className={styles.question}><TechnicalText text={beginner.question} /></p></div>
         <details className={styles.studyDetails}><summary>Xem đáp án cơ bản</summary><ReadingParagraphs {...termContext} text={beginner.answer} /></details>
         <ReadingParagraphs {...termContext} text={detailed.check} />
         <div className={styles.checkpoint}><ListChecks size={20} aria-hidden /><div><strong>Checkpoint toàn module</strong><ReadingParagraphs {...termContext} text={section.gate} /></div></div>
@@ -200,10 +201,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
     { id: "ai-challenge", label: "Thử thách", body: (<section id="ai-challenge" className={styles.challenge}>
         <p className={styles.kicker}>06 · Tư duy AI Engineer</p>
         <h3>Câu hỏi nâng cao</h3>
-        <p className={styles.challengeQuestion}><TechnicalText {...termContext} text={beginner.challenge.question} /></p>
-        <p className={styles.caseNote}>Thử tự giải thích hoặc phác thảo thiết kế trước khi mở gợi ý. Không cần thuộc đáp án mẫu.</p>
-        <details className={styles.studyDetails}><summary>Xem gợi ý</summary><ReadingParagraphs {...termContext} text={beginner.challenge.hint} /></details>
-        <details className={styles.studyDetails}><summary>Xem hướng giải và lý do</summary><ReadingParagraphs {...termContext} text={beginner.challenge.answer} /></details>
+        <WorkedChallenge moduleId={moduleId} topic={topic} />
       </section>) },
     { id: "ai-module-sources", label: "Nguồn & checkpoint", body: (<>
       <details className={styles.panel}><summary>Luồng vận hành toàn module</summary><ReadingParagraphs {...termContext} text={section.desc} /><ol className={styles.flow}>{section.flow.map((step, i) => <li key={i}><ReadingParagraphs {...termContext} text={step} /></li>)}</ol><h3>Checkpoint / tiêu chí đánh giá</h3><ReadingParagraphs {...termContext} text={section.gate} /></details>

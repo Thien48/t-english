@@ -51,8 +51,8 @@ Output: "Ví dụ code: `const a = 1; const b = 2;`. Không đổi dấu câu tr
 
 **Independent reasoning in answers, not just theory**
 
-Input: "Router đo confidence; confidence cao không bảo đảm phân loại đúng; dùng holdout để hiệu chỉnh."
-Output: "Router đo confidence.\nConfidence cao không bảo đảm phân loại đúng.\nDùng holdout để hiệu chỉnh."
+Input: "Router đo confidence; confidence cao không bảo đảm phân loại đúng; chọn ngưỡng trên calibration riêng rồi kiểm trên test chưa dùng để điều chỉnh."
+Output: "Router đo confidence.\nConfidence cao không bảo đảm phân loại đúng.\nDùng tập calibration riêng để chọn ngưỡng.\nKhóa ngưỡng rồi đánh giá trên tập test chưa dùng để điều chỉnh."
 
 **Correct punctuation and capitalization after a split**
 
@@ -63,6 +63,15 @@ Output: "Lookup theo idempotency key, verify payload phù hợp.\nNếu đã t�
 
 Input: "Fixture kiểm logic; vẫn cần eval tích hợp với model thật."
 Output: "Fixture kiểm logic, vẫn cần eval tích hợp với model thật."
+
+## Worked scenarios and questions (not just sentence formatting)
+
+- First state the actor, goal, actual system/data state, event and constraints required to solve the problem. Label invented examples and measurements as hypothetical. A learner must not guess missing premises.
+- Separate scenario from the request. The request names the decision or deliverable; it must not reveal the solution. Give a hint only after the learner chooses to open it.
+- Answer the question through: risk in this specific scenario → ordered mechanism and rationale → concrete acceptance test → advanced concepts only when needed. Explain an unfamiliar technical term in its own sentence with a concrete application. Refer to the topic glossary outside the running question/answer, without inserting multiple interactive widgets into a sentence.
+- Distinguish the minimum correct approach from optional production hardening. When alternatives depend on whether an operation is in the same database or outside it, state the condition before naming the technique.
+- Few-shot: Input: "Checkpoint đã lưu ngày 12 nhưng chưa completed, server restart. Resume thế nào?" Output: a plan has 30 individual tasks; day 12 content is stored, but its durable state is processing; restart occurs before completed, day 13 has not begun. Ask how to resume without duplicates or invalid completion. Explain both duplicate-write and premature-skip risk; read checkpoint, look up stable business key, validate output, commit completion, then advance. Test crash at each boundary. Explain transaction as atomic same-DB write, and outbox/idempotency for a separate system as advanced conditional guidance.
+- For every topic use the structured worked challenge (scenario, question, hint, risk, steps, check, advanced). Never fill these fields with generic placeholders. Review the actual distinctions, not just field existence. If a question has multiple technically plausible answers depending on missing facts, state assumptions or explicitly ask the learner to compare them.
 
 ## Publish gate (instruction + few-shot + validation)
 

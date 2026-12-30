@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getLessonTerms, segmentTechnicalText, splitReadingPassage, claudeReasons } from "@/features/ai-engineering/technical-text";
 import beginner from "@/features/ai-engineering/beginner-content.json";
+import worked from "@/features/ai-engineering/worked-challenges.json";
 import anthropic from "@/features/ai-engineering/anthropic-coverage.json";
 
 describe("technical prose formatting", () => {
@@ -51,7 +52,7 @@ describe("technical prose formatting", () => {
     expect(splitReadingPassage("Skill dùng SKILL.md làm entry point. Nó giữ metadata.").join(" ")).toBe("Skill dùng SKILL.md làm entry point. Nó giữ metadata.");
   });
   it("does not drop or reorder any beginner or supplemental reading text across all modules", () => {
-    const passages = [...Object.values(beginner).flatMap(lessons=>lessons.flatMap(lesson=>[lesson.explanation,lesson.walkthrough,lesson.answer,lesson.challenge.hint,lesson.challenge.answer])), ...anthropic.cards.flatMap(card=>[card.what,card.example,card.answer,card.lab])];
+    const passages = [...Object.values(beginner).flatMap(lessons=>lessons.flatMap(lesson=>[lesson.explanation,lesson.walkthrough,lesson.answer])), ...Object.values(worked).flatMap(x=>[x.scenario,x.question,x.hint,x.risk,...x.steps,x.check,x.advanced]), ...anthropic.cards.flatMap(card=>[card.what,card.example,card.answer,card.lab])];
     const normalize=(text:string)=>text.replace(/\s+/g," ").trim();
     for(const passage of passages) expect(normalize(splitReadingPassage(passage).join(" "))).toBe(normalize(passage));
   });

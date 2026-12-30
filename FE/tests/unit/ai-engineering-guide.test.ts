@@ -9,6 +9,7 @@ import topicDiagrams from "@/features/ai-engineering/topic-diagrams.json";
 import ladders from "@/features/ai-engineering/question-ladders.json";
 import practice from "@/features/ai-engineering/agent-practice.json";
 import beginner from "@/features/ai-engineering/beginner-content.json";
+import worked from "@/features/ai-engineering/worked-challenges.json";
 import deep from "@/features/ai-engineering/deep-content.json";
 import diagrams from "@/features/ai-engineering/diagrams.json";
 
@@ -82,16 +83,17 @@ describe("AI engineering guide", () => {
       expect(beginner[id]).toHaveLength(section.cards.length);
       section.cards.forEach((card, i) => {
         const lesson = beginner[id][i];
+        const challenge=worked[`${id}/${i+1}` as keyof typeof worked];
         expect(lesson.code).toBe(card[0]);
         expect(lesson.scenario.length).toBeGreaterThan(30);
         expect(lesson.explanation.length).toBeGreaterThan(150);
         expect(lesson.walkthrough.length).toBeGreaterThan(150);
-        expect(lesson.question).not.toBe(lesson.challenge.question);
+        expect(lesson.question).not.toBe(challenge.question);
         expect(lesson.answer.length).toBeGreaterThan(20);
-        expect(lesson.challenge.hint.length).toBeGreaterThan(15);
-        expect(lesson.challenge.answer.length).toBeGreaterThan(60);
-        expect(unique.has(lesson.challenge.question)).toBe(false);
-        unique.add(lesson.challenge.question);
+        expect(challenge.hint.length).toBeGreaterThan(15);
+        expect(challenge.steps.join(" ").length).toBeGreaterThan(60);
+        expect(unique.has(challenge.question)).toBe(false);
+        unique.add(challenge.question);
       });
     }
     expect(unique.size).toBe(57);

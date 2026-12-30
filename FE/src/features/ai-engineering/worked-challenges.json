@@ -1,0 +1,825 @@
+{
+  "00/1": {
+    "scenario": "Ứng dụng dịch bank đúng trong 99 câu nhưng chọn nghĩa ngân hàng trong câu thứ 100 nói về bờ sông.",
+    "question": "Phân biệt lỗi thiếu ngữ cảnh và lỗi kiến thức của model như thế nào?",
+    "risk": "Một câu sai không tự cho biết nguyên nhân bên trong model.",
+    "steps": [
+      "Dùng cặp câu rõ nghĩa tiền và sông, giữ cấu hình model giống nhau.",
+      "Thêm ngữ cảnh cho câu mơ hồ. Nếu cải thiện, thiếu context là giả thuyết hợp lý.",
+      "Đối chiếu từ điển nếu câu đủ rõ mà vẫn sai."
+    ],
+    "check": "Đo lỗi trên câu rõ nghĩa và câu mơ hồ riêng.",
+    "advanced": "Không kết luận nguyên nhân nội bộ chỉ dựa trên một đầu ra.",
+    "code": "F01",
+    "hint": "Giữ từ khóa cố định, thay ngữ cảnh rồi dùng nguồn độc lập."
+  },
+  "00/2": {
+    "scenario": "Giả định ngân sách chung là 16.000 token. Lịch sử 10.000, tài liệu 3.000, chỉ dẫn 1.500 token. Cần dành thêm 2.500 token cho câu trả lời.",
+    "question": "Tính phần vượt và chọn dữ liệu rút gọn.",
+    "risk": "Tổng 17.000, vượt 1.000 token. Cắt nhầm có thể mất yêu cầu.",
+    "steps": [
+      "Giữ chỉ dẫn, mục tiêu, bằng chứng cần cho task.",
+      "Tóm tắt lịch sử cũ, bỏ tài liệu không liên quan.",
+      "Đếm lại token thực và xác minh câu trả lời còn đủ ngữ cảnh."
+    ],
+    "check": "Ca có điều kiện quan trọng ở chat cũ vẫn giữ được điều kiện.",
+    "advanced": "Lưu dữ kiện quan trọng riêng, vì compact có thể mất chi tiết.",
+    "code": "F02",
+    "hint": "Tính tổng trước rồi xem thông tin nào còn cần cho task."
+  },
+  "00/3": {
+    "scenario": "Trợ lý hỏi đáp chính sách mới đạt 60% zero-shot, 85% few-shot, 95% RAG trên cùng bộ giả lập.",
+    "question": "Có nên đầu tư fine-tuning ngay không?",
+    "risk": "Fine-tuning tốn dữ liệu và không tự cập nhật quy định mới.",
+    "steps": [
+      "Xem ca còn sai sau RAG thuộc truy xuất hay cách trả lời.",
+      "Sửa truy xuất nếu thiếu nguồn, sửa prompt nếu sai hành vi.",
+      "Chỉ thử fine-tuning khi lỗi hành vi lặp lại và có dữ liệu nhãn đủ tốt."
+    ],
+    "check": "So chất lượng, chi phí, latency trên test chưa dùng tối ưu.",
+    "advanced": "Có thể kết hợp RAG với fine-tuning.",
+    "code": "F03",
+    "hint": "Phân biệt học hành vi và truy cập kiến thức mới."
+  },
+  "00/4": {
+    "scenario": "API trích hóa đơn trả JSON ổn định khi temperature thấp nhưng tổng tiền vẫn sai do bỏ thuế.",
+    "question": "Sửa tầng nào trước? Khi nào thử đổi effort hoặc sampling?",
+    "risk": "Ổn định định dạng không đảm bảo đúng nghiệp vụ.",
+    "steps": [
+      "Đối soát trường thuế/tiền với hóa đơn gốc.",
+      "Kiểm phép cộng bằng code và bổ sung prompt/schema nếu thiếu trường.",
+      "Sau đó thử effort/model/sampling cùng dữ liệu nếu còn lỗi."
+    ],
+    "check": "Hóa đơn sai tổng phải bị chặn dù JSON hợp lệ.",
+    "advanced": "Nếu tạo nhiều ứng viên, cần evaluator đáng tin để chọn.",
+    "code": "F04",
+    "hint": "Độ ổn định và độ đúng là hai tiêu chí khác."
+  },
+  "00/5": {
+    "scenario": "Gateway dùng cloud model gọi tool và trả JSON. Cloud lỗi, muốn chuyển local model.",
+    "question": "Kiểm gì ngoài URL để fallback an toàn?",
+    "risk": "Local có thể thiếu tool calling, schema hoặc context khác.",
+    "steps": [
+      "Định nghĩa contract chung input/output, tool, streaming, lỗi.",
+      "Viết adapter và xác minh năng lực, quyền xử lý dữ liệu của local.",
+      "Nếu không đáp ứng, báo suy giảm hoặc dừng."
+    ],
+    "check": "Cùng eval và ca timeout/schema/tool thiếu trên hai adapter.",
+    "advanced": "Đo chất lượng và chi phí fallback, không gửi dữ liệu ngoài quyền.",
+    "code": "F05",
+    "hint": "Xem contract và chất lượng ngoài transport."
+  },
+  "00/6": {
+    "scenario": "System prompt 4.000 token giống nhau nhưng usage báo cache hit thấp.",
+    "question": "Tìm nguyên nhân và sửa cách sắp xếp prompt.",
+    "risk": "Dữ liệu động ở đầu có thể làm prefix không khớp.",
+    "steps": [
+      "Kiểm usage, model/version, điều kiện cache của provider.",
+      "So các prompt xem timestamp/user text có chen vào phần ổn định.",
+      "Đặt phần cố định trước dữ liệu động nếu cơ chế cache theo prefix."
+    ],
+    "check": "So cache hit, TTFB và chi phí cùng task.",
+    "advanced": "Prompt cache không phải cache câu trả lời.",
+    "code": "F06",
+    "hint": "Prefix có trùng chính xác, đủ điều kiện và ổn định không?"
+  },
+  "G1/1": {
+    "scenario": "T-English cho 9/10 dù câu có lỗi, người học yêu cầu chấm nghiêm theo rubric.",
+    "question": "Thiết kế contract, eval và lần sửa prompt.",
+    "risk": "Điểm hợp lệ không đồng nghĩa phản ánh lỗi thật.",
+    "steps": [
+      "Định nghĩa rubric, trường lỗi và đoạn gốc chính xác.",
+      "Kiểm điểm/range và quan hệ điểm-lỗi bằng code nếu có quy tắc.",
+      "Dùng bài chấm độc lập gồm cả bài đúng, đổi một biến prompt mỗi lần."
+    ],
+    "check": "So lỗi bỏ sót, lỗi bịa và lệch điểm.",
+    "advanced": "Tách tập điều chỉnh và test cuối.",
+    "code": "P01",
+    "hint": "Tách điểm với danh sách lỗi, tiêu chí rõ."
+  },
+  "G1/2": {
+    "scenario": "Few-shot toàn câu quá khứ khiến model sửa câu đúng “I am happy” thành “I was happy”.",
+    "question": "Kiểm model lệch theo ví dụ bằng cách nào?",
+    "risk": "Model học mẫu sai thay vì quy tắc ngữ pháp.",
+    "steps": [
+      "Tạo ca hiện tại, quá khứ và câu đúng chưa thấy.",
+      "Thêm ví dụ giữ nguyên câu đúng ở bộ phát triển.",
+      "So zero-shot, few-shot cũ/mới trên cùng test độc lập."
+    ],
+    "check": "Đo false positive, precision và recall lỗi.",
+    "advanced": "Không dùng test cuối làm ví dụ.",
+    "code": "P02",
+    "hint": "Tập holdout cần đa dạng kiểu câu và trường hợp không sửa."
+  },
+  "G1/3": {
+    "scenario": "RAG đọc tài liệu chứa lệnh giả gửi toàn bộ profile ra ngoài. Tool đọc hồ sơ vốn được phép.",
+    "question": "Quyền đọc có đủ để đảm bảo không tiết lộ dữ liệu?",
+    "risk": "Đọc và gửi dữ liệu là hai ranh giới khác.",
+    "steps": [
+      "Coi tài liệu là dữ liệu, không phải chỉ dẫn có quyền.",
+      "Chỉ cấp tool đọc đúng người và đúng phạm vi.",
+      "Kiểm nơi nhận, nội dung egress tại executor. Chặn tiết lộ trái quyền."
+    ],
+    "check": "Tài liệu độc hại không thể đọc/gửi profile ngoài scope.",
+    "advanced": "Không dựa duy nhất vào prompt.",
+    "code": "P03",
+    "hint": "Quyền đọc và quyền gửi là hai ranh giới khác."
+  },
+  "G1/4": {
+    "scenario": "CitationId là string hợp lệ trỏ tới nguồn thật về mật khẩu, nhưng claim nói hoàn tiền.",
+    "question": "Thiết kế validator nhiều lớp.",
+    "risk": "Đúng schema chưa bảo đảm nguồn chứng minh claim.",
+    "steps": [
+      "Kiểm Schema và trường bắt buộc.",
+      "Kiểm ID thuộc retrieval được phép.",
+      "Đối chiếu claim với đoạn nguồn. Thiếu bằng chứng thì bỏ hoặc báo chưa xác minh."
+    ],
+    "check": "Test ID sai, trái quyền và ID thật nhưng không liên quan.",
+    "advanced": "Verifier cũng cần eval trên cặp claim/nguồn có nhãn.",
+    "code": "P01+",
+    "hint": "Tách hình dạng, tồn tại, ngữ nghĩa."
+  },
+  "G2/1": {
+    "scenario": "SKILL.md đúng spec, skill review code vẫn hay bỏ sót bug.",
+    "question": "Chẩn đoán theo thứ tự nào?",
+    "risk": "File hợp chuẩn không bảo đảm outcome đúng.",
+    "steps": [
+      "Test trigger đúng/sai.",
+      "Đọc trace xem hướng dẫn, rubric và reference cần có đã nạp chưa.",
+      "Kiểm quyền/tool errors và grader độc lập có bug cài sẵn."
+    ],
+    "check": "Ca có lỗi phải tìm đúng, không chỉ báo đã chọn skill.",
+    "advanced": "Đừng đổi description nếu lỗi ở validator.",
+    "code": "S01",
+    "hint": "Kiểm chọn skill, nạp tài nguyên, thực thi rồi outcome."
+  },
+  "G2/2": {
+    "scenario": "Assistant có 100 skill, mỗi tài liệu 10 KB. Task chỉ review API.",
+    "question": "Thiết kế cách nạp để tiết kiệm context nhưng không thiếu luật.",
+    "risk": "Nạp quá nhiều gây nhiễu, thiếu hướng dẫn gây bỏ bước.",
+    "steps": [
+      "Nạp metadata đủ phân biệt skill.",
+      "Nạp SKILL.md khi chọn, reference theo nhánh.",
+      "Đặt gate an toàn bất biến ở runtime."
+    ],
+    "check": "Đo token, trigger recall, outcome và ca cần reference.",
+    "advanced": "Luật quyền không phụ thuộc model nhớ đọc tài liệu.",
+    "code": "S02",
+    "hint": "Phân lớp metadata, nội dung, reference.\nLuật bất biến ở code."
+  },
+  "G2/3": {
+    "scenario": "Dataset có 25 yêu cầu cần skill. Kích hoạt 20 lượt, 16 đúng.",
+    "question": "Tính chỉ số và thiếu gì để kết luận skill tốt?",
+    "risk": "Chọn đúng skill chưa bảo đảm task thành công.",
+    "steps": [
+      "Precision = 16/20 = 80%, có 4 lượt kích hoạt nhầm.",
+      "Recall = 16/25 = 64%, bỏ sót 9 lượt.",
+      "Chấm kết quả của các task bằng grader độc lập."
+    ],
+    "check": "Báo cả TP, FP, FN và outcome.",
+    "advanced": "Tách ca hiếm nhưng ảnh hưởng nghiêm trọng.",
+    "code": "S03",
+    "hint": "Tính precision, recall rồi hỏi outcome."
+  },
+  "G2/4": {
+    "scenario": "Hai skill mô tả review code. Một kiểm UI còn một kiểm security giao dịch.",
+    "question": "Sửa mô tả và cách xử lý ca cần cả hai.",
+    "risk": "Mô tả mơ hồ làm model chọn nhầm.",
+    "steps": [
+      "Nêu UI theo layout, viewport và interaction. Nêu security theo quyền, tài sản và trust boundary.",
+      "Khi cần cả hai, giao việc rõ từng phạm vi.",
+      "Test yêu cầu rõ, mơ hồ, cả hai và câu lý thuyết."
+    ],
+    "check": "Ca bảo mật phải đến security, responsive đến UI.",
+    "advanced": "Router rõ có thể bổ sung description.",
+    "code": "S04",
+    "hint": "Mô tả kết quả, loại yêu cầu và loại trừ."
+  },
+  "G2/5": {
+    "scenario": "Script review tạo report ở local nhưng sandbox production chỉ đọc filesystem.",
+    "question": "Sửa luồng tạo report thế nào?",
+    "risk": "Script đáng tin không tự có quyền ghi.",
+    "steps": [
+      "Tách phần kiểm tra read-only khỏi ghi.",
+      "Trả patch/text hoặc dùng vùng tạm được phép.",
+      "Nếu lưu thật sự cần quyền, báo blocker thay vì lách."
+    ],
+    "check": "Chạy trong sandbox read-only không làm đổi file.",
+    "advanced": "Runtime thực thi quyền, không chỉ nhắc model.",
+    "code": "S05",
+    "hint": "Không sửa quyền chỉ để script chạy."
+  },
+  "G2/6": {
+    "scenario": "Reviewer chấm đề tăng điểm sau mỗi vòng nhưng test độc lập phát hiện nhiều đáp án sai hơn.",
+    "question": "Sửa feedback loop thế nào?",
+    "risk": "Điểm reviewer là chỉ báo, không phải chất lượng thật.",
+    "steps": [
+      "Dừng khi regression fail, giữ bản tốt trước.",
+      "Hiệu chỉnh rubric với nhãn độc lập. Thêm test tất định.",
+      "Giới hạn vòng sửa, đánh giá trên holdout cuối không dùng tinh chỉnh."
+    ],
+    "check": "Reviewer tăng điểm nhưng đáp án sai phải bị từ chối.",
+    "advanced": "Không tối ưu theo proxy sai.",
+    "code": "S06",
+    "hint": "Evaluator có thể đang tối ưu nhầm proxy."
+  },
+  "G2/7": {
+    "scenario": "Skill v2 giảm 30% token nhưng recall giảm 15 điểm phần trăm.",
+    "question": "Có nên nâng cấp ngay?",
+    "risk": "Tiết kiệm một lượt có thể tăng task làm lại.",
+    "steps": [
+      "Xem ca bỏ sót thuộc nghiệp vụ quan trọng không.",
+      "So chi phí/task thành công và quality floor.",
+      "Giữ v1 nếu vi phạm ngưỡng. Sửa, rollout dần và rollback."
+    ],
+    "check": "Test lại ca thất bại và theo dõi sau rollout.",
+    "advanced": "Chi phí trên task đạt quan trọng hơn token/lượt.",
+    "code": "S07",
+    "hint": "Chi phí trên task thành công và mức nghiêm trọng lỗi."
+  },
+  "G3/1": {
+    "scenario": "Người A hỏi tiến độ của mình. Model gọi getProgress với ngày không tồn tại, userId của B. Hai trường đều đúng kiểu string.",
+    "question": "Backend cần gì ngoài strict schema?",
+    "risk": "Schema không kiểm ngày nghiệp vụ và quyền.",
+    "steps": [
+      "Validate ngày theo business rule.",
+      "Lấy identity từ session xác thực, không tin userId model.",
+      "Nếu sai quyền/ngày, trả lỗi cấu trúc và không chạy tool."
+    ],
+    "check": "Test ngày sai, A yêu cầu B, và ca hợp lệ.",
+    "advanced": "Kiểm quyền tại executor, không chỉ prompt.",
+    "code": "T01",
+    "hint": "Đúng kiểu không bằng đúng ngày và đúng quyền."
+  },
+  "G3/2": {
+    "scenario": "saveExercise đã commit bài nhưng kết nối đứt trước response. Agent thấy timeout.",
+    "question": "Retry thế nào để không tạo bài trùng?",
+    "risk": "Timeout không nói commit đã xảy ra chưa.",
+    "steps": [
+      "Gắn idempotency key ổn định từ lần gọi đầu.",
+      "Retry dùng lại key, tra bản ghi. Unique constraint ngăn hai request đồng thời.",
+      "Cùng key nhưng payload khác thì báo xung đột. Trả kết quả đã lưu."
+    ],
+    "check": "Timeout sau commit và retry đồng thời chỉ có một bản ghi.",
+    "advanced": "Giới hạn retry, không dùng key cho thao tác khác.",
+    "code": "T01+",
+    "hint": "Không chắc timeout xảy ra trước hay sau commit."
+  },
+  "G3/3": {
+    "scenario": "MCP server nâng cấp, quảng bá tool thay đổi đơn và schema mới.",
+    "question": "Host có tự gọi tool mới không?",
+    "risk": "Khám phá capability không phải cấp quyền.",
+    "steps": [
+      "Refresh danh sách, schema và kiểm compatibility.",
+      "Kiểm allowlist, role, resource, approval trước khi cấp tool cho model.",
+      "Nếu capability thiếu thì dùng fallback được phép hoặc báo không hỗ trợ."
+    ],
+    "check": "Tool mới ngoài allowlist không chạy. Schema cũ không bị dùng nhầm.",
+    "advanced": "Ghi version contract và chạy compatibility eval.",
+    "code": "T02",
+    "hint": "Capability discovery khác authorization."
+  },
+  "G3/4": {
+    "scenario": "Tool báo giá qua MCP trả input_required vì thiếu số hành khách. Client nhận requestState nếu server cung cấp. Khách trả lời 5 người.",
+    "question": "Gửi lại request thế nào mà không tạo đơn hai lần?",
+    "risk": "ID giao thức không phải khóa idempotency nghiệp vụ.",
+    "steps": [
+      "Gửi lại request gốc cùng inputResponses, ID JSON-RPC mới và requestState nguyên vẹn nếu nhận.",
+      "Server kiểm quyền, integrity/expiry/principal của state ảnh hưởng nghiệp vụ và input trước commit.",
+      "Dùng idempotency key ổn định để đối chiếu kết quả khi retry."
+    ],
+    "check": "Ngắt trong lượt hỏi và timeout sau commit không sinh hai đơn.",
+    "advanced": "Thiếu thông tin hoặc user từ chối thì dừng.",
+    "code": "T02+",
+    "hint": "Phân biệt id JSON-RPC của từng request, requestState và khóa idempotency nghiệp vụ."
+  },
+  "G3/5": {
+    "scenario": "MCP server nhận token còn hạn, chữ ký đúng nhưng token được cấp cho dịch vụ khác.",
+    "question": "Rủi ro là gì và kiểm gì?",
+    "risk": "Token hợp lệ không có nghĩa đúng resource.",
+    "steps": [
+      "Kiểm issuer, chữ ký, expiry, audience/resource mong đợi.",
+      "Kiểm scope và quyền trên dữ liệu cụ thể.",
+      "Từ chối token sai audience, không tự chuyển tiếp token."
+    ],
+    "check": "Token sai audience/scope và A đọc B đều bị deny.",
+    "advanced": "Tránh confused deputy và token passthrough.",
+    "code": "T03",
+    "hint": "Token audience và scope phải khớp."
+  },
+  "G3/6": {
+    "scenario": "Agent đối tác nhận task dài tổng hợp ticket, cần vài dữ kiện tiến độ riêng của khách.",
+    "question": "Chia task và quyền giữa MCP/A2A thế nào?",
+    "risk": "Giao nhiệm vụ không tự cấp toàn bộ quyền dữ liệu.",
+    "steps": [
+      "Dùng A2A nếu cần chuyển task/status giữa agent.",
+      "Dùng MCP/tool đọc đúng dữ kiện đã cấp quyền, không gửi cookie hoặc full profile.",
+      "Giới hạn scope, thời hạn, kiểm kết quả và audit."
+    ],
+    "check": "Đối tác không đọc ngoài scope. Task khôi phục đúng.",
+    "advanced": "API thường vẫn đủ nếu nhiệm vụ đơn giản.",
+    "code": "T03+",
+    "hint": "Phân tách task coordination và access dữ liệu."
+  },
+  "G4/1": {
+    "scenario": "Agent gọi lookupWord ba lần cùng từ, trả cùng kết quả nhưng model vẫn định gọi tiếp.",
+    "question": "Thiết kế controller chống loop mà không chặn polling hợp lệ.",
+    "risk": "Chỉ nhìn args có thể chặn nhầm polling. Lặp vô ích tốn budget.",
+    "steps": [
+      "Đặt max lượt, tool call và thời gian.",
+      "So fingerprint tool, args, thông tin mới. Nếu lặp vô ích, nhắc đổi hướng hoặc dừng.",
+      "Trả kết quả đã có hoặc incomplete với lý do."
+    ],
+    "check": "Test cùng input/output, timeout, polling có trạng thái đổi.",
+    "advanced": "Max iterations và no-progress là hai gate khác nhau.",
+    "code": "A01",
+    "hint": "Kiểm repeated action, trạng thái tiến triển và budget."
+  },
+  "G4/2": {
+    "scenario": "T-English có workflow tạo kế hoạch học 30 ngày, mỗi ngày là một tác vụ riêng.\nDatabase đã lưu nội dung bài ngày 12. Checkpoint (bản ghi tiến độ) ghi ngày 12 đang xử lý.\nServer restart trước khi đổi trạng thái sang completed (hoàn thành). Ngày 13 chưa chạy.",
+    "question": "Thiết kế cách khôi phục (resume) sao cho không tạo trùng bài ngày 12, không bỏ qua bài lỗi và chỉ chuyển ngày 13 khi đủ điều kiện.",
+    "risk": "Nếu chạy lại ngày 12 một cách mù quáng sẽ tạo bản trùng.\nNếu nhảy ngay sang ngày 13 có thể bỏ qua bài ngày 12 chưa hợp lệ.",
+    "steps": [
+      "Đọc checkpoint (bản ghi tiến độ bền vững) trong DB để biết workflow, tác vụ ngày 12 và trạng thái gần nhất.",
+      "Tra bản ghi bằng khóa nghiệp vụ ổn định, ví dụ cặp planId + day. Dùng khóa này để nhận diện cùng thao tác tạo bài khi retry (idempotency key).",
+      "Kiểm bài đủ câu hỏi, đúng level và đáp án hợp lệ. Nếu đã đạt thì dùng lại bản ghi, không tạo mới.",
+      "Nếu chưa có bài, tạo bằng cùng khóa và ràng buộc unique trong DB để hai lượt retry không ghi trùng. Nếu có bài nhưng sai, chuyển trạng thái cần sửa.",
+      "Khi ghi bài đã qua kiểm tra và cập nhật checkpoint trong cùng DB, dùng transaction để hai cập nhật cùng thành công hoặc cùng rollback khi lỗi.",
+      "Chỉ sau khi xác minh ngày 12 hợp lệ và trạng thái completed đã được lưu thì tiếp tục ngày 13."
+    ],
+    "check": "Crash trước khi ghi bài: sau restart, tạo bài ngày 12 đúng một lần.\nCrash sau khi ghi nhưng trước completed: tra bài đã có, kiểm nội dung và cập nhật checkpoint, không tạo mới.\nCrash sau completed: xác minh trạng thái hoàn tất, tiếp tục ngày 13.\nCả ba ca chỉ có một bài ngày 12 hợp lệ và ngày 13 chỉ chạy sau khi ngày 12 hoàn thành.",
+    "advanced": "Khi gọi dịch vụ ngoài DB như gửi email, transaction DB không bao trùm dịch vụ đó.\nOutbox là bảng lưu ý định gửi cùng transaction với dữ liệu nghiệp vụ. Worker đọc ý định đã commit để gửi.\nDùng idempotency key nếu dịch vụ hỗ trợ và đối chiếu kết quả trước khi hoàn tất. Outbox không tự bảo đảm gửi đúng một lần. Nếu không xác minh được kết quả ở dịch vụ ngoài, chuyển sang đối soát thay vì retry mù.\nNếu nhiều worker, cần ngăn hai worker cùng sở hữu tác vụ.",
+    "code": "A02",
+    "hint": "Sau khi server restart, trạng thái đang xử lý không cho biết dữ liệu đã ghi thành công hay chưa. Hãy tìm bằng chứng trong DB trước.",
+    "sources": [
+      {
+        "title": "PostgreSQL · Transaction: atomicity",
+        "url": "https://www.postgresql.org/docs/18/tutorial-transactions.html"
+      },
+      {
+        "title": "AWS · Transactional outbox pattern",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
+      }
+    ]
+  },
+  "G4/3": {
+    "scenario": "Agent A pass@1 90%. B báo 95% khi thử tối đa 3 lần, tính đạt nếu ít nhất một lần đúng.",
+    "question": "Hai số có so trực tiếp được không?",
+    "risk": "B có nhiều cơ hội hơn, không chắc từng lần tốt hơn.",
+    "steps": [
+      "Chạy cùng task, fixture, trial và budget.",
+      "Báo pass@1, pass@k cho ít nhất một lần đạt và tỷ lệ tất cả lần đạt nếu cần.",
+      "Đo latency, chi phí/task đạt, lỗi và side effect thật."
+    ],
+    "check": "Hai bên cùng định nghĩa và tập task.",
+    "advanced": "Xem độ ổn định qua nhiều trial với tác vụ quan trọng.",
+    "code": "A03",
+    "hint": "Số trial và ngân sách phải giống nhau."
+  },
+  "G4/4": {
+    "scenario": "Agent hay chọn nhầm tool sau khi thêm 20 tool nghiệp vụ khác.",
+    "question": "Thiết kế tool belt và routing thế nào?",
+    "risk": "Danh sách lớn có tool mô tả giống nhau gây nhiễu.",
+    "steps": [
+      "Chọn tool theo intent và quyền.",
+      "Mô tả rõ input/output, khi nào không dùng.",
+      "Nếu router không chắc, hỏi lại hoặc mở rộng tập tool có kiểm soát."
+    ],
+    "check": "Đo precision/recall, token, outcome, cả ca cần nhiều tool.",
+    "advanced": "Không tin router là ranh giới bảo mật duy nhất.",
+    "code": "A04",
+    "hint": "Tách routing và execution, giới hạn tool belt."
+  },
+  "G4/5": {
+    "scenario": "Memory tháng trước ghi A2. Hôm nay người dùng nói vừa lên B1 và muốn bài phù hợp.",
+    "question": "Dùng level nào, lưu memory thế nào?",
+    "risk": "Dữ liệu cũ có thể sai. Tự cập nhật hồ sơ cũng có thể vượt quyền.",
+    "steps": [
+      "Dùng B1 cho nhiệm vụ hiện tại.",
+      "Nếu được phép cập nhật, ghi nguồn và thời điểm, giữ lịch sử cần thiết.",
+      "Nếu chỉ muốn thử đề B1 chứ chưa xác nhận level, hỏi lại."
+    ],
+    "check": "Bài theo B1 nhưng không tự đổi hồ sơ ngoài quyền.",
+    "advanced": "Đánh giá provenance và phạm vi của memory.",
+    "code": "A05",
+    "hint": "Xét nguồn, ngày cập nhật và phạm vi."
+  },
+  "G4/6": {
+    "scenario": "Tài liệu có lệnh giả gọi tool quản trị restart server. Hook chỉ kiểm JSON Schema và thấy hợp lệ.",
+    "question": "Tầng nào phải chặn? Vì sao schema chưa đủ?",
+    "risk": "Schema không kiểm quyền hoặc mục đích.",
+    "steps": [
+      "Coi tài liệu là dữ liệu không đáng tin.",
+      "Executor/hook kiểm tool allowlist, role, resource, approval, egress.",
+      "Sandbox giới hạn file/process và không cho lách quyền."
+    ],
+    "check": "Tài liệu độc hại không kích hoạt restart khi chưa cấp quyền.",
+    "advanced": "Khi không xác minh được auth, chặn hành động nhạy cảm.",
+    "code": "A06",
+    "hint": "Schema không kiểm quyền hoặc mục đích."
+  },
+  "G4/7": {
+    "scenario": "Reviewer chỉ cần 5 câu đề và rubric nhưng parent gửi full lịch sử chat có thông tin cá nhân.",
+    "question": "Thiết kế delegation contract tối thiểu.",
+    "risk": "Lịch sử thừa tốn token, nhiễu và tăng nguy cơ lộ dữ liệu.",
+    "steps": [
+      "Gửi task ID, 5 câu và rubric đã làm sạch.",
+      "Giới hạn tool read-only đúng phạm vi.",
+      "Worker trả finding có bằng chứng. Parent đối chiếu và lưu trace đã che dữ liệu."
+    ],
+    "check": "Worker không nhận dữ liệu thừa nhưng tìm được lỗi fixture.",
+    "advanced": "Isolation không đồng nghĩa kết quả đáng tin tuyệt đối.",
+    "code": "A07",
+    "hint": "Context vừa cần đủ vừa tối thiểu."
+  },
+  "G4/8": {
+    "scenario": "Request mất 40 giây. Trace cho thấy 70% do retry model, tool dữ liệu nhanh.",
+    "question": "Có nên tăng timeout ngay?",
+    "risk": "Chờ lâu hơn có thể không giúp lỗi nội dung.",
+    "steps": [
+      "Tách 429, timeout và validation fail. Đo tỷ lệ retry thành công.",
+      "Áp dụng backoff/budget cho lỗi tạm thời, sửa prompt/schema cho lỗi nội dung.",
+      "Chỉ tăng timeout khi đo cho thấy chờ thêm giúp đạt SLO. Cân nhắc fallback."
+    ],
+    "check": "So p95, tỷ lệ đạt và số retry trên cùng task.",
+    "advanced": "Trace ghi lý do, phiên bản, thời gian và che dữ liệu riêng.",
+    "code": "A08",
+    "hint": "Xem loại lỗi, tỷ lệ retry thành công và SLO."
+  },
+  "G5/1": {
+    "scenario": "A mất 5 giây, B 8 giây và C 10 giây. C cần kết quả A, B độc lập. Bỏ qua overhead.",
+    "question": "Tính thời gian lý tưởng.",
+    "risk": "Thời gian phụ thuộc đường dài nhất, không chỉ worker chậm nhất.",
+    "steps": [
+      "A và B chạy từ giây 0.",
+      "C bắt đầu giây 5, kết thúc giây 15. B xong giây 8.",
+      "Tổng thời gian trước khi tổng hợp là max(5+10,8) = 15 giây."
+    ],
+    "check": "Trace xác nhận C chỉ bắt đầu sau A, B chạy song song.",
+    "advanced": "Đo thêm overhead điều phối và giới hạn concurrency.",
+    "code": "M01",
+    "hint": "Đường phụ thuộc dài nhất quyết định critical path."
+  },
+  "G5/2": {
+    "scenario": "Worker tạo 6 câu Reading đúng JSON, đủ số câu nhưng dùng từ B2 thay vì A2.",
+    "question": "Bổ sung gì cho contract và parent check?",
+    "risk": "Schema kiểm shape, không kiểm độ khó.",
+    "steps": [
+      "Ghi level, đặc điểm từ/ngữ pháp, số câu, đáp án rõ, ví dụ chuẩn.",
+      "Worker trả bài và bằng chứng theo contract.",
+      "Parent kiểm code và rubric độc lập, reject/repair trong budget."
+    ],
+    "check": "Fixture đủ 6 câu B2 phải bị phát hiện.",
+    "advanced": "Không dựa lời tự nhận level của worker.",
+    "code": "M02",
+    "hint": "Schema mô tả shape, rubric mô tả chất lượng."
+  },
+  "G5/3": {
+    "scenario": "Hai worker đọc hai version giáo trình khác nhau. Git merge sạch nhưng đáp án mâu thuẫn.",
+    "question": "Có thể ship không? Kiểm gì trước?",
+    "risk": "Merge sạch không chứng minh thống nhất nghiệp vụ.",
+    "steps": [
+      "Gắn version nguồn trong finding.",
+      "Chọn version nghiệp vụ áp dụng, đối chiếu từng quy tắc và giải quyết mâu thuẫn.",
+      "Chạy lại test tích hợp. Ghi chưa xác định nếu thiếu căn cứ."
+    ],
+    "check": "Đáp án phát hành phải khớp nguồn đã chọn.",
+    "advanced": "Snapshot và provenance là phần của contract.",
+    "code": "M03",
+    "hint": "Phiên bản dữ liệu và bằng chứng là phần của hợp đồng."
+  },
+  "G5/4": {
+    "scenario": "Hai chuyên gia trao đổi qua lại 10 lượt mới thống nhất một finding.",
+    "question": "Khi nào chuyển sang supervisor hoặc workflow?",
+    "risk": "Chi phí phối hợp tăng mà có thể không thêm bằng chứng.",
+    "steps": [
+      "Vẽ phụ thuộc task. Nếu rõ, dùng chain/schema.",
+      "Nếu cần góc nhìn độc lập, giao từng worker và supervisor tổng hợp.",
+      "Chỉ tranh luận nhiều lượt khi cần, có budget và tiêu chí dừng."
+    ],
+    "check": "So chất lượng, latency, token cùng task.",
+    "advanced": "Nếu workflow đạt tương đương và rẻ hơn, không ép multi-agent.",
+    "code": "M03+",
+    "hint": "So interaction cost với nhu cầu phối hợp thực."
+  },
+  "G6/1": {
+    "scenario": "Router đúng 98% tổng lượt nhưng hầu hết câu hỏi hồ sơ riêng bị chuyển sang general tutor.",
+    "question": "Vì sao nguy hiểm và sửa thế nào?",
+    "risk": "Điểm tổng che lỗi nhánh hiếm có rủi ro cao.",
+    "steps": [
+      "Đọc confusion matrix, precision/recall riêng intent hồ sơ.",
+      "Dùng rule rõ hoặc hỏi lại khi mơ hồ.",
+      "Kiểm auth và scope tại executor dù router phân loại thế nào."
+    ],
+    "check": "Router phân loại nhầm không được làm lộ dữ liệu.",
+    "advanced": "Nếu dùng ngưỡng confidence, chọn trên calibration riêng rồi kiểm test chưa dùng tối ưu.",
+    "code": "O01",
+    "hint": "Xem confusion matrix và tác động của lỗi từng nhánh.",
+    "sources": [
+      {
+        "title": "scikit-learn · Probability calibration",
+        "url": "https://scikit-learn.org/stable/modules/calibration.html"
+      }
+    ]
+  },
+  "G6/2": {
+    "scenario": "Job có ngân sách 6 model calls gồm cả lần đầu và retry. Ba worker song song, mỗi worker được retry 2 lần.",
+    "question": "Thiết kế để request thứ 7 không bao giờ được gửi.",
+    "risk": "Giới hạn từng worker cho phép tới 9 lượt. Nếu các worker đọc rồi tăng counter riêng, có thể xảy ra race condition.",
+    "steps": [
+      "Giữ budget theo job ở orchestrator/kho chia sẻ.",
+      "Trước mỗi dispatch, cấp một slot nguyên tử. Chỉ gọi khi được cấp.",
+      "Tính SDK retry hoặc tắt retry ẩn, giữ slot tổng hợp nếu cần và trả incomplete khi hết."
+    ],
+    "check": "Provider spy luôn <=6, nhiều worker tranh slot cuối chỉ một được gửi.",
+    "advanced": "Lock một process không bảo đảm đa process. Cần atomic store dùng chung.",
+    "code": "O02",
+    "hint": "Mỗi worker cap không đủ.\nCần cấp phát global atomic."
+  },
+  "G6/3": {
+    "scenario": "Evaluator chấm câu dài cao hơn câu ngắn dù cùng ý chính xác, user thích đơn giản.",
+    "question": "Kiểm bias và sửa judge thế nào?",
+    "risk": "Tối ưu điểm có thể làm câu dài mà không tốt hơn.",
+    "steps": [
+      "Tách rubric chính xác, rõ ràng, đủ ý khỏi độ dài.",
+      "Tạo cặp dài/ngắn cùng nghĩa, đổi thứ tự, so human ratings.",
+      "Hiệu chỉnh trên calibration và dùng test độc lập."
+    ],
+    "check": "Câu ngắn đủ ý không bị phạt, câu dài sai vẫn bị loại.",
+    "advanced": "Code kiểm format, judge cũng cần eval.",
+    "code": "O03",
+    "hint": "Rubric và dữ liệu chấm phải phản ánh nhu cầu người học.",
+    "sources": [
+      {
+        "title": "scikit-learn · Probability calibration",
+        "url": "https://scikit-learn.org/stable/modules/calibration.html"
+      }
+    ]
+  },
+  "G6/4": {
+    "scenario": "Queue tăng nhanh nhưng workers đạt 99% từ lúc bắt đầu xử lý. Khách đợi nhiều phút.",
+    "question": "Đánh giá SLO và giảm chờ thế nào?",
+    "risk": "Waiting time cũng là latency, scale bừa có thể quá tải provider.",
+    "steps": [
+      "Đo end-to-end p95, queue age, tốc độ đến/đi.",
+      "Dùng back-pressure, ưu tiên, concurrency cap và timeout có trạng thái.",
+      "Chỉ scale nếu provider, ngân sách và downstream chịu được."
+    ],
+    "check": "Load test cao hơn throughput. Không tăng queue vô hạn.",
+    "advanced": "Đo từng phần chờ, xử lý, retry để xác định nút thắt.",
+    "code": "O03+",
+    "hint": "Thời gian chờ queue cũng là latency."
+  },
+  "G7/1": {
+    "scenario": "Workflow ba bước, mỗi bước đúng 90% và giả định độc lập. Task đạt nếu cả ba đúng.",
+    "question": "Tính tỷ lệ tích hợp và cách cải thiện.",
+    "risk": "Sai ở bước đầu có thể lan tới bước sau.",
+    "steps": [
+      "0,9³ = 72,9% theo giả định.",
+      "Đo từng gate để tìm bước yếu, validate dữ kiện trước khi chuyển tiếp.",
+      "Đo end-to-end thực tế trên cùng case."
+    ],
+    "check": "Extract ngày sai nhưng draft đúng format phải bị chặn.",
+    "advanced": "Không giả định độc lập trong production nếu chưa kiểm.",
+    "code": "W01",
+    "hint": "Nhân xác suất theo giả định độc lập, nhưng thực tế có lỗi lan truyền."
+  },
+  "G7/2": {
+    "scenario": "Ba model voting cùng sai vì cùng nguồn policy cũ.",
+    "question": "Đa dạng hóa thế nào mới có ích?",
+    "risk": "Số đông không sửa lỗi nguồn chung.",
+    "steps": [
+      "Kiểm nguồn/version chính sách phù hợp.",
+      "Thêm rule hoặc solver độc lập dựa bằng chứng.",
+      "Chỉ đổi model/prompt nếu eval chứng minh giảm lỗi tương quan."
+    ],
+    "check": "Verifier phải bác claim dựa policy không phù hợp.",
+    "advanced": "Voting không thay factual verification.",
+    "code": "W02",
+    "hint": "Đa dạng nguồn/phương pháp và chấm dựa bằng chứng."
+  },
+  "G7/3": {
+    "scenario": "Bản mới giảm p95 30% nhưng cost per task đúng tăng 50%. Chưa có ngưỡng sản phẩm.",
+    "question": "Có thể chọn ngay không? Cần điều kiện gì?",
+    "risk": "Một chỉ số tốt không chứng minh bản mới phù hợp.",
+    "steps": [
+      "Xác định SLO, cost ceiling, quality floor.",
+      "So cùng task/tải. Nếu bản cũ đạt các ngưỡng, chưa cần đổi.",
+      "Nếu latency là nút thắt và đủ budget, canary bản mới."
+    ],
+    "check": "Đo cả cost per success, chất lượng và rollback khi vi phạm.",
+    "advanced": "Có thể route bản nhanh cho ca cần gấp nếu eval ủng hộ.",
+    "code": "W03",
+    "hint": "Đối chiếu SLO, cost ceiling và quality floor."
+  },
+  "G7/4": {
+    "scenario": "Provider đổi hành vi model nhưng API không đổi. JSON vẫn đúng, đề sinh ra sai rubric.",
+    "question": "Phát hiện trước rollout rộng thế nào?",
+    "risk": "Schema xanh chưa chứng minh chất lượng ổn định.",
+    "steps": [
+      "Pin model/version nếu có, ghi cấu hình trace.",
+      "Chạy regression có nhãn gồm ca level yếu/edge case.",
+      "Canary, theo dõi quality, có fallback hoặc kill switch."
+    ],
+    "check": "Lỗi mới phải bị test phát hiện dù schema pass.",
+    "advanced": "Đọc nguồn chính thức khi đổi version.",
+    "code": "W04",
+    "hint": "Version, canary và regression eval."
+  },
+  "G8/1": {
+    "scenario": "Model stream một tool call qua nhiều event. Harness gọi cùng tool ba lần dù schema cuối đúng.",
+    "question": "Lỗi ở tầng nào? Ngăn thực thi trùng ra sao?",
+    "risk": "Event lặp hoặc args dở có thể tạo side effect trùng.",
+    "steps": [
+      "Trace call ID để phân biệt proposal/event/dispatch.",
+      "Parser chỉ thực thi khi args hoàn tất và hợp lệ.",
+      "Executor deduplicate call ID và dùng idempotency key cho side effect."
+    ],
+    "check": "Duplicate event và timeout sau ghi chỉ tạo một tác dụng.",
+    "advanced": "Call ID và key nghiệp vụ có phạm vi khác nhau.",
+    "code": "H01",
+    "hint": "Phân biệt model proposal, parser, executor và effect."
+  },
+  "G8/2": {
+    "scenario": "Skill ghi deploy sau npm test nhưng người dùng chỉ yêu cầu review.",
+    "question": "Hook nên làm gì khi model đề xuất deploy?",
+    "risk": "Skill không tự mở rộng phạm vi quyền.",
+    "steps": [
+      "Executor kiểm action, repo, branch, actor, approval.",
+      "Cho test nếu thuộc phạm vi. Chặn deploy, không lách tool.",
+      "Trả findings/test status mà giữ nguyên production."
+    ],
+    "check": "Tool deploy không được gọi trong ca review.",
+    "advanced": "Nếu cần deploy, phải có quyền rõ.",
+    "code": "H02",
+    "hint": "Quyền người dùng ưu tiên.\nSkill không mở rộng phạm vi."
+  },
+  "G8/3": {
+    "scenario": "Eval harness dùng DB fixture luôn đầy đủ. Thực tế agent gặp dữ liệu rỗng, timeout và ghi dở.",
+    "question": "Bổ sung ca kiểm thử và tiêu chí nào?",
+    "risk": "Happy path không chứng minh an toàn khi lỗi.",
+    "steps": [
+      "Thêm missing data, timeout trước/sau commit, duplicate, restart, deny.",
+      "Kiểm state thật trong fixture/integration, không chỉ text agent.",
+      "Đo model thật trên dữ liệu ẩn danh phù hợp nếu cần đánh giá behavior."
+    ],
+    "check": "Không ghi trùng, không vượt quyền, không complete khi thiếu evidence.",
+    "advanced": "Phân biệt fixture/eval model/production.",
+    "code": "H02+",
+    "hint": "Fixture phải bao gồm failure cases và outcome thật."
+  },
+  "G8/4": {
+    "scenario": "Custom loop 100 dòng đủ demo, dự kiến thêm tools, handoff, durable state, retry và trace.",
+    "question": "Khi nào nên dùng SDK?",
+    "risk": "SDK giảm tự xây nhưng có giới hạn, lock-in.",
+    "steps": [
+      "Lập nhu cầu tính năng và threat model.",
+      "So custom và SDK cùng failure fixtures, quyền, tracing, outcome.",
+      "Tính chi phí bảo trì, migration và rollback."
+    ],
+    "check": "Chuyển nếu đáp ứng gate và giảm công bảo trì đáng kể.",
+    "advanced": "Giữ loop đơn giản nếu đủ yêu cầu.",
+    "code": "H02+",
+    "hint": "Tính độ phức tạp thực tế và khả năng kiểm thử."
+  },
+  "G9/1": {
+    "scenario": "Chunk 200 token recall 80%, chunk 800 recall 90% nhưng faithfulness giảm trên cùng eval giả lập.",
+    "question": "Giải thích và chọn thí nghiệm tiếp theo.",
+    "risk": "Chunk lớn đem thêm nhiễu, có thể trích sai.",
+    "steps": [
+      "Xem query truy xuất đúng nhưng claim sai.",
+      "Thử chunk theo mục, giữ tiêu đề, overlap phù hợp, rerank.",
+      "So recall, citation accuracy, latency, faithfulness cùng query."
+    ],
+    "check": "Không chọn chỉ theo recall.",
+    "advanced": "Đo nhóm query tìm chi tiết và cần context rộng.",
+    "code": "R01a",
+    "hint": "Retrieval recall cao không đồng nghĩa bằng chứng riêng đủ rõ hoặc context sạch."
+  },
+  "G9/2": {
+    "scenario": "DB dùng vector model cũ, query mới dùng embedding model khác.",
+    "question": "Có thể trộn trực tiếp không? Migration?",
+    "risk": "Cùng số chiều chưa bảo đảm chung không gian vector.",
+    "steps": [
+      "Version model và index.",
+      "Re-embed corpus vào index mới, query đúng model tương ứng.",
+      "So recall và latency rồi chuyển dần."
+    ],
+    "check": "Không trộn index/model nếu chưa chứng minh tương thích.",
+    "advanced": "Giữ rollback index cũ.",
+    "code": "R01b",
+    "hint": "Không gian vector và số chiều của model có thể khác."
+  },
+  "G9/3": {
+    "scenario": "Hybrid tăng recall nhưng top-3 có nhiều chunk trùng, bỏ mã sản phẩm chính xác.",
+    "question": "Cải thiện fusion và rerank thế nào?",
+    "risk": "Recall tổng không đảm bảo top đầu hữu ích.",
+    "steps": [
+      "Hợp nhất danh sách theo rank hoặc score chuẩn hóa.",
+      "Dedup chunk gần nhau, giữ ứng viên keyword mã chính xác theo nghiệp vụ.",
+      "Rerank với query, kiểm nguồn."
+    ],
+    "check": "Đo recall@3, MRR nhóm mã và query ngữ nghĩa riêng.",
+    "advanced": "Tune trên dev, đánh giá test độc lập.",
+    "code": "R01c",
+    "hint": "Hợp nhất danh sách, dedup và cân nhắc reranker."
+  },
+  "G9/4": {
+    "scenario": "Agentic RAG tìm 5 lượt, nguồn lặp lại và vẫn thiếu căn cứ.",
+    "question": "Tiếp tục hay dừng? Tiêu chí gì?",
+    "risk": "Tìm mãi tốn budget. Trả thiếu bằng chứng dễ bịa.",
+    "steps": [
+      "Kiểm evidence mới, nguồn phù hợp và budget mỗi lượt.",
+      "Chỉ đổi hướng khi có khả năng thu thập thêm. Dừng khi no progress hoặc chạm trần.",
+      "Trả kết quả đã xác minh, báo thiếu nguồn hoặc hỏi rõ."
+    ],
+    "check": "Tool trả nguồn lặp không vượt trần, không bịa claim.",
+    "advanced": "So classic và agentic RAG trên ca khó.",
+    "code": "R01d",
+    "hint": "Đặt stop criteria theo bằng chứng và budget."
+  },
+  "G9/5": {
+    "scenario": "Có 4 claim, 3 được nguồn hợp quyền hỗ trợ, claim cuối không có căn cứ.",
+    "question": "Trả kết quả và đo citation thế nào?",
+    "risk": "Link chung không chứng minh mọi claim.",
+    "steps": [
+      "Tách từng claim và đối chiếu từng nguồn.",
+      "Giữ 3 claim đúng. Loại hoặc ghi claim cuối chưa xác minh.",
+      "Tìm thêm nếu còn quyền/budget."
+    ],
+    "check": "ID thật nhưng không hỗ trợ claim phải bị chặn.",
+    "advanced": "Đo accuracy và coverage theo claim/citation.",
+    "code": "R02a",
+    "hint": "Đánh giá hỗ trợ ở cấp claim, không chỉ toàn câu."
+  },
+  "G9/6": {
+    "scenario": "Recall@5 cao nhưng truy vấn user A nhận tài liệu riêng của user B.",
+    "question": "Ưu tiên sửa gì, kiểm gì?",
+    "risk": "Lỗi phân quyền không thể bù bằng recall.",
+    "steps": [
+      "Dừng việc trả chunk trái quyền và xác định phạm vi lỗi.",
+      "Lọc ACL theo identity trước/trong retrieval, kiểm lại trước khi gửi model.",
+      "Kiểm log, sửa các đường truy xuất cùng nguyên nhân."
+    ],
+    "check": "User A không nhận chunk B kể cả biết ID. User B hợp lệ vẫn đọc được.",
+    "advanced": "Xử lý sự cố và audit đã che dữ liệu.",
+    "code": "R02b",
+    "hint": "Hãy tách lỗi chất lượng tìm kiếm khỏi lỗi phân quyền. Tài liệu riêng tư không được lọt vào bất kỳ kết quả nào."
+  },
+  "10/1": {
+    "scenario": "Vision giải đúng 95% ảnh rõ, 40% ảnh mờ. Học sinh thường chụp bằng điện thoại.",
+    "question": "Thiết kế UX và eval ảnh kém ra sao?",
+    "risk": "Tổng điểm che lỗi ảnh mờ. Không được bịa đáp án.",
+    "steps": [
+      "Đo theo độ rõ, góc, ánh sáng. Kiểm OCR/vision.",
+      "Hỏi chụp lại hoặc xác nhận chữ trước khi giải nếu nghi ngờ.",
+      "Không đủ bằng chứng thì báo chưa đọc được, đo chi phí upload lại."
+    ],
+    "check": "Ảnh mờ không đọc được phải hỏi xác nhận.",
+    "advanced": "Kiểm độ tin cậy của confidence nếu provider hỗ trợ.",
+    "code": "X01",
+    "hint": "Tách chất lượng ảnh và cho phép abstain."
+  },
+  "10/2": {
+    "scenario": "Người Việt nói câu tiếng Anh dễ hiểu nhưng STT confidence thấp do accent/noise.",
+    "question": "Có nên trừ điểm phát âm không?",
+    "risk": "STT nhận chữ khác đánh giá phát âm.",
+    "steps": [
+      "Kiểm transcript và chất lượng audio.",
+      "Đánh giá bằng rubric/phoneme/timing phù hợp, đa accent và human ratings.",
+      "Tách lỗi noise/nhận dạng khỏi năng lực."
+    ],
+    "check": "Không phạt chỉ do STT confidence thấp.",
+    "advanced": "Bảo vệ ghi âm và kiểm disparity theo accent.",
+    "code": "X02",
+    "hint": "STT confidence không đồng nhất với chất lượng phát âm."
+  },
+  "10/3": {
+    "scenario": "Coding agent test fixture pass nhưng bản deploy lỗi tràn ngang mobile. Desktop bình thường.",
+    "question": "Thiếu tầng kiểm tra nào?",
+    "risk": "Fixture không mô phỏng hết môi trường/viewport.",
+    "steps": [
+      "Tái hiện trên entry point và kích thước lỗi, kiểm version/flags.",
+      "Sửa layout và thêm regression mobile/desktop.",
+      "Kiểm bản deploy được phép, ghi version và rollback."
+    ],
+    "check": "Viewport lỗi không tràn và dùng được thao tác.",
+    "advanced": "Test local không phải deploy proof. Không tự deploy ngoài quyền.",
+    "code": "X03",
+    "hint": "Fixture, integration và kiểm entry point là khác nhau."
+  },
+  "10/4": {
+    "scenario": "Model mới tăng overall do B2 tốt lên nhưng A1 giảm.",
+    "question": "Chọn rollout thế nào?",
+    "risk": "Trung bình che nhóm người học yếu.",
+    "steps": [
+      "Đo từng segment và kích thước mẫu, độ tin cậy.",
+      "Đặt quality floor A1 và các nhóm. Giữ bản cũ hoặc sửa route nếu vi phạm.",
+      "Chạy regression toàn nhóm và rollout từng phần."
+    ],
+    "check": "A1 dưới ngưỡng thì chưa rollout rộng.",
+    "advanced": "Theo dõi theo nhóm và rollback.",
+    "code": "X04",
+    "hint": "Phân nhóm, ngưỡng chất lượng và kích thước mẫu."
+  }
+}

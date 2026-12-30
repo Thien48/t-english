@@ -849,3 +849,47 @@ test("recovery explanation has complete capitalized reading bullets", async ({pa
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await answer.screenshot({path:info.outputPath("recovery-bullets-corrected.png")});
 });
+
+test("worked challenges have separate scenario, request, ordered solution and validation across modules",async({page}, info)=>{
+  test.setTimeout(180_000);
+  const modules:[string,number][]=[["00",6],["G1",4],["G2",7],["G3",6],["G4",8],["G5",4],["G6",4],["G7",4],["G8",4],["G9",6],["10",4]];
+  for(const [module,count] of modules){
+    const topics=info.project.name==="desktop"?Array.from({length:count},(_,i)=>i+1):module==="G4"?[1,2]:[1];
+    for(const topic of topics){
+      await page.goto(`/ai-engineering?module=${module}&topic=${topic}#ai-challenge`);
+      const panel=page.locator(`[data-worked-challenge="${module}/${topic}"]`);
+      await expect(panel).toBeVisible();
+      await expect(panel.locator('[data-case-part="scenario"]')).toBeVisible();
+      await expect(panel.locator('[data-case-part="question"]')).toBeVisible();
+      await expect(panel.locator('[data-case-part="question"] button')).toHaveCount(0);
+      const answer=panel.locator('[data-case-part="answer"]');
+      await expect(panel.locator("details[open]")).toHaveCount(0);
+      await expect(answer.locator('[data-case-part="risk"]')).toBeHidden();
+      await panel.getByText("Xem gợi ý",{exact:true}).click();
+      await expect(answer.locator('[data-case-part="risk"]')).toBeHidden();
+      await answer.locator("summary").click();
+      for(const part of ["risk","steps","check","advanced"])await expect(answer.locator(`[data-case-part="${part}"]`)).toBeVisible();
+      expect(await answer.locator("ol > li").count()).toBeGreaterThanOrEqual(3);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      if(module==="G4"&&topic===2){
+        await expect(answer).toContainText("ngày 13");
+        await expect(answer.getByRole("link",{name:/Transactional outbox/})).toBeVisible();
+        const glossary=answer.getByRole("region",{name:"Thuật ngữ trọng tâm"});
+        const chip=glossary.getByRole("button",{name:"Checkpoint",exact:true});
+        await chip.scrollIntoViewIfNeeded();
+        if(info.project.name==="mobile") await chip.tap(); else await chip.hover();
+        const definition=page.getByRole("dialog",{name:"Checkpoint",exact:true});
+        await expect(definition).toBeVisible();
+        await definition.getByRole("button",{name:/Đóng giải thích/}).click();
+        await expect(definition).not.toBeVisible();
+        await answer.scrollIntoViewIfNeeded();
+        await answer.locator('[data-case-part="steps"] h4').scrollIntoViewIfNeeded();
+        await page.screenshot({path:info.outputPath("worked-recovery-light.png")});
+        await page.evaluate(()=>document.documentElement.classList.add("dark"));
+        await page.screenshot({path:info.outputPath("worked-recovery-dark.png")});
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+        await page.evaluate(()=>document.documentElement.classList.remove("dark"));
+      }
+    }
+  }
+});
