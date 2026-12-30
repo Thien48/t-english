@@ -13,6 +13,7 @@ type WorkedCase = {
   check: string;
   advanced: string;
   hint: string;
+  transfer: { question: string; answer: string };
   sources?: { title: string; url: string }[];
 };
 const cases: Record<string, WorkedCase> = data;
@@ -30,10 +31,10 @@ export function WorkedChallenge({ moduleId, topic }: { moduleId: string; topic: 
       <span>Yêu cầu</span>
       <p className={styles.challengeQuestion}><TechnicalText text={item.question}/></p>
     </div>
-    <p className={styles.caseNote}>Thử tự phác thảo giải pháp. Mở gợi ý khi cần; sau đó đối chiếu từng bước với hướng giải.</p>
+    <p className={styles.caseNote}>Thử tự phác thảo giải pháp. Mở từng phần theo nhu cầu, sau đó thử vận dụng vào tình huống mới.</p>
     <details className={styles.studyDetails}><summary>Xem gợi ý</summary><TechnicalParagraphs className={styles.prose} text={item.hint}/></details>
     <details className={styles.studyDetails} data-case-part="answer">
-      <summary>Xem hướng giải và lý do</summary>
+      <summary>A · Hướng giải cơ bản</summary>
       <div className={styles.workedAnswer}>
         <div className={styles.answerSection} data-case-part="risk">
           <h4>Vì sao cần xử lý?</h4>
@@ -45,16 +46,37 @@ export function WorkedChallenge({ moduleId, topic }: { moduleId: string; topic: 
             <li key={index}><span aria-hidden="true" className={styles.answerStepNumber}>{index+1}</span><p><TechnicalText text={step}/></p></li>
           )}</ol>
         </div>
+      </div>
+    </details>
+    <details className={styles.studyDetails} data-case-part="verification">
+      <summary>B · Kiểm chứng thiết kế</summary>
+      <div className={styles.workedAnswer}>
         <div className={styles.answerSection} data-case-part="check">
           <h4>Kiểm chứng kết quả</h4>
           <TechnicalParagraphs className={styles.prose} text={item.check}/>
         </div>
+      </div>
+    </details>
+    <details className={styles.studyDetails} data-case-part="production">
+      <summary>C · Kiến thức Production</summary>
+      <div className={styles.workedAnswer}>
         <div className={styles.answerSection} data-case-part="advanced">
           <h4>Kiến thức nâng cao · Khi áp dụng production</h4>
           <TechnicalParagraphs className={styles.prose} text={item.advanced}/>
         </div>
         <ConceptGlossary moduleId={moduleId} topic={topic}/>
         {item.sources && <div className={styles.answerSection}><h4>Nguồn đọc thêm</h4><ul className={styles.sources}>{item.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={15} aria-hidden="true"/></a></li>)}</ul></div>}
+      </div>
+    </details>
+    <details className={styles.studyDetails} data-case-part="transfer">
+      <summary>Kiểm tra tư duy · Vận dụng</summary>
+      <div className={styles.workedAnswer}>
+        <p className={styles.caseNote}>Sau khi đối chiếu hướng giải, tự trả lời tình huống mới trước khi mở đáp án.</p>
+        <div className={styles.questionPrompt} data-case-part="transfer-question"><p><TechnicalText text={item.transfer.question}/></p></div>
+        <details className={styles.transferAnswer} data-case-part="transfer-answer">
+          <summary>Đối chiếu câu trả lời</summary>
+          <TechnicalParagraphs className={styles.prose} text={item.transfer.answer}/>
+        </details>
       </div>
     </details>
   </div>;

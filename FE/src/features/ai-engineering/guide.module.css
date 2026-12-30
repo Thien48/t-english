@@ -356,3 +356,8 @@
 .answerStepNumber { width: 32px; height: 32px; border-radius: var(--radius-control); border: 1px solid var(--line); color: var(--accent); background: var(--soft); display: grid; place-items: center; font-weight: var(--weight-strong); }
 .answerSteps p { margin: 0; min-width: 0; }
 @media (max-width: 480px) { .answerSteps > li { grid-template-columns: 28px minmax(0,1fr); gap: 8px; } .answerStepNumber { width: 28px; height: 28px; } }
+
+/* Independent disclosure reduces cognitive load and keeps self-check separate. */
+.transferAnswer { border-top: 1px solid var(--line); min-width: 0; padding-top: var(--space-2); }
+.transferAnswer > summary { min-height: 44px; padding-block: 11px; cursor: pointer; color: var(--accent); font-weight: var(--weight-strong); line-height: 1.45; }
+.transferAnswer[open] > summary { margin-bottom: var(--space-2); }
