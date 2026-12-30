@@ -380,3 +380,13 @@
   .sectionGroup .sectionChips a:only-child { grid-column:1/-1; }
 }
 @media (max-width:350px) { .sectionGroup .sectionChips { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Teach misconceptions as explicit pairs rather than leaving a false claim
+   unqualified. Reference definitions stay available on demand. */
+.misconceptions { display:grid; gap:var(--space-3); padding:0; margin:0; list-style:none; }
+.misconceptions > li { display:grid; gap:var(--space-2); min-width:0; padding:var(--space-3); background:var(--detail); border:1px solid var(--line); border-radius:var(--radius-control); }
+.misconceptions p { margin:0; line-height:1.7; }
+.misconceptions p:first-child > strong { color:var(--muted); }
+.misconceptions p:last-child > strong { color:var(--accent); }
+.sectionPurpose { margin:0; color:var(--muted); font-size:var(--text-secondary); line-height:1.55; }
+.sectionPurpose strong { color:var(--text); }

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import theory from "./theory-lessons.json";
 import styles from "./guide.module.css";
 
-type Lesson = { code:string; nature:string; mechanism:string[]; example:string; source?:{title:string;url:string} };
+type Lesson = { code:string; nature:string; mechanism:string[]; example:string; misconceptions:{mistake:string;correction:string}[]; source?:{title:string;url:string} };
 const lessons: Record<string,Lesson> = theory;
 
 // Four short, linked blocks. Deeper material and source-grounded term popovers
@@ -18,10 +18,6 @@ export function TheoryLesson({moduleId,topic,terms,glossary,exampleExtra}:{
       <h4>Bản chất · Là gì và tại sao cần?</h4>
       <TechnicalParagraphs className={styles.prose} text={lesson.nature}/>
     </section>
-    <section className={styles.theoryBlock} data-theory-part="terms">
-      <h4>Thuật ngữ · Hiểu các thành phần</h4>
-      {terms}
-    </section>
     <section className={styles.theoryBlock} data-theory-part="mechanism">
       <h4>Cơ chế · Các thành phần phối hợp ra sao?</h4>
       <ol className={styles.answerSteps}>{lesson.mechanism.map((step,index)=>
@@ -34,6 +30,19 @@ export function TheoryLesson({moduleId,topic,terms,glossary,exampleExtra}:{
       <TechnicalParagraphs className={styles.prose} text={lesson.example}/>
       {exampleExtra}
     </section>
+    <section className={styles.theoryBlock} data-theory-part="misconceptions">
+      <h4>Điều dễ hiểu sai</h4>
+      <ul className={styles.misconceptions}>{lesson.misconceptions.map((item,index)=>
+        <li key={index}>
+          <p><strong>Ngộ nhận: </strong><TechnicalText text={item.mistake}/></p>
+          <p><strong>Hiểu đúng: </strong><TechnicalText text={item.correction}/></p>
+        </li>
+      )}</ul>
+    </section>
+    <details className={styles.studyDetails} data-theory-part="terms">
+      <summary>Tra cứu thuật ngữ chi tiết</summary>
+      {terms}
+    </details>
     {glossary}
     {lesson.source && <a className={styles.textLink} href={lesson.source.url} target="_blank" rel="noreferrer">{lesson.source.title} <ExternalLink size={15} aria-hidden="true"/></a>}
   </div>;

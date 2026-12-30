@@ -490,6 +490,7 @@ test("lesson and comparison motion is subtle, interruptible and optional",async 
 
 test("Attention note previews on hover and opens on tap or keyboard without covering the viewport", async ({ page }, info) => {
   await page.goto("/ai-engineering?module=00&topic=1#ai-theory");
+  await page.locator('#ai-theory [data-theory-part="terms"] > summary').click();
   const trigger = page.getByRole("button", { name: "Attention (cơ chế chú ý)" });
   const dialog = page.getByRole("dialog", { name: "Attention ≠ kiểm chứng sự thật" });
   await expect(trigger).toBeVisible();
@@ -585,6 +586,7 @@ test("AI is a separate course with canonical URLs, old bookmarks, and no languag
   await page.screenshot({ path: info.outputPath("ai-independent-catalog.png"), fullPage: true });
   await page.goto("/guest/ai-engineering?module=00&topic=1#ai-theory");
   await expect(page).toHaveURL(/\/ai-engineering\?module=00&topic=1#ai-theory$/);
+  await page.locator('#ai-theory [data-theory-part="terms"] > summary').click();
   await expect(page.getByRole("button", { name: "Attention (cơ chế chú ý)" })).toBeVisible();
   const header = page.locator("[data-ai-engineering-shell] header");
   const size = header.getByRole("combobox", { name: "Cỡ chữ" });
@@ -781,6 +783,7 @@ test("Archify node tooltips align with SVG in both normal and zoomed views; mobi
 
 test("technical prose follows shared Japanese reading rows and inline source-grounded error tooltips",async({page},info)=>{
   await page.goto("/ai-engineering?module=G4&topic=2#ai-theory");
+  await page.locator('#ai-theory [data-theory-part="terms"] > summary').click();
   const passage=page.locator('#ai-theory [data-theory-part="terms"] [data-technical-passage]').first();
   await expect(passage.locator("[data-reading-row]")).toHaveCount(2);
   await expect(passage.locator("[data-reading-row]").nth(0).locator('[data-inline-term="Plan"]')).toBeVisible();
@@ -820,6 +823,7 @@ test("best practice has practical gates and primary links across every topic",as
 
 test("authored knowledge bullets remain separate on desktop and mobile in both themes", async ({page}, info) => {
   await page.goto("/ai-engineering?module=10&topic=1#ai-theory");
+  await page.locator('#ai-theory [data-theory-part="terms"] > summary').click();
   const passage=page.locator('#ai-theory [data-theory-part="terms"] [data-technical-passage]').first();
   await expect(passage).toBeVisible();
   const rows=passage.locator(":scope > [data-reading-row]");
@@ -924,7 +928,7 @@ test("worked challenges have separate scenario, request, ordered solution and va
   }
 });
 
-test("all theory lessons connect concepts to mechanisms and examples in five navigation groups",async({page},info)=>{
+test("all theory lessons connect concepts to mechanisms, examples and misconceptions in four navigation groups",async({page},info)=>{
   test.setTimeout(180_000);
   const modules:[string,number][]=[["00",6],["G1",4],["G2",7],["G3",6],["G4",8],["G5",4],["G6",4],["G7",4],["G8",4],["G9",6],["10",4]];
   for(const [module,count] of modules){
@@ -933,21 +937,31 @@ test("all theory lessons connect concepts to mechanisms and examples in five nav
       await page.goto(`/ai-engineering?module=${module}&topic=${topic}#ai-theory`);
       const panel=page.locator(`[data-theory-lesson="${module}/${topic}"]`);
       await expect(panel).toBeVisible();
-      for(const part of ["nature","terms","mechanism","example"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
+      const blocks=panel.locator("[data-theory-part]");
+      expect(await blocks.evaluateAll(els=>els.map(el=>el.getAttribute("data-theory-part")))).toEqual(["nature","mechanism","example","misconceptions","terms"]);
+      for(const part of ["nature","mechanism","example","misconceptions"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
+      const terms=panel.locator('[data-theory-part="terms"]');
+      await expect(terms).not.toHaveAttribute("open","");
+      await expect(terms.locator("[data-reading-row]").first()).toBeHidden();
+      await expect(panel.getByRole("region",{name:"Thuật ngữ trọng tâm"})).toBeVisible();
+      await expect(panel.locator('[data-theory-part="misconceptions"]')).toContainText("Ngộ nhận:");
+      await expect(panel.locator('[data-theory-part="misconceptions"]')).toContainText("Hiểu đúng:");
       expect(await panel.locator('[data-theory-part="mechanism"] ol > li').count()).toBeGreaterThanOrEqual(3);
       const menu=page.getByRole("navigation",{name:"Trong bài học"});
-      await expect(menu.locator("[data-lesson-group]")).toHaveCount(5);
+      await expect(menu.locator("[data-lesson-group]")).toHaveCount(4);
       await expect(menu.getByRole("group",{name:"Hiểu kiến thức"}).getByRole("link",{name:"Lý thuyết",exact:true})).toHaveAttribute("aria-current","location");
       expect(await menu.locator("a").count()).toBe(await page.locator("[data-lesson-part]").count());
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
       if(module==="G4"&&topic===3){
         const example=panel.locator('[data-theory-part="example"]');
         for(const term of ["Task","Trial","Trace","Outcome","Grader","Evaluation","8 câu","fail"])await expect(example).toContainText(term);
+        await expect(menu.getByRole("group",{name:"Áp dụng"}).getByRole("link")).toHaveText(["Vận hành","Thực chiến","Best practice"]);
+        await expect(menu.locator("[data-lesson-purpose]")).toContainText("điều dễ hiểu sai");
         await menu.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath("theory-menu.png")});
         await panel.locator('[data-theory-part="mechanism"] h4').scrollIntoViewIfNeeded();
         await page.screenshot({path:info.outputPath("eval-theory-light.png")});
         await page.evaluate(()=>document.documentElement.classList.add("dark"));
-        await example.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath("eval-theory-dark.png")});
+        await panel.locator('[data-theory-part="misconceptions"] h4').scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath("eval-theory-dark.png")});
         await page.evaluate(()=>document.documentElement.classList.remove("dark"));
       }
     }

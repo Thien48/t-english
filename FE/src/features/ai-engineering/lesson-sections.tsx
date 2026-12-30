@@ -3,7 +3,7 @@
 import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, List } from "lucide-react";
 import styles from "./guide.module.css";
-import { groupLessonParts } from "./lesson-navigation";
+import { groupLessonParts, lessonPartPurposes } from "./lesson-navigation";
 
 export type LessonPart = { id: string; label: string; body: ReactNode };
 const changeEvent = "ai-lesson-section-change";
@@ -91,6 +91,7 @@ export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) 
           </div>
         </div>)}
       </div>
+      <p className={styles.sectionPurpose} data-lesson-purpose aria-live="polite"><strong>{selected.label}:</strong> {lessonPartPurposes[selected.id] ?? "Đọc thêm kiến thức liên quan đến chủ đề."}</p>
       <div className={styles.sectionTrack} aria-hidden><span style={{transform: "scaleX(" + ((index + 1) / parts.length) + ")"}} /></div>
     </nav>
     <div className={styles.sectionViewport} onClick={followInternal}>
