@@ -492,11 +492,11 @@
       "questions": [
         {
           "question": "Debug theo trace sẽ khác với sửa prompt ngay như thế nào?",
-          "answer": "Trace phân rõ model call, tool call, parser, retry, gates, state/evidence. Có thể 30s do model gọi lại vì không nhận tool result, tool response malformed hoặc không-progress. Tái hiện bằng fixture, kiểm tool độc lập và code controller, sửa đúng tầng. Đo kết quả, call count, p95 và cost."
+          "answer": "Trace phân rõ model call, tool call, parser, retry, gates, state/evidence. Có thể 30s do model gọi lại vì không nhận tool result, tool response malformed hoặc không-progress. Tái hiện bằng fixture, kiểm tool độc lập và code controller, sửa đúng tầng. Đo kết quả, call count, p95 và cost.\nLưu trace cũ theo fixture ID. Sau sửa, chạy lại cùng case trong sandbox, thu trace ID mới và outcome. Evaluator đối chiếu baseline, candidate với rubric và assertion. Nếu fail quay lại khoanh lỗi có budget, nếu thiếu evidence thì incomplete."
         },
         {
-          "question": "Trace chứa cả dữ liệu người dùng riêng và API key, cần làm gì?",
-          "answer": "Không log/emit chúng. Redact field nhạy cảm, lưu ID/hash phù hợp chứ không tự coi hash là ẩn danh hoàn toàn, giới hạn retention/access, trace correlation bằng run ID. Nếu đã lộ secret, xử lý sự cố theo quyền và rotate qua người có trách nhiệm. Không đưa raw secret vào eval."
+          "question": "Có phải gửi toàn bộ trace trở lại model để debug và đánh giá? Nếu trace chứa dữ liệu riêng hoặc API key, xử lý thế nào?",
+          "answer": "Không log/emit chúng. Redact field nhạy cảm, lưu ID/hash phù hợp chứ không tự coi hash là ẩn danh hoàn toàn, giới hạn retention/access, trace correlation bằng run ID. Nếu đã lộ secret, xử lý sự cố theo quyền và rotate qua người có trách nhiệm. Không đưa raw secret vào eval.\nKhông bắt buộc gửi trace về model. Controller chỉ chuyển observation hoặc thông tin tối thiểu có quyền truy cập cho task hiện tại. Debugger/evaluator có thể đọc trace đã redact từ kho trace và trả verdict có cấu trúc cho gate."
         }
       ]
     }

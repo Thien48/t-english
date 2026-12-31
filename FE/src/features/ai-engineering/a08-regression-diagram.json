@@ -1,0 +1,6 @@
+{
+  "title": "Kiểm chứng bản sửa bằng regression",
+  "alt": "Original trace ID → Root cause → Regression fixture → Fix → Re-run → New trace → Compare → Evaluation gate. Evaluator truy hồi trace cũ qua baseline ID và đọc trace mới, chấm rubric cùng outcome. Pass nếu đạt. Fail quay lại phân tích khi còn budget. Eval incomplete quay lại Re-run chỉ khi an toàn và được phép.",
+  "width": 861,
+  "height": 1506
+}

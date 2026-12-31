@@ -1,0 +1,228 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Kiểm chứng bản sửa bằng regression",
+    "locale": "en",
+    "output": "A08-regression.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "lanes": [
+    {
+      "id": "diagnose",
+      "label": "Trace cũ và sửa lỗi"
+    },
+    {
+      "id": "verify",
+      "label": "Re-run và kiểm chứng"
+    },
+    {
+      "id": "error",
+      "label": "Chưa đạt",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "trace",
+    "isolate",
+    "fixture",
+    "fix",
+    "rerun",
+    "newtrace",
+    "compare",
+    "evalgate",
+    "pass"
+  ],
+  "nodes": [
+    {
+      "id": "trace",
+      "lane": "diagnose",
+      "type": "database",
+      "label": "Original trace",
+      "sublabel": "Redact + outcome",
+      "icon": "database"
+    },
+    {
+      "id": "isolate",
+      "lane": "diagnose",
+      "type": "backend",
+      "label": "Root cause",
+      "sublabel": "Khoanh đúng tầng",
+      "icon": "search"
+    },
+    {
+      "id": "fixture",
+      "lane": "diagnose",
+      "type": "backend",
+      "label": "Regression fixture",
+      "sublabel": "Input + ID trace cũ",
+      "icon": "doc"
+    },
+    {
+      "id": "fix",
+      "lane": "diagnose",
+      "type": "backend",
+      "label": "Fix",
+      "sublabel": "Sửa đúng nguyên nhân",
+      "icon": "edit"
+    },
+    {
+      "id": "rerun",
+      "lane": "verify",
+      "type": "backend",
+      "label": "Re-run",
+      "sublabel": "Cùng fixture",
+      "icon": "sync"
+    },
+    {
+      "id": "newtrace",
+      "lane": "verify",
+      "type": "database",
+      "label": "New trace",
+      "sublabel": "ID mới + outcome",
+      "icon": "database"
+    },
+    {
+      "id": "compare",
+      "lane": "verify",
+      "type": "backend",
+      "label": "Compare",
+      "sublabel": "Đọc trace cũ + mới",
+      "icon": "chart"
+    },
+    {
+      "id": "evalgate",
+      "lane": "verify",
+      "type": "security",
+      "label": "Evaluation gate",
+      "sublabel": "Rubric + evidence",
+      "icon": "eye"
+    },
+    {
+      "id": "pass",
+      "lane": "verify",
+      "type": "backend",
+      "label": "Pass",
+      "sublabel": "Đủ tiêu chí",
+      "icon": "success"
+    },
+    {
+      "id": "fail",
+      "lane": "error",
+      "type": "security",
+      "label": "Eval fail",
+      "sublabel": "Vi phạm tiêu chí",
+      "icon": "failure"
+    },
+    {
+      "id": "evalincomplete",
+      "lane": "error",
+      "type": "security",
+      "label": "Eval incomplete",
+      "sublabel": "Thiếu bằng chứng",
+      "icon": "waiting"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e7",
+      "from": "trace",
+      "to": "isolate",
+      "label": "Trace cũ + ID",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "isolate",
+      "to": "fixture",
+      "label": "Pin baseline",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e9",
+      "from": "fixture",
+      "to": "fix",
+      "label": "Xác định lỗi",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e10",
+      "from": "fix",
+      "to": "rerun",
+      "label": "Cùng fixture",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e11",
+      "from": "rerun",
+      "to": "newtrace",
+      "label": "Trial mới",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e12",
+      "from": "newtrace",
+      "to": "compare",
+      "label": "Mới + ID cũ",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e14",
+      "from": "compare",
+      "to": "evalgate",
+      "label": "Kết quả rubric",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e15",
+      "from": "evalgate",
+      "to": "pass",
+      "label": "Đạt",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e16",
+      "from": "evalgate",
+      "to": "fail",
+      "label": "Vi phạm",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "e17",
+      "from": "evalgate",
+      "to": "evalincomplete",
+      "label": "Thiếu evidence",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "e18",
+      "from": "fail",
+      "to": "isolate",
+      "label": "Còn budget",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "id": "e19",
+      "from": "evalincomplete",
+      "to": "rerun",
+      "label": "Thử lại an toàn",
+      "role": "return",
+      "variant": "dashed"
+    }
+  ],
+  "layout": {
+    "mode": "auto"
+  }
+}

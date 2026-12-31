@@ -195,15 +195,23 @@
         "Prompt lỗi: task/tiêu chí done mơ hồ, model không biết cần evidence nào. Model lỗi: prompt rõ và dữ liệu đủ nhưng chọn tool sai hoặc sinh claim sai, so trên holdout. Tool lỗi: schema mismatch, timeout, auth, trả rỗng.\nTest tool độc lập. Data lỗi: log thiếu/range sai/phiên bản cũ.\nKiểm source. Runtime lỗi: mất tool result, retry sai, budget hoặc gate hỏng.\nTrace từng bước."
       ],
       [
-        "Debug có phương pháp",
-        "Tái hiện với fixture và cùng prompt/model/version.\nKiểm trace và tool độc lập.\nViết regression case.\nSửa đúng tầng thay vì thêm prompt thật dài. So outcome, số call, cost, latency trước/sau. Mở rộng case no-progress/permission denied/incomplete."
+        "Vòng kiểm chứng sau khi sửa lỗi",
+        "Debugger đọc original trace đã redact và khoanh nguyên nhân.\nLưu regression fixture, tiêu chí, baseline trace ID và phiên bản. Tái hiện lỗi trước khi sửa nếu an toàn.\nÁp dụng bản sửa đúng tầng, chạy lại cùng fixture trên sandbox với model/config và các điều kiện có thể so sánh.\nMỗi trial có trace ID mới, liên kết về fixture và baseline ID. Evaluator đọc trace cũ/mới, so tool arguments, result, outcome, call count, cost, latency. Không yêu cầu trace giống hệt nếu một hành trình khác vẫn đáp ứng yêu cầu."
       ],
       [
         "Kết quả khi chưa hoàn thành",
         "Nếu thiếu quyền xem config thì blocked.\nNếu hết ngân sách thì incomplete. FE hiển thị phần đã xác minh và phần còn thiếu. Không đánh dấu thành công chỉ vì HTTP 200 hoặc output JSON parse được."
+      ],
+      [
+        "Hai loại gate, hai trách nhiệm",
+        "Run final gate (Harness) kiểm evidence và điều kiện hoàn thành của task cụ thể. Nếu hết budget hoặc thiếu bằng chứng thì incomplete.\nEvaluation gate (Eval Harness / grader độc lập) chấm bản sửa trên fixture có tiêu chí rõ ràng. Pass chỉ khi mọi assertion bắt buộc đạt. Fail nếu có evidence vi phạm, Incomplete nếu trial lỗi hoặc dữ liệu chưa đủ để chấm.\nFail quay lại phân tích nguyên nhân khi còn budget. Incomplete chỉ thu thêm evidence hoặc chạy lại an toàn khi scope, budget và quyền cho phép. Không tự gọi lại action có side effect chưa rõ. Pass regression không thay thế holdout và release approval."
+      ],
+      [
+        "Trace được ghi và chuyển đi khác nhau",
+        "Instrumentation ghi span vào trace store trong quá trình thực thi.\nKhi cần tiếp tục task, runtime đưa observation hoặc phần thông tin cần thiết đã lọc vào context model.\nDebugger có thể truy hồi trace đã redact theo quyền để phân tích. Evaluator đọc trace và trạng thái thật trực tiếp, final gate nhận structured verdict thay vì toàn bộ dữ liệu trace.\nTrace không phải chain-of-thought. Không tự gửi raw trace, API key, dữ liệu riêng hay log không liên quan vào context."
       ]
     ],
-    "artifactTitle": "Trace đã ẩn dữ liệu (minh họa)",
-    "artifact": "trace_id=incident-demo-42\nturn=1 tool=read_logs       status=ok evidence=L01\nturn=2 tool=read_logs       status=ok fingerprint=same\nturn=3 tool=read_logs       status=ok fingerprint=same\nturn=4 controller=no_progress status=stopped\nfinal_gate=insufficient_evidence\noutcome=incomplete\nnext_step=request_authorized_config_check"
+    "artifactTitle": "Original trace và New trace của cùng fixture (minh họa, không phải benchmark thật)",
+    "artifact": "fixture_id=F42 expected=query:string, evidence_valid, outcome_completed\n\n# ORIGINAL / v1\ntrace_id=R42\nproposal=search_logs({\"query\":42})\nexecutor=invalid_argument executed=false\nfinal_gate=insufficient_evidence\noutcome=incomplete\nregression=fail (observed contract violation)\n\n# RE-RUN / v2 — same fixture, sandbox\ntrace_id=R43 baseline_trace_id=R42 fixture_id=F42\nproposal=search_logs({\"query\":\"HTTP 500\"})\nexecutor=ok evidence=L01\nvalidator=pass evidence=L01\noutcome=completed\neval_gate=pass (all required assertions met in this simulated trial)\n\n# If trace unavailable → eval_incomplete; if required assertion fails → eval_fail.\n# No release without remaining regression, holdout and approval gates."
   }
 }

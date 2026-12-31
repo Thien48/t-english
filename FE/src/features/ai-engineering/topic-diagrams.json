@@ -2037,74 +2037,106 @@
     {
       "code": "A08",
       "title": "Trace để tìm lỗi ở đúng tầng",
-      "caption": "Không chỉ sửa prompt khi gặp lỗi: trace cho thấy đường đi của run.",
+      "caption": "Hai sơ đồ liên kết bằng Original trace ID. Run final gate chốt trạng thái task. Evaluation gate chấm bản sửa bằng fixture và evidence trước/sau.",
       "stages": [
         {
-          "label": "Run trace ID",
+          "label": "01 · Thu trace của một run",
           "mode": "sequence",
           "nodes": [
             {
-              "title": "Incident-42",
-              "detail": "Metadata model, version, deadline"
-            }
-          ]
-        },
-        {
-          "label": "Các spans nối tiếp",
-          "mode": "sequence",
-          "nodes": [
+              "title": "Run / trace ID",
+              "detail": "Khởi tạo run và liên kết các span bằng trace ID."
+            },
             {
               "title": "Model decide",
-              "detail": "Tool đã chọn"
+              "detail": "Model đọc context và đề xuất tool hoặc kết quả. Span ghi đề xuất quan sát được, không phải suy luận nội bộ."
             },
             {
               "title": "Executor",
-              "detail": "Args hợp lệ, status, duration"
+              "detail": "Runtime kiểm schema và quyền trước khi thực thi tool. Ghi lỗi, kết quả và duration vào span."
             },
             {
               "title": "Observation",
-              "detail": "Output mới hay lặp"
+              "detail": "Observation là dữ liệu trả về controller hoặc model để tiếp tục task. Chỉ chuyển dữ liệu cần thiết, không gửi toàn bộ trace."
             },
             {
-              "title": "Final gate",
-              "detail": "Evidence đủ chưa?"
+              "title": "Run final gate",
+              "detail": "Harness kiểm điều kiện hoàn thành của run theo evidence và rubric nghiệp vụ. Nếu thiếu bằng chứng, không tuyên bố completed."
+            },
+            {
+              "title": "Original trace",
+              "detail": "Instrumentation ghi span trong khi run diễn ra. Trace store tập hợp các span đã lọc dữ liệu nhạy cảm, phiên bản và outcome thực tế."
+            },
+            {
+              "title": "Run incomplete",
+              "detail": "Run thật chưa đáp ứng điều kiện done. Ghi phần đã xác minh và lý do dừng, không thực hiện lại hành động mù."
             }
           ]
         },
         {
-          "label": "Phân tích nguyên nhân",
-          "mode": "group",
-          "nodes": [
-            {
-              "title": "Prompt/model",
-              "detail": "Yêu cầu mơ hồ hoặc chọn sai"
-            },
-            {
-              "title": "Tool/data",
-              "detail": "Timeout, log thiếu, nguồn cũ"
-            },
-            {
-              "title": "Runtime",
-              "detail": "Lặp, budget hoặc gate hỏng"
-            }
-          ]
-        },
-        {
-          "label": "Regression",
+          "label": "02 · Khoanh nguyên nhân và sửa",
           "mode": "sequence",
           "nodes": [
             {
-              "title": "Fixture",
-              "detail": "Tái hiện lỗi"
+              "title": "Original trace",
+              "detail": "Instrumentation ghi span trong khi run diễn ra. Trace store tập hợp các span đã lọc dữ liệu nhạy cảm, phiên bản và outcome thực tế."
             },
             {
-              "title": "Fix + eval",
-              "detail": "Kiểm trước/sau"
+              "title": "Root cause",
+              "detail": "Debugger đọc original trace và xác định bước đầu tiên lệch kỳ vọng, phân biệt prompt/model, tool/data và harness."
+            },
+            {
+              "title": "Regression fixture",
+              "detail": "Tạo case có thể tái hiện lỗi trong môi trường cách ly. Giữ input, expected outcome, rubric, cấu hình và ID trace cũ để evaluator truy hồi baseline."
+            },
+            {
+              "title": "Fix",
+              "detail": "Developer sửa một nguyên nhân đã xác định, ghi phiên bản mới, không đổi expected outcome chỉ để làm test pass."
+            }
+          ]
+        },
+        {
+          "label": "03 · Re-run và kiểm chứng",
+          "mode": "sequence",
+          "nodes": [
+            {
+              "title": "Re-run",
+              "detail": "Eval Harness chạy phiên bản đã sửa trên cùng fixture và cấu hình so sánh. Dùng sandbox/mocks để tránh side effect thật."
+            },
+            {
+              "title": "New trace",
+              "detail": "Mỗi trial mới ghi trace ID riêng, gắn fixture ID, baseline trace ID và version. Thu lại spans, kết quả thật và metrics."
+            },
+            {
+              "title": "Compare",
+              "detail": "Evaluator dùng baseline trace ID để đọc trace cũ đã redact, đối chiếu với trace mới và outcome theo assertions đã định. Không yêu cầu hai trace giống hệt nhau."
+            },
+            {
+              "title": "Evaluation gate",
+              "detail": "Grader độc lập hoặc reviewer áp dụng tiêu chí đã định. Run hoàn thành không đồng nghĩa bản sửa đạt regression."
+            }
+          ]
+        },
+        {
+          "label": "04 · Kết quả evaluation",
+          "mode": "choice",
+          "nodes": [
+            {
+              "title": "Pass",
+              "detail": "Xác nhận regression và các kiểm tra bắt buộc trong phạm vi eval đạt. Không tự coi là đủ quyền deploy."
+            },
+            {
+              "title": "Eval fail",
+              "detail": "Có bằng chứng đáng tin cậy rằng một assertion bắt buộc fail. Giữ trạng thái fail nếu không còn budget sửa."
+            },
+            {
+              "title": "Eval incomplete",
+              "detail": "Trial không đủ dữ liệu để chấm hoặc bị gián đoạn. Không đánh đồng thiếu bằng chứng với pass hay fail đã xác định."
             }
           ]
         }
       ],
-      "branch": "Redact secret và dữ liệu riêng; trace không phải chain-of-thought. Trả incomplete khi gate chưa đạt."
+      "branch": "Run incomplete không phải Eval fail.\nFail có evidence vi phạm rubric. Eval incomplete là chưa đủ evidence để chấm.\nFail chỉ quay lại khoanh lỗi khi còn budget. Eval incomplete chỉ rerun trong phạm vi an toàn và được phép.\nDebugger/evaluator có thể đọc trace đã redact trực tiếp, không cần đẩy toàn bộ trace vào model. Pass regression không tự cấp quyền deploy."
     }
   ],
   "G5": [

@@ -20,7 +20,7 @@ describe("Archify teaching contracts", () => {
         count++;
       }
     }
-    expect(count).toBe(525);
+    expect(count).toBe(533);
     expect(withNodeContracts("H01-stop", stopNodes).every(n => n.contract)).toBe(true);
   });
   it("explains actual Agent execution and completion, not merely linked labels", () => {
@@ -30,5 +30,7 @@ describe("Archify teaching contracts", () => {
     expect(contracts.A01.incomplete.output).toContain("chưa hoàn thành");
     expect(contracts["topic-G8-01"].n31.output).toContain("checkpoint");
     expect(contracts["topic-00-01"].n20.input).toContain("Q/K/V");
+    expect(contracts["A08-regression"].newtrace.output).toContain("baseline trace ID");
+    expect(contracts["A08-regression"].evalgate.output).toContain("Pass, Fail hoặc Incomplete");
   });
 });

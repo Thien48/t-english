@@ -326,6 +326,33 @@ describe("all lessons use native Archify assets and exact theme-invariant hotspo
     }
    }
   }
-  expect(ids.size).toBe(57);expect(Object.keys(assets)).toHaveLength(49);expect(Object.keys(interactive)).toHaveLength(69);
+  expect(ids.size).toBe(57);expect(Object.keys(assets)).toHaveLength(49);expect(Object.keys(interactive)).toHaveLength(70);
+ });
+});
+
+
+import regressionSpec from "@/features/ai-engineering/a08-regression-spec.json";
+import regressionAsset from "@/features/ai-engineering/a08-regression-diagram.json";
+describe("A08 trace and evidence-backed repair",()=>{
+ it("shows a real run gate and a distinct evaluation gate with bounded feedback paths",()=>{
+   const runEdges=agentArchify.A08.edges.map(e=>e.from+"→"+e.to);
+   expect(runEdges).toEqual(expect.arrayContaining(["run→model","model→exec","exec→obs","obs→gate","gate→trace","gate→incomplete","incomplete→trace"]));
+   const edges=regressionSpec.edges.map(e=>e.from+"→"+e.to);
+   expect(edges).toEqual(expect.arrayContaining(["trace→isolate","isolate→fixture","fixture→fix","fix→rerun","rerun→newtrace","newtrace→compare","compare→evalgate","evalgate→pass","evalgate→fail","evalgate→evalincomplete","fail→isolate","evalincomplete→rerun"]));
+   expect(regressionSpec.edges.find(e=>e.from==="evalincomplete"&&e.to==="rerun")?.label).toContain("an toàn");
+   expect(regressionSpec.nodes.find(n=>n.id==="fixture")?.sublabel).toContain("ID trace cũ");
+   for(const theme of ["light","dark"]){
+     const svg=readFileSync(join(process.cwd(),"public/ai-engineering/diagrams","A08-regression-"+theme+".svg"),"utf8");
+     expect(svg).toContain(`viewBox="0 0 ${regressionAsset.width} ${regressionAsset.height}"`);
+     expect(svg).not.toMatch(/<script\b/i);
+     for(const node of hotspots["A08-regression"]){
+       expect(svg).toContain(`data-node-id="${node.id}"`);
+       expect(node.x+node.width).toBeLessThanOrEqual(regressionAsset.width+1);
+       expect(node.y+node.height).toBeLessThanOrEqual(regressionAsset.height+1);
+     }
+   }
+   expect(practice.A08.artifact).toContain("baseline_trace_id=R42");
+   expect(practice.A08.artifact).toContain("trace_id=R43");
+   expect(practice.A08.artifact).toContain("invalid_argument");
  });
 });

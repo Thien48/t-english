@@ -573,13 +573,13 @@
       "Áp dụng backoff/budget cho lỗi tạm thời, sửa prompt/schema cho lỗi nội dung.",
       "Chỉ tăng timeout khi đo cho thấy chờ thêm giúp đạt SLO. Cân nhắc fallback."
     ],
-    "check": "So p95, tỷ lệ đạt và số retry trên cùng task.",
-    "advanced": "Trace ghi lý do, phiên bản, thời gian và che dữ liệu riêng.",
+    "check": "So p95, tỷ lệ đạt và số retry trên cùng task.\nPin baseline trace ID, chạy lại cùng fixture và đối chiếu trace mới cùng outcome. Evaluation gate phân loại Pass, Fail hoặc Incomplete theo tiêu chí đã định.",
+    "advanced": "Trace ghi lý do, phiên bản, thời gian và che dữ liệu riêng.\nKhông so sánh nguyên văn hành trình nếu nhiều đường đi hợp lệ. Kiểm outcome, guard bắt buộc, budget và hồi quy độc lập.",
     "code": "A08",
     "hint": "Xem loại lỗi, tỷ lệ retry thành công và SLO.",
     "transfer": {
-      "question": "Trace cho thấy tool chỉ 50 ms, model retry vì output thiếu trường schema 5 lần. Bạn tăng backoff hay sửa lỗi khác trước?",
-      "answer": "Đây là lỗi nội dung/validation, không mặc định là transient. Kiểm prompt, schema và dữ liệu, giới hạn repair. Đo tỷ lệ lỗi giảm, không kéo dài timeout mù."
+      "question": "Fixture F42 ban đầu fail vì query:42. Sau sửa, trace mới gọi tool với query chuỗi nhưng validator báo công cụ trả thiếu evidence. Model lại nói completed. Evaluation gate nên đánh giá thế nào và phải gửi toàn bộ trace về LLM không?",
+      "answer": "Nếu trace và outcome đủ để xác nhận vi phạm tiêu chí evidence thì Fail, không pass chỉ vì arguments đúng. Nếu thiếu dữ liệu đáng tin cậy để chấm thì Incomplete. Lưu trace ID cũ và mới, quay lại đúng tầng khi còn budget. Evaluator đọc trace đã redact trực tiếp, controller chỉ đưa observation liên quan vào context model."
     }
   },
   "G5/1": {

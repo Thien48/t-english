@@ -26,21 +26,23 @@ export function DiagramNodeOverlay({nodes, width, height, portalContainer, mode 
   nodes: DiagramNode[]; width:number; height:number; portalContainer?:HTMLElement|null; mode?:"canvas"|"preview"|"list";
 }) {
   const [active,setActive]=useState<string|null>(null);
+  const activeRef=useRef<string|null>(null);
   const pinned=useRef(false);
   const restoreFocus=useRef(false);
   const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const closeButton=useRef<HTMLButtonElement>(null);
   const prefix=useId();
   function cancelClose(){if(timer.current!==null)clearTimeout(timer.current);timer.current=null;}
-  function close(){cancelClose();pinned.current=false;setActive(null);}
+  function setCurrent(id:string|null){activeRef.current=id;setActive(id);}
+  function close(id?:string){if(id!==undefined&&activeRef.current!==id)return;cancelClose();pinned.current=false;setCurrent(null);}
   function hasHover(pointer:string){return pointer==="mouse" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;}
-  function hover(id:string,pointer:string){if(!hasHover(pointer)||pinned.current)return;cancelClose();setActive(id);}
+  function hover(id:string,pointer:string){if(!hasHover(pointer)||pinned.current)return;cancelClose();setCurrent(id);}
   function leave(pointer:string){
     if(!hasHover(pointer)||pinned.current)return;
-    cancelClose();timer.current=setTimeout(()=>{if(!pinned.current)setActive(null);timer.current=null;},240);
+    cancelClose();timer.current=setTimeout(()=>{if(!pinned.current)setCurrent(null);timer.current=null;},240);
   }
   useEffect(()=>{
-    function reset(){if(timer.current!==null)clearTimeout(timer.current);timer.current=null;pinned.current=false;restoreFocus.current=false;setActive(null);}
+    function reset(){if(timer.current!==null)clearTimeout(timer.current);timer.current=null;pinned.current=false;restoreFocus.current=false;activeRef.current=null;setActive(null);}
     window.addEventListener("ai-lesson-section-change",reset);
     window.addEventListener("hashchange",reset);
     window.addEventListener("popstate",reset);
@@ -49,7 +51,7 @@ export function DiagramNodeOverlay({nodes, width, height, portalContainer, mode 
   return <div className={mode==="list"?styles.nodeList:mode==="preview"?styles.previewOverlay:styles.overlay} role="group" aria-label={mode==="list"?"Danh sách node có giải thích":"Node tương tác"}>
     {nodes.map(node=>{
       const open=active===node.id;
-      return <Popover.Root key={node.id} open={open} onOpenChange={next=>{if(!next&&open)close();}}>
+      return <Popover.Root key={node.id} open={open} onOpenChange={next=>{if(!next&&open)close(node.id);}}>
         <Popover.Trigger asChild>
           <button type="button" aria-label={`Giải thích node ${node.label}`} data-diagram-node={node.id}
             className={mode==="list"?styles.listButton:styles.hotspot}
@@ -58,8 +60,8 @@ export function DiagramNodeOverlay({nodes, width, height, portalContainer, mode 
             onClick={e=>{
               e.preventDefault();cancelClose();
               if(open&&pinned.current){close();return;}
-              pinned.current=true;restoreFocus.current=true;setActive(node.id);
-              if(open)closeButton.current?.focus();
+              pinned.current=true;restoreFocus.current=true;setCurrent(node.id);
+              if(open)closeButton.current?.focus({preventScroll:true});
             }}>
             {mode==="list"?<>{node.label}<Info size={15} aria-hidden/></>:<span className={styles.hotspotIcon} aria-hidden="true"><Info size={14}/></span>}
           </button>
@@ -68,8 +70,8 @@ export function DiagramNodeOverlay({nodes, width, height, portalContainer, mode 
           <Popover.Content className={styles.popup} aria-labelledby={`${prefix}-${node.id}`} side="bottom" align="center" sideOffset={8} collisionPadding={12} collisionBoundary={portalContainer ?? undefined}
             onPointerEnter={e=>{if(hasHover(e.pointerType))cancelClose();}} onPointerLeave={e=>leave(e.pointerType)}
             onOpenAutoFocus={e=>{if(!pinned.current)e.preventDefault();}}
-            onCloseAutoFocus={e=>{if(!restoreFocus.current)e.preventDefault();restoreFocus.current=false;}}
-            onEscapeKeyDown={e=>{e.preventDefault();close();}}>
+            onCloseAutoFocus={e=>{if(activeRef.current!==null&&activeRef.current!==node.id){e.preventDefault();return;}if(!restoreFocus.current)e.preventDefault();restoreFocus.current=false;}}
+            onEscapeKeyDown={e=>{e.preventDefault();close(node.id);}}>
             <div className={styles.header}><div><span>Sơ đồ · giải thích node</span><h4 id={`${prefix}-${node.id}`}>{node.label}</h4></div><Popover.Close ref={closeButton} className={styles.close} aria-label="Đóng giải thích node"><X size={18} aria-hidden/></Popover.Close></div>
             <div className={styles.body} tabIndex={0} role="region" aria-label="Nội dung giải thích node">
               <div className={styles.contract} data-node-contract>

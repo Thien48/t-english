@@ -1203,3 +1203,75 @@ test("page bounds never cross menu sections and lesson navigation is always visi
   await expect(page).toHaveURL(/module=G4&topic=3#lesson-top$/);
   await expect(page.locator("#ai-scenario")).toBeVisible();
 });
+
+
+test("A08 switches between original run trace and complete regression loop with node evidence", async({page},info)=>{
+  await page.goto("/ai-engineering?module=G4&topic=8#ai-theory");
+  const panel=page.getByRole("region",{name:"Trace và kiểm chứng bản sửa"});
+  const tabs=panel.getByRole("group",{name:"Chọn sơ đồ trace"});
+  await expect(tabs.getByRole("button",{name:"01 · Ghi trace của run"})).toHaveAttribute("aria-pressed","true");
+  await expect(panel.getByRole("region",{name:"Sơ đồ Archify chủ đề"}).getByRole("img")).toHaveAttribute("src","/ai-engineering/diagrams/A08-light.svg");
+  await tabs.getByRole("button",{name:"02 · Kiểm chứng bản sửa"}).click();
+  await expect(panel).toContainText("Original trace ID");
+  const preview=panel.getByRole("region",{name:"Sơ đồ Archify chủ đề"});
+  await expect(preview.getByRole("img")).toHaveAttribute("src","/ai-engineering/diagrams/A08-regression-light.svg");
+  await preview.getByRole("button",{name:/Mở sơ đồ/}).getByText("Mở sơ đồ Archify",{exact:true}).click();
+  const viewer=page.getByRole("dialog",{name:"Kiểm chứng bản sửa bằng regression",exact:true});
+  await expect(viewer).toBeVisible();
+  const hit=viewer.getByRole("region",{name:"Sơ đồ phóng to có thể cuộn"}).getByRole("button",{name:"Giải thích node Evaluation gate",exact:true});
+  await hit.scrollIntoViewIfNeeded();
+  const note=viewer.getByRole("dialog",{name:"Evaluation gate",exact:true});
+  if(info.project.name==="mobile")await hit.tap();
+  else {await hit.hover();await expect(note).toBeVisible();await hit.click();}
+  await expect(note).toBeVisible();
+  await expect(note).toContainText("Pass, Fail hoặc Incomplete");
+  await expect(note).toContainText("grader độc lập");
+  await note.getByRole("heading",{name:"Điều kiện kích hoạt / xử lý",exact:true}).scrollIntoViewIfNeeded();
+  await page.screenshot({path:info.outputPath("a08-eval-gate.png")});
+  await note.getByRole("button",{name:"Đóng giải thích node"}).click();
+  await viewer.getByRole("button",{name:"Quay lại bài học"}).click();
+  await page.locator("html").evaluate(el=>el.classList.add("dark"));
+  await expect(preview.getByRole("img")).toHaveAttribute("src","/ai-engineering/diagrams/A08-regression-dark.svg");
+  await tabs.getByRole("button",{name:"01 · Ghi trace của run"}).click();
+  await expect(panel.getByRole("region",{name:"Sơ đồ Archify chủ đề"}).getByRole("img")).toHaveAttribute("src","/ai-engineering/diagrams/A08-dark.svg");
+  await expect(page).toHaveURL(/module=G4&topic=8#ai-theory$/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test("module menu replaces the card grid and stays available while reading", async({page},info)=>{
+  const desktop=page.viewportSize()!.width>=1100;
+  await page.goto("/ai-engineering");
+  const menu=page.getByRole("navigation",{name:"Mục lục module"});
+  const links=menu.locator("[data-module-link]");
+  await expect(links).toHaveCount(11);
+  expect(await links.evaluateAll(elements=>elements.map(e=>e.getAttribute("data-module-link")))).toEqual(["00","G1","G2","G3","G4","G5","G6","G7","G8","G9","10"]);
+  await expect(menu.getByRole("link",{name:"G4 Agent",exact:true})).toBeVisible();
+  await page.screenshot({path:info.outputPath("module-menu-overview.png")});
+  await menu.getByRole("link",{name:"G4 Agent",exact:true}).click();
+  await expect(page).toHaveURL(/module=G4&topic=1$/);
+  await expect(page.getByRole("heading",{name:"Agent",exact:true})).toBeVisible();
+  const active=menu.locator('[data-module-link="G4"]');
+  await expect(active).toHaveAttribute("aria-current","page");
+  await page.goto("/ai-engineering?module=G4&topic=2#ai-theory");
+  await page.locator('[data-theory-diagram="G4/2"]').scrollIntoViewIfNeeded();
+  if(desktop){
+    await expect(menu).toBeInViewport();
+    await expect(active).toBeVisible();
+  }else{
+    const quick=page.getByRole("navigation",{name:"Bài trước và bài tiếp theo"}).getByRole("button",{name:"Mở menu module"});
+    await expect(quick).toBeInViewport();
+    await expect(active).not.toBeVisible();
+    await quick.click();
+    await expect(menu.getByRole("button",{name:"Chọn module"})).toHaveAttribute("aria-expanded","true");
+    await expect(active).toBeVisible();
+  }
+  await page.screenshot({path:info.outputPath("module-menu-reading.png")});
+  await menu.getByRole("link",{name:"G9 RAG",exact:true}).click();
+  await expect(page).toHaveURL(/module=G9&topic=1$/);
+  await expect(page.getByRole("heading",{name:"RAG",exact:true})).toBeVisible();
+  await expect(menu.locator('[data-module-link="G9"]')).toHaveAttribute("aria-current","page");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.locator("html").evaluate(el=>el.classList.add("dark"));
+  if(!desktop) await menu.getByRole("button",{name:"Chọn module"}).click();
+  await page.screenshot({path:info.outputPath("module-menu-dark.png")});
+});

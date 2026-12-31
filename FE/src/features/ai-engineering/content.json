@@ -478,9 +478,9 @@
         [
           "A08",
           "Observability & debugging",
-          "Trace ID gắn cả run.\nSpan gắn model call, tool, thời gian, token, error. Không ghi PII/secret. Quan sát giúp tách lỗi model và tool.",
-          "Thu trace có cấu trúc → phân loại failure (sai tool, timeout, không tiến triển, injection) → replay an toàn → đổi thành regression test.",
-          "Nếu plan trống: trace cho biết search trả 0 hay agent bỏ qua kết quả. Sửa đúng tầng rồi chạy lại ca này."
+          "Trace ID gắn cả run.\nSpan ghi model call, tool, thời gian, token, error và outcome. Không ghi PII/secret. Tracing ghi nhận sự kiện, không bắt buộc gửi toàn bộ trace cho model.\nDebugger/evaluator đọc trace đã redact theo quyền.",
+          "Original trace → Root cause → Regression fixture → Fix → Re-run → New trace → Compare → Evaluation gate.\nPass khi đủ tiêu chí. Fail khi có bằng chứng vi phạm. Incomplete khi thiếu evidence. Chỉ chạy lại khi được phép và còn budget.",
+          "Tool query:42 bị invalid_argument. Bản sửa chạy lại cùng fixture với query là chuỗi, thu trace mới và kiểm tool result, evidence, outcome trước khi đánh Pass."
         ]
       ]
     },

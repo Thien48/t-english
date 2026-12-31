@@ -319,8 +319,8 @@
     {
       "code": "A08",
       "scenario": "Người dùng báo bài học mất 25 giây, nhưng không biết model chậm hay DB chậm. Phải tìm ở đâu?",
-      "explanation": "Observability là khả năng hiểu hệ thống từ dữ liệu đo và nhật ký. Trace là bản ghi toàn bộ một lần xử lý.\nTrace ID nối các bước.\nSpan là đoạn thời gian cho một bước riêng, ví dụ truy hồi DB hoặc model call. Log ghi sự kiện, metrics tổng hợp số đo.",
-      "walkthrough": "Một request tạo bài có trace ID abc. Span lấy lỗi mất 100 ms, span tạo đề mất 8 s, validator mất 30 ms, lần sửa model mất 16 s. Vậy bottleneck là model retry, không phải query DB. Ghi latency, token, trạng thái và loại lỗi.\nKhông lưu mật khẩu, token auth hay bài viết riêng không cần thiết. Tạo dashboard và cảnh báo theo ngưỡng.",
+      "explanation": "Observability là khả năng hiểu hệ thống từ dữ liệu đo và nhật ký. Trace là bản ghi toàn bộ một lần xử lý.\nTrace ID nối các bước.\nSpan là đoạn thời gian cho một bước riêng, ví dụ truy hồi DB hoặc model call. Log ghi sự kiện, metrics tổng hợp số đo.\nViệc ghi trace không đồng nghĩa phải đưa trace vào context model. Debugger và evaluator có thể đọc trace đã lọc riêng từ kho trace.\nKiểm gate của một run để biết task hoàn thành khác với kiểm regression để biết bản sửa có đạt yêu cầu.",
+      "walkthrough": "Một request tạo bài có trace ID abc. Span lấy lỗi mất 100 ms, span tạo đề mất 8 s, validator mất 30 ms, lần sửa model mất 16 s. Vậy bottleneck là model retry, không phải query DB. Ghi latency, token, trạng thái và loại lỗi.\nKhông lưu mật khẩu, token auth hay bài viết riêng không cần thiết. Tạo dashboard và cảnh báo theo ngưỡng.\nSau khi khoanh vùng model retry, tạo fixture với cùng input và tiêu chí. Ghi baseline trace ID, sửa đúng tầng rồi chạy phiên bản mới trong sandbox.\nSo trace mới và outcome với baseline cùng tiêu chí đã định.\nNếu lỗi vẫn xảy ra thì Fail. Nếu không có đủ dữ liệu chấm thì Incomplete.",
       "question": "Chỉ nhìn tổng thời gian request có phân biệt được lỗi là do tool hay model không?",
       "answer": "Không. Dùng trace/span và dữ liệu lỗi tại từng bước.",
       "plainTitle": "Tìm nguyên nhân khi agent gặp lỗi"

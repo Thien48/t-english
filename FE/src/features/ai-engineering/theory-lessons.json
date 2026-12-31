@@ -493,18 +493,23 @@
     ]
   },
   "G4/8": {
-    "nature": "Observability giúp tìm nguyên nhân từ trace, log và metrics thay vì đoán do prompt. Một trace nối các span trong run, cho biết thời gian, lỗi, model/tool nào đã tham gia. Dữ liệu quan sát không phải bằng chứng toàn bộ chất lượng.",
+    "nature": "Observability giúp tìm nguyên nhân bằng trace, log và metrics thay vì đoán do prompt. Trace nối các span trong một run và ghi dữ liệu quan sát được. Tracing ghi nhận sự kiện khác với việc chuyển evidence cho debugger hoặc evaluator. Bản sửa chỉ đáng tin khi được kiểm chứng lại.",
     "mechanism": [
-      "Gắn trace ID khi nhận task, tạo span cho model call, tool, validation và retry. Ghi thông tin cần thiết đã che dữ liệu nhạy cảm.",
-      "Tổng hợp metrics như latency, error, cost và outcome theo nhóm.",
-      "Lần theo span lỗi, tái hiện bằng fixture, sửa một nguyên nhân và đo lại."
+      "Ghi trace ID, span, error code và outcome trong run. Redact dữ liệu nhạy cảm trước khi lưu hoặc export.",
+      "Debugger đọc trace cũ, tìm bước đầu tiên sai và tạo regression fixture có input, baseline ID và tiêu chí đạt.",
+      "Sửa đúng tầng, chạy lại cùng fixture trong môi trường cách ly. Thu trace ID mới và outcome thật.",
+      "Evaluator đối chiếu trace trước/sau và các assertion bắt buộc. Evaluation gate trả Pass, Fail hoặc Incomplete. Thử lại có điều kiện theo budget và quyền."
     ],
-    "example": "Request 40 giây, tool DB 50 ms, 70% thời gian do retry model. Trace phân biệt 429, timeout và validation fail. Nếu lỗi schema, sửa contract/validator trước chứ không tăng timeout vô điều kiện.",
+    "example": "Trace cũ ghi tool nhận query: 42 dù schema yêu cầu chuỗi. Sau khi sửa contract hoặc cách tạo arguments, chạy lại cùng fixture và thu trace mới với query hợp lệ. Grader kiểm cả tool result lẫn outcome cuối, không chỉ nhìn lỗi invalid_argument biến mất.",
     "code": "A08",
     "misconceptions": [
       {
         "mistake": "Mọi request chậm đều nên tăng timeout hoặc đổi model.",
         "correction": "Trace phân tích queue, tool, model, validation và retry. Chỉ sửa đúng nút thắt khi số đo cho thấy có hiệu quả."
+      },
+      {
+        "mistake": "Phải gửi lại toàn bộ trace cho model hoặc cứ sửa xong là coi như pass.",
+        "correction": "Controller chỉ đưa observation cần thiết và đúng quyền vào context. Debugger hoặc evaluator có thể đọc trace đã redact trực tiếp. Gate đánh giá dựa tiêu chí và outcome thật, không dựa lời báo thành công của model."
       }
     ]
   },

@@ -37,3 +37,6 @@ Các bài thực hành dùng SDK phiên bản cũ vẫn có giá trị để đ�
 
 ## Production best practice layer (2026-12-28)
 - 57 topic-specific production cards across 11 modules, each with a recommended action, mechanism/trade-off, independent synthetic failure case, test/evidence criterion and direct primary-source links. See best-practices.json and best-practices-sources.md for 43 checked official sources and the bounded claim/revision review. No assertion of real model benchmark, completed AIM DoD or provider-wide coverage.
+
+## A08 trace và regression (2026-12-31)
+Đối chiếu [OpenAI Agents SDK tracing](https://openai.github.io/openai-agents-python/tracing/), [Anthropic agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) và [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices). Cập nhật phạm vi A08: instrumentation theo run, trace đã lọc, fixture cố định, trial mới, grader độc lập và outcome thật. Hai gate là mô hình thiết kế giảng dạy; trạng thái Pass/Fail/Incomplete được định nghĩa cho ví dụ này, không tuyên bố đây là enum chung của các SDK. Case query:42 là tình huống minh họa, chưa chạy live model. Không đổi ngày audit của các phiên bản MCP hoặc nguồn khác.

@@ -391,17 +391,17 @@
     "output": "Giữ claim chỉ khi quote tồn tại và rubric hỗ trợ. Chấm điểm tổng theo rules, không trung bình mù."
   },
   "G4/8": {
-    "title": "Tìm nút lỗi từ trace",
-    "scenario": "Run R42 có hai model calls, một query search và bước validate fail. Người học thấy kết quả không hiển thị.",
+    "title": "Trace trước và sau khi sửa lỗi tool contract",
+    "scenario": "Mô phỏng Agent tìm log HTTP 500. Lần đầu proposal truyền query:42 thay vì chuỗi. Executor từ chối trước khi chạy, nên không có evidence. Developer cần chứng minh bản sửa đúng, không chỉ làm mất thông báo lỗi.",
     "steps": [
-      "Đọc trace theo runId, đối chiếu duration và result từng bước.",
-      "Xác nhận search trả dữ liệu hợp lệ và model call cuối hoàn tất.",
-      "Mở lỗi validator, tái hiện với output đã khử dữ liệu riêng tư. Sửa contract hoặc prompt rồi chạy regression."
+      "Đọc trace R42 để xác định arguments sai kiểu và tool chưa thực thi. Kiểm schema tool và adapter để xác định tầng tạo sai, lưu fixture F42 với expected outcome và baseline trace ID.",
+      "Sửa đúng nguyên nhân dưới điều kiện kiểm soát. Chạy lại cùng fixture trong môi trường cách ly, thu trace mới R43 có query hợp lệ, tool result chứa evidence và outcome được kiểm.",
+      "Evaluator truy hồi trace R42 theo ID, đối chiếu R43 và trạng thái thực tế với các assertion bắt buộc. Trả Pass chỉ nếu đủ tiêu chí, Fail nếu quan sát thấy vi phạm hoặc Incomplete nếu evidence không đủ chấm."
     ],
-    "why": "Trace cho biết lỗi ở đâu trong chuỗi thực thi. Metrics cho biết mức độ lặp và log hỗ trợ chẩn đoán, không cần đoán từ UI.",
-    "wrong": "Tăng timeout DB mặc dù bước search chỉ 60 ms và lỗi thật nằm ở validator.",
-    "input": "Trace R42: model 800ms → search 60ms → model 900ms → validate FAIL.",
-    "output": "Schema FAIL tại validator, kiểm format prompt/provider; không đổ lỗi database."
+    "why": "Trace cho biết lỗi nằm ở tầng nào. Rerun cùng fixture và kiểm outcome trước/sau chứng minh bản sửa đáp ứng tiêu chí thay vì tin model tự báo đã sửa. Không bắt buộc gửi trace đầy đủ trở lại LLM.",
+    "wrong": "Tool hết báo invalid_argument nhưng không có log đúng yêu cầu, Agent vẫn báo completed. Eval phải fail khi có đủ evidence xác nhận vi phạm hoặc incomplete nếu thiếu evidence để chấm, không tự đánh pass.",
+    "input": "Fixture F42: yêu cầu tìm log HTTP 500, tool search_logs(query: string). Trace R42: query=42, invalid_argument, executed=false, outcome=incomplete.",
+    "output": "Minh họa kỳ vọng R43: query=\"HTTP 500\", executor ok, evidence L01 hợp lệ, final gate của run completed. Evaluation gate chỉ pass nếu các kiểm tra schema, quyền, evidence và outcome đều đạt."
   },
   "G5/1": {
     "title": "Chạy review độc lập song song",

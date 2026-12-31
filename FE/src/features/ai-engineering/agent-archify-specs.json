@@ -1332,27 +1332,24 @@
     "schema_version": 2,
     "diagram_type": "workflow",
     "meta": {
-      "title": "Trace tìm lỗi đúng tầng",
+      "title": "Trace để tìm lỗi ở đúng tầng",
       "locale": "en",
       "output": "A08.html",
       "quality_profile": "showcase",
       "feedback_links": false
     },
-    "layout": {
-      "mode": "auto"
-    },
     "lanes": [
       {
-        "id": "run",
-        "label": "Luồng trace"
+        "id": "runtime",
+        "label": "Run Agent"
       },
       {
-        "id": "analysis",
-        "label": "Phân tích và kiểm chứng"
+        "id": "store",
+        "label": "Thu và lưu trace"
       },
       {
         "id": "error",
-        "label": "Không đủ evidence",
+        "label": "Chưa đủ evidence",
         "variant": "exception"
       }
     ],
@@ -1362,15 +1359,12 @@
       "exec",
       "obs",
       "gate",
-      "trace",
-      "isolate",
-      "fixture",
-      "eval"
+      "trace"
     ],
     "nodes": [
       {
         "id": "run",
-        "lane": "run",
+        "lane": "runtime",
         "type": "external",
         "label": "Run / trace ID",
         "sublabel": "Version, deadline",
@@ -1378,158 +1372,113 @@
       },
       {
         "id": "model",
-        "lane": "run",
+        "lane": "runtime",
         "type": "backend",
         "label": "Model decide",
-        "sublabel": "Tool được chọn",
+        "sublabel": "Tool proposal",
         "icon": "brain"
       },
       {
         "id": "exec",
-        "lane": "run",
+        "lane": "runtime",
         "type": "cloud",
         "label": "Executor",
-        "sublabel": "Args, status, duration",
+        "sublabel": "Args, quyền, status",
         "icon": "tool"
       },
       {
         "id": "obs",
-        "lane": "run",
+        "lane": "runtime",
         "type": "messagebus",
         "label": "Observation",
-        "sublabel": "Output mới hay lặp",
+        "sublabel": "Tool result / lỗi",
         "icon": "doc"
       },
       {
         "id": "gate",
-        "lane": "run",
+        "lane": "runtime",
         "type": "security",
-        "label": "Final gate",
-        "sublabel": "Evidence đủ chưa?",
+        "label": "Run final gate",
+        "sublabel": "Outcome có đủ?",
         "icon": "eye"
       },
       {
         "id": "trace",
-        "lane": "analysis",
+        "lane": "store",
         "type": "database",
-        "label": "Trace đã redact",
-        "sublabel": "Span IDs + outcome",
+        "label": "Original trace",
+        "sublabel": "Redact + outcome",
         "icon": "database"
-      },
-      {
-        "id": "isolate",
-        "lane": "analysis",
-        "type": "backend",
-        "label": "Khoanh lớp lỗi",
-        "sublabel": "Prompt / tool / runtime",
-        "icon": "search"
-      },
-      {
-        "id": "fixture",
-        "lane": "analysis",
-        "type": "backend",
-        "label": "Regression fixture",
-        "sublabel": "Tái hiện lỗi",
-        "icon": "doc"
-      },
-      {
-        "id": "eval",
-        "lane": "analysis",
-        "type": "security",
-        "label": "Fix + eval",
-        "sublabel": "So trước và sau",
-        "icon": "eye"
       },
       {
         "id": "incomplete",
         "lane": "error",
         "type": "security",
-        "label": "Incomplete",
-        "sublabel": "Gate chưa đạt",
+        "label": "Run incomplete",
+        "sublabel": "Thiếu evidence",
         "icon": "failure"
       }
     ],
     "edges": [
       {
         "id": "e0",
+        "from": "run",
         "to": "model",
         "label": "Bắt đầu",
-        "from": "run",
-        "variant": "emphasis",
-        "role": "main"
+        "role": "main",
+        "variant": "emphasis"
       },
       {
         "id": "e1",
+        "from": "model",
         "to": "exec",
         "label": "Proposal",
-        "from": "model",
-        "variant": "emphasis",
-        "role": "main"
+        "role": "main",
+        "variant": "emphasis"
       },
       {
         "id": "e2",
-        "to": "obs",
-        "label": "Tool result",
         "from": "exec",
-        "variant": "emphasis",
-        "role": "main"
+        "to": "obs",
+        "label": "Result / lỗi",
+        "role": "main",
+        "variant": "emphasis"
       },
       {
         "id": "e3",
-        "to": "gate",
-        "label": "Validate",
         "from": "obs",
-        "variant": "emphasis",
-        "role": "main"
+        "to": "gate",
+        "label": "Kiểm outcome",
+        "role": "main",
+        "variant": "emphasis"
       },
       {
         "id": "e4",
-        "to": "trace",
-        "label": "Ghi trạng thái",
         "from": "gate",
-        "variant": "emphasis",
-        "role": "main"
+        "to": "trace",
+        "label": "Ghi outcome",
+        "role": "main",
+        "variant": "emphasis"
       },
       {
         "id": "e5",
+        "from": "gate",
         "to": "incomplete",
         "label": "Thiếu evidence",
-        "from": "gate",
-        "variant": "security",
-        "role": "error"
+        "role": "error",
+        "variant": "security"
       },
       {
         "id": "e6",
+        "from": "incomplete",
         "to": "trace",
         "label": "Ghi lý do",
-        "from": "incomplete",
-        "variant": "dashed",
-        "role": "branch"
-      },
-      {
-        "id": "e7",
-        "to": "isolate",
-        "label": "Đối chiếu spans",
-        "from": "trace",
-        "variant": "emphasis",
-        "role": "main"
-      },
-      {
-        "id": "e8",
-        "to": "fixture",
-        "label": "Tái hiện",
-        "from": "isolate",
-        "variant": "emphasis",
-        "role": "main"
-      },
-      {
-        "id": "e9",
-        "to": "eval",
-        "label": "Kiểm sửa lỗi",
-        "from": "fixture",
-        "variant": "emphasis",
-        "role": "main"
+        "role": "branch",
+        "variant": "dashed"
       }
-    ]
+    ],
+    "layout": {
+      "mode": "auto"
+    }
   }
 }

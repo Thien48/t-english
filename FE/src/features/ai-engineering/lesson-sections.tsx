@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, List, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, List, ChevronLeft, ChevronRight, LayoutList } from "lucide-react";
 import styles from "./guide.module.css";
+import { openModuleMenuEvent } from "./module-menu";
 import { groupLessonParts, lessonPartPurposes, expandReadingPages, canonicalReadingPage, pageNeighborsInSection, type ReadingPage } from "./lesson-navigation";
 
 export type LessonPart = { id: string; label: string; body: ReactNode; pages?:readonly ReadingPage[] };
@@ -92,6 +93,7 @@ export function LessonSections({ parts: sourceParts, previousLesson, nextLesson 
   return <div className={styles.lessonSections} data-lesson-sections data-has-pages={selectedPage.total>1}>
     <div className={styles.readingNavigation}>
       <nav className={styles.topicControls} aria-label="Bài trước và bài tiếp theo">
+        <button type="button" className={styles.mobileModules} aria-label="Mở menu module" onClick={()=>window.dispatchEvent(new Event(openModuleMenuEvent))}><LayoutList size={17} aria-hidden/><span>Module</span></button>
         <Link href={previousLesson.href} aria-label={previousLesson.label}><ChevronLeft size={18} aria-hidden/><span>{previousLesson.label}</span></Link>
         <button type="button" aria-controls="lesson-section-menu" aria-label="Mục lục bài học" onClick={()=>{menu.current?.scrollIntoView({block:"start",behavior:"instant"});menu.current?.querySelector<HTMLAnchorElement>('a[aria-current="location"]')?.focus({preventScroll:true});}}><List size={17} aria-hidden/><span>Mục lục bài</span></button>
         <Link href={nextLesson.href} aria-label={nextLesson.label}><span>{nextLesson.label}</span><ChevronRight size={18} aria-hidden/></Link>

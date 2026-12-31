@@ -9663,11 +9663,11 @@
     {
       "id": "run",
       "label": "Run / trace ID",
-      "detail": "Version, deadline",
-      "x": 40.0,
-      "y": 76.0,
-      "width": 168.0,
-      "height": 60.0,
+      "detail": "Khởi tạo run và liên kết các span bằng trace ID.",
+      "x": 30.0,
+      "y": 68.0,
+      "width": 136.0,
+      "height": 52.0,
       "incoming": [],
       "outgoing": [
         {
@@ -9680,11 +9680,11 @@
     {
       "id": "model",
       "label": "Model decide",
-      "detail": "Tool được chọn",
-      "x": 40.0,
-      "y": 184.0,
-      "width": 168.0,
-      "height": 60.0,
+      "detail": "Model đọc context và đề xuất tool hoặc kết quả. Span ghi đề xuất quan sát được, không phải suy luận nội bộ.",
+      "x": 233.60000000000002,
+      "y": 68.0,
+      "width": 136.0,
+      "height": 52.0,
       "incoming": [
         {
           "label": "Bắt đầu",
@@ -9702,11 +9702,11 @@
     {
       "id": "exec",
       "label": "Executor",
-      "detail": "Args, status, duration",
-      "x": 40.0,
-      "y": 292.0,
-      "width": 168.0,
-      "height": 60.0,
+      "detail": "Runtime kiểm schema và quyền trước khi thực thi tool. Ghi lỗi, kết quả và duration vào span.",
+      "x": 442.0,
+      "y": 68.0,
+      "width": 136.0,
+      "height": 52.0,
       "incoming": [
         {
           "label": "Proposal",
@@ -9715,7 +9715,7 @@
       ],
       "outgoing": [
         {
-          "label": "Tool result",
+          "label": "Result / lỗi",
           "target": "Observation",
           "kind": "main"
         }
@@ -9724,156 +9724,90 @@
     {
       "id": "obs",
       "label": "Observation",
-      "detail": "Output mới hay lặp",
-      "x": 40.0,
-      "y": 400.0,
-      "width": 168.0,
-      "height": 60.0,
+      "detail": "Observation là dữ liệu trả về controller hoặc model để tiếp tục task. Chỉ chuyển dữ liệu cần thiết, không gửi toàn bộ trace.",
+      "x": 669.6,
+      "y": 68.0,
+      "width": 136.0,
+      "height": 52.0,
       "incoming": [
         {
-          "label": "Tool result",
+          "label": "Result / lỗi",
           "source": "Executor"
         }
       ],
       "outgoing": [
         {
-          "label": "Validate",
-          "target": "Final gate",
+          "label": "Kiểm outcome",
+          "target": "Run final gate",
           "kind": "main"
         }
       ]
     },
     {
       "id": "gate",
-      "label": "Final gate",
-      "detail": "Evidence đủ chưa?",
-      "x": 40.0,
-      "y": 508.0,
-      "width": 168.0,
-      "height": 60.0,
+      "label": "Run final gate",
+      "detail": "Harness kiểm điều kiện hoàn thành của run theo evidence và rubric nghiệp vụ. Nếu thiếu bằng chứng, không tuyên bố completed.",
+      "x": 897.2,
+      "y": 68.0,
+      "width": 136.0,
+      "height": 52.0,
       "incoming": [
         {
-          "label": "Validate",
+          "label": "Kiểm outcome",
           "source": "Observation"
         }
       ],
       "outgoing": [
         {
-          "label": "Ghi trạng thái",
-          "target": "Trace đã redact",
+          "label": "Ghi outcome",
+          "target": "Original trace",
           "kind": "main"
         },
         {
           "label": "Thiếu evidence",
-          "target": "Incomplete",
+          "target": "Run incomplete",
           "kind": "error"
         }
       ]
     },
     {
       "id": "trace",
-      "label": "Trace đã redact",
-      "detail": "Span IDs + outcome",
-      "x": 350.0,
-      "y": 76.0,
-      "width": 168.0,
-      "height": 60.0,
+      "label": "Original trace",
+      "detail": "Instrumentation ghi span trong khi run diễn ra. Trace store tập hợp các span đã lọc dữ liệu nhạy cảm, phiên bản và outcome thực tế.",
+      "x": 897.2,
+      "y": 210.0,
+      "width": 136.0,
+      "height": 52.0,
       "incoming": [
         {
-          "label": "Ghi trạng thái",
-          "source": "Final gate"
+          "label": "Ghi outcome",
+          "source": "Run final gate"
         },
         {
           "label": "Ghi lý do",
-          "source": "Incomplete"
-        }
-      ],
-      "outgoing": [
-        {
-          "label": "Đối chiếu spans",
-          "target": "Khoanh lớp lỗi",
-          "kind": "main"
-        }
-      ]
-    },
-    {
-      "id": "isolate",
-      "label": "Khoanh lớp lỗi",
-      "detail": "Prompt / tool / runtime",
-      "x": 350.0,
-      "y": 184.0,
-      "width": 168.0,
-      "height": 60.0,
-      "incoming": [
-        {
-          "label": "Đối chiếu spans",
-          "source": "Trace đã redact"
-        }
-      ],
-      "outgoing": [
-        {
-          "label": "Tái hiện",
-          "target": "Regression fixture",
-          "kind": "main"
-        }
-      ]
-    },
-    {
-      "id": "fixture",
-      "label": "Regression fixture",
-      "detail": "Tái hiện lỗi",
-      "x": 350.0,
-      "y": 292.0,
-      "width": 168.0,
-      "height": 60.0,
-      "incoming": [
-        {
-          "label": "Tái hiện",
-          "source": "Khoanh lớp lỗi"
-        }
-      ],
-      "outgoing": [
-        {
-          "label": "Kiểm sửa lỗi",
-          "target": "Fix + eval",
-          "kind": "main"
-        }
-      ]
-    },
-    {
-      "id": "eval",
-      "label": "Fix + eval",
-      "detail": "So trước và sau",
-      "x": 350.0,
-      "y": 400.0,
-      "width": 168.0,
-      "height": 60.0,
-      "incoming": [
-        {
-          "label": "Kiểm sửa lỗi",
-          "source": "Regression fixture"
+          "source": "Run incomplete"
         }
       ],
       "outgoing": []
     },
     {
       "id": "incomplete",
-      "label": "Incomplete",
-      "detail": "Gate chưa đạt",
-      "x": 660.0,
-      "y": 76.0,
-      "width": 168.0,
-      "height": 60.0,
+      "label": "Run incomplete",
+      "detail": "Run thật chưa đáp ứng điều kiện done. Ghi phần đã xác minh và lý do dừng, không thực hiện lại hành động mù.",
+      "x": 897.2,
+      "y": 352.0,
+      "width": 136.0,
+      "height": 52.0,
       "incoming": [
         {
           "label": "Thiếu evidence",
-          "source": "Final gate"
+          "source": "Run final gate"
         }
       ],
       "outgoing": [
         {
           "label": "Ghi lý do",
-          "target": "Trace đã redact",
+          "target": "Original trace",
           "kind": "branch"
         }
       ]
@@ -11639,6 +11573,257 @@
         }
       ],
       "outgoing": []
+    }
+  ],
+  "A08-regression": [
+    {
+      "id": "trace",
+      "label": "Original trace",
+      "detail": "Instrumentation ghi span trong khi run diễn ra. Trace store tập hợp các span đã lọc dữ liệu nhạy cảm, phiên bản và outcome thực tế.",
+      "x": 371.0,
+      "y": 100.0,
+      "width": 280.0,
+      "height": 72.0,
+      "incoming": [],
+      "outgoing": [
+        {
+          "label": "Trace cũ + ID",
+          "target": "Root cause",
+          "kind": "main"
+        }
+      ]
+    },
+    {
+      "id": "isolate",
+      "label": "Root cause",
+      "detail": "Debugger đọc original trace và xác định bước đầu tiên lệch kỳ vọng, phân biệt prompt/model, tool/data và harness.",
+      "x": 371.0,
+      "y": 208.0,
+      "width": 280.0,
+      "height": 72.0,
+      "incoming": [
+        {
+          "label": "Trace cũ + ID",
+          "source": "Original trace"
+        },
+        {
+          "label": "Còn budget",
+          "source": "Eval fail"
+        }
+      ],
+      "outgoing": [
+        {
+          "label": "Pin baseline",
+          "target": "Regression fixture",
+          "kind": "main"
+        }
+      ]
+    },
+    {
+      "id": "fixture",
+      "label": "Regression fixture",
+      "detail": "Tạo case có thể tái hiện lỗi trong môi trường cách ly. Giữ input, expected outcome, rubric, cấu hình và ID trace cũ để evaluator truy hồi baseline.",
+      "x": 371.0,
+      "y": 316.0,
+      "width": 280.0,
+      "height": 72.0,
+      "incoming": [
+        {
+          "label": "Pin baseline",
+          "source": "Root cause"
+        }
+      ],
+      "outgoing": [
+        {
+          "label": "Xác định lỗi",
+          "target": "Fix",
+          "kind": "main"
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "label": "Fix",
+      "detail": "Developer sửa một nguyên nhân đã xác định, ghi phiên bản mới, không đổi expected outcome chỉ để làm test pass.",
+      "x": 371.0,
+      "y": 424.0,
+      "width": 280.0,
+      "height": 72.0,
+      "incoming": [
+        {
+          "label": "Xác định lỗi",
+          "source": "Regression fixture"
+        }
+      ],
+      "outgoing": [
+        {
+          "label": "Cùng fixture",
+          "target": "Re-run",
+          "kind": "main"
+        }
+      ]
+    },
+    {
+      "id": "rerun",
+      "label": "Re-run",
+      "detail": "Eval Harness chạy phiên bản đã sửa trên cùng fixture và cấu hình so sánh. Dùng sandbox/mocks để tránh side effect thật.",
+      "x": 371.0,
+      "y": 584.0,
+      "width": 280.0,
+      "height": 72.0,
+      "incoming": [
+        {
+          "label": "Cùng fixture",
+          "source": "Fix"
+        },
+        {
+          "label": "Thử lại an toàn",
+          "source": "Eval incomplete"
+        }
+      ],
+      "outgoing": [
+        {
+          "label": "Trial mới",
+          "target": "New trace",
+          "kind": "main"
+        }
+      ]
+    },
+    {
+      "id": "newtrace",
+      "label": "New trace",
+      "detail": "Mỗi trial mới ghi trace ID riêng, gắn fixture ID, baseline trace ID và version. Thu lại spans, kết quả thật và metrics.",
+      "x": 371.0,
+      "y": 692.0,
+      "width": 280.0,
+      "height": 72.0,
+      "incoming": [
+        {
+          "label": "Trial mới",
+          "source": "Re-run"
+        }
+      ],
+      "outgoing": [
+        {
+          "label": "Mới + ID cũ",
+          "target": "Compare",
+          "kind": "main"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "Compare",
+      "detail": "Evaluator dùng baseline trace ID để đọc trace cũ đã redact, đối chiếu với trace mới và outcome theo assertions đã định. Không yêu cầu hai trace giống hệt nhau.",
+      "x": 371.0,
+      "y": 800.0,
+      "width": 280.0,
+      "height": 72.0,
+      "incoming": [
+        {
+          "label": "Mới + ID cũ",
+          "source": "New trace"
+        }
+      ],
+      "outgoing": [
+        {
+          "label": "Kết quả rubric",
+          "target": "Evaluation gate",
+          "kind": "main"
+        }
+      ]
+    },
+    {
+      "id": "evalgate",
+      "label": "Evaluation gate",
+      "detail": "Grader độc lập hoặc reviewer áp dụng tiêu chí đã định. Run hoàn thành không đồng nghĩa bản sửa đạt regression.",
+      "x": 371.0,
+      "y": 908.0,
+      "width": 280.0,
+      "height": 76.0,
+      "incoming": [
+        {
+          "label": "Kết quả rubric",
+          "source": "Compare"
+        }
+      ],
+      "outgoing": [
+        {
+          "label": "Đạt",
+          "target": "Pass",
+          "kind": "main"
+        },
+        {
+          "label": "Vi phạm",
+          "target": "Eval fail",
+          "kind": "error"
+        },
+        {
+          "label": "Thiếu evidence",
+          "target": "Eval incomplete",
+          "kind": "error"
+        }
+      ]
+    },
+    {
+      "id": "pass",
+      "label": "Pass",
+      "detail": "Xác nhận regression và các kiểm tra bắt buộc trong phạm vi eval đạt. Không tự coi là đủ quyền deploy.",
+      "x": 371.0,
+      "y": 1020.0,
+      "width": 280.0,
+      "height": 72.0,
+      "incoming": [
+        {
+          "label": "Đạt",
+          "source": "Evaluation gate"
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "fail",
+      "label": "Eval fail",
+      "detail": "Có bằng chứng đáng tin cậy rằng một assertion bắt buộc fail. Giữ trạng thái fail nếu không còn budget sửa.",
+      "x": 371.0,
+      "y": 1180.0,
+      "width": 280.0,
+      "height": 72.0,
+      "incoming": [
+        {
+          "label": "Vi phạm",
+          "source": "Evaluation gate"
+        }
+      ],
+      "outgoing": [
+        {
+          "label": "Còn budget",
+          "target": "Root cause",
+          "kind": "return"
+        }
+      ]
+    },
+    {
+      "id": "evalincomplete",
+      "label": "Eval incomplete",
+      "detail": "Trial không đủ dữ liệu để chấm hoặc bị gián đoạn. Không đánh đồng thiếu bằng chứng với pass hay fail đã xác định.",
+      "x": 371.0,
+      "y": 1288.0,
+      "width": 280.0,
+      "height": 72.0,
+      "incoming": [
+        {
+          "label": "Thiếu evidence",
+          "source": "Evaluation gate"
+        }
+      ],
+      "outgoing": [
+        {
+          "label": "Thử lại an toàn",
+          "target": "Re-run",
+          "kind": "return"
+        }
+      ]
     }
   ]
 }

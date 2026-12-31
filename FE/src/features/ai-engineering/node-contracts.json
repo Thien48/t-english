@@ -315,54 +315,39 @@
   },
   "A08": {
     "run": {
-      "input": "Run ID, version prompt/model/tool và deadline.",
-      "output": "Thông tin để liên kết các span cùng một run.",
-      "activation": "Khi bắt đầu một trial hoặc task."
+      "input": "User task, model/prompt version, deadline và actor.",
+      "output": "Run ID và trace ID để liên kết các span.",
+      "activation": "Khi bắt đầu một run Agent.\nInstrumentation được cấu hình phù hợp."
     },
     "model": {
-      "input": "Context, state và registry.",
-      "output": "Tool proposal hoặc candidate để trace ghi nhận.",
-      "activation": "Khi model được phép ra quyết định."
+      "input": "Context đã chọn lọc, observation trước đó và schema tool.",
+      "output": "Proposal tool hoặc candidate answer, metadata span.",
+      "activation": "Khi controller cho phép model inference."
     },
     "exec": {
-      "input": "Tool proposal đã validate và thông tin quyền.",
-      "output": "Result/error, thời gian thực thi và call ID.",
-      "activation": "Khi policy cho phép gọi tool."
+      "input": "Proposal, actor, args và policy của tool.",
+      "output": "Tool result hoặc lỗi validation/permission có cấu trúc.",
+      "activation": "Chỉ thực thi khi schema và quyền đạt.\nGhi cả lần bị từ chối."
     },
     "obs": {
-      "input": "Response hoặc error, state trước bước chạy.",
-      "output": "Observation và dấu hiệu có evidence mới hay không.",
-      "activation": "Sau tool call, kể cả timeout."
+      "input": "Tool result, call ID, evidence và error code.",
+      "output": "Observation tối thiểu cho controller hoặc model và span tương ứng.",
+      "activation": "Sau khi tool hoặc validation phản hồi.\nKhông bắt buộc gửi toàn bộ trace."
     },
     "gate": {
-      "input": "Candidate, rubric và evidence.",
-      "output": "Pass hoặc incomplete/retry có lý do.",
-      "activation": "Khi Agent muốn kết thúc."
+      "input": "Candidate, evidence, tiêu chí done của run và state thực tế.",
+      "output": "Completed nếu đủ evidence hoặc trạng thái chưa đạt có lý do.",
+      "activation": "Khi kiểm kết quả của run, không phải lúc đánh giá bản sửa."
     },
     "trace": {
-      "input": "Span IDs, thời gian, trạng thái và dữ liệu đã loại secret.",
-      "output": "Trace có thể đối chiếu đúng run.",
-      "activation": "Ghi xuyên suốt run, redact trước khi lưu/chia sẻ."
-    },
-    "isolate": {
-      "input": "Trace, expected outcome và bước đầu tiên sai.",
-      "output": "Giả thuyết lớp lỗi: prompt, model, tool hoặc runtime.",
-      "activation": "Khi thấy mismatch và cần tái hiện."
-    },
-    "fixture": {
-      "input": "Case input đã xử lý riêng tư, response fixture và assert.",
-      "output": "Regression test tái hiện lỗi trước khi sửa.",
-      "activation": "Khi nguyên nhân có thể kiểm chứng bằng case độc lập."
-    },
-    "eval": {
-      "input": "Thay đổi có chủ đích cùng regression và holdout.",
-      "output": "Số đo trước/sau, quyết định giữ hoặc rollback.",
-      "activation": "Sau sửa, trước khi đề nghị triển khai."
+      "input": "Spans, trace ID, version, error và outcome đã lọc.",
+      "output": "Original trace ID và dữ liệu truy vết được phép đọc.",
+      "activation": "Ghi spans trong lúc chạy, kết thúc run thu trạng thái và export theo policy."
     },
     "incomplete": {
-      "input": "Evidence hiện có và tiêu chí chưa đạt.",
-      "output": "Incomplete, không báo completed dựa vào log.",
-      "activation": "Khi final gate fail mà không thể tiếp tục hợp lệ."
+      "input": "Kết quả đã có nhưng thiếu bằng chứng bắt buộc hoặc budget hết.",
+      "output": "Run incomplete kèm stop reason và phần evidence đã xác minh.",
+      "activation": "Khi run gate chưa đạt và không còn đường xử lý hợp lệ."
     }
   },
   "H01-stop": {
@@ -2760,6 +2745,63 @@
       "input": "Unsupported modality, quality fail hoặc thiếu quyền.",
       "output": "Fallback an toàn/không công bố.",
       "activation": "Khi không verify được."
+    }
+  },
+  "A08-regression": {
+    "trace": {
+      "input": "Original trace ID, source version và outcome trước sửa.",
+      "output": "Baseline trace đã redact cùng reference cho fixture.",
+      "activation": "Khi debugger được quyền đọc trace của ca lỗi cần kiểm chứng."
+    },
+    "isolate": {
+      "input": "Trace baseline, expected behavior và tool results.",
+      "output": "Root cause candidate, tầng gây lỗi và evidence đối chiếu.",
+      "activation": "Khi phân tích bước đầu tiên lệch expected, kiểm giả thuyết trước khi sửa."
+    },
+    "fixture": {
+      "input": "Input tái hiện, expected outcome, baseline trace ID và config đã pin.",
+      "output": "Regression fixture ID, assertions và dữ liệu thử an toàn.",
+      "activation": "Khi root cause đã được tái hiện hoặc có test xác định lỗi."
+    },
+    "fix": {
+      "input": "Fixture tái hiện lỗi, root cause đã kiểm và source version.",
+      "output": "Thay đổi có kiểm soát cùng phiên bản candidate.",
+      "activation": "Khi đã biết tầng cần sửa.\nKhông sửa rubric chỉ để pass."
+    },
+    "rerun": {
+      "input": "Bản sửa, cùng fixture ID, baseline ID và môi trường cách ly.",
+      "output": "Trial mới với outcome và spans mới, gắn phiên bản candidate.",
+      "activation": "Khi bản sửa sẵn sàng, còn budget và chạy lại không tạo side effect thật."
+    },
+    "newtrace": {
+      "input": "Spans và outcome của trial candidate cùng fixture ID.",
+      "output": "Trace ID mới, baseline trace ID, metrics và evidence.",
+      "activation": "Mỗi lần rerun.\nGiữ trace mới riêng thay vì ghi đè original trace."
+    },
+    "compare": {
+      "input": "Trace ID cũ/mới, outcome, assertion và config cần so sánh.",
+      "output": "Báo cáo chênh lệch behavior, validator, outcome, cost và latency.",
+      "activation": "Khi evaluator có evidence trước/sau đủ để đối chiếu.\nKhông đòi trace giống hệt."
+    },
+    "evalgate": {
+      "input": "Báo cáo compare, assertions, rubric và tiêu chí nghiệm thu đã pin.",
+      "output": "Verdict có cấu trúc Pass, Fail hoặc Incomplete cùng reason.",
+      "activation": "Khi Eval Harness hoặc grader độc lập chấm trial/bộ regression."
+    },
+    "pass": {
+      "input": "Mọi assertion bắt buộc đạt và evidence đáng tin.",
+      "output": "Regression pass có artifact kiểm chứng, chưa tự cấp quyền release.",
+      "activation": "Khi Evaluation gate xác nhận đạt đầy đủ tiêu chí trong phạm vi eval."
+    },
+    "fail": {
+      "input": "Assertion bắt buộc bị vi phạm và evidence đủ để xác định lỗi.",
+      "output": "Eval fail, failure reason và case cần phân tích.",
+      "activation": "Khi evidence chứng minh bản sửa chưa đạt.\nQuay lại root cause nếu còn budget."
+    },
+    "evalincomplete": {
+      "input": "Trial chưa kết thúc hoặc trace/evidence không đủ tin cậy.",
+      "output": "Eval incomplete kèm phần thiếu và stop reason.",
+      "activation": "Khi chưa thể chấm.\nThu thêm evidence hoặc rerun chỉ khi được phép và còn budget."
     }
   }
 }

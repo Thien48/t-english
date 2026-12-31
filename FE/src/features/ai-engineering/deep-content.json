@@ -454,16 +454,20 @@
     },
     {
       "code": "A08",
-      "concept": "Observability giúp biết vì sao agent sai hoặc chậm: trace theo run, span cho model/tool/eval, context version, token, latency và stop reason. Log nội dung chọn lọc để bảo vệ dữ liệu.",
+      "concept": "Observability giúp biết vì sao agent sai hoặc chậm: trace theo run, span cho model/tool/eval, context version, token, latency và stop reason. Log nội dung chọn lọc để bảo vệ dữ liệu.\nTrace store ghi dữ liệu quan sát. Controller chỉ chuyển observation phù hợp cho model. Debugger và evaluator có thể truy hồi trace đã redact qua ID.\nRuntime final gate quyết định trạng thái run, còn evaluation gate quyết định kết quả kiểm bản sửa dựa trên rubric và outcome.",
       "steps": [
         "Tạo trace ID cho request, span model và tool có parent/child rõ.",
-        "Ghi model ID, prompt/skill hash, args đã redact, result category, duration và retry.",
-        "Khi lỗi, xem timeline và so với expected trace.\nTìm bước đầu tiên sai thay vì chỉ nhìn đầu ra.",
-        "Dùng metric p95 latency, error rate và budget exhaustion để phát hiện drift, chạy regression."
+        "Ghi model ID, prompt/skill hash, arguments đã redact, result category, duration, retry và outcome.",
+        "Khi lỗi, xem timeline và so với expected trace.\nTìm bước đầu tiên sai thay vì chỉ nhìn đầu ra. Phân biệt prompt/model, adapter/tool, dữ liệu và harness.",
+        "Đóng băng fixture, expected outcome, baseline trace ID và cấu hình cần so sánh. Tái hiện lỗi an toàn trước khi sửa.",
+        "Sửa đúng tầng, ghi phiên bản bản sửa, chạy lại cùng fixture trong sandbox. Thu trace ID mới và outcome thực tế. Với LLM không xác định, chạy nhiều trial nếu cần.",
+        "Evaluator lấy baseline từ trace store theo ID, so với trace mới và kiểm actual outcome. Không yêu cầu trajectory trùng khớp tuyệt đối nếu hành vi khác vẫn hợp lệ.",
+        "Evaluation gate của harness đánh Pass khi tất cả tiêu chí bắt buộc đạt, Fail khi có bằng chứng vi phạm, Incomplete khi chưa đủ evidence để chấm. Fail quay lại khoanh lỗi, Incomplete chỉ replay an toàn khi còn budget và quyền.",
+        "Dùng metric p95 latency, error rate, cost và budget exhaustion để phát hiện drift. Chạy regression và holdout riêng trước khi quyết định rollout."
       ],
-      "input": "Trace R42: model 800ms → search 60ms → model 900ms → validate FAIL.",
-      "output": "Schema FAIL tại validator, kiểm format prompt/provider; không đổ lỗi database.",
-      "check": "Không log API key, full essay hay raw authorization header. Dùng IDs và fingerprint khi đủ."
+      "input": "Fixture F42 (giả lập): task tra lỗi HTTP 500. Trace cũ R42: search_logs({\"query\":42}) → invalid_argument, tool chưa chạy, outcome incomplete. Expected query kiểu string, log evidence phù hợp, kết quả được kiểm chứng.",
+      "output": "Sau sửa, trial R43 với cùng F42: search_logs({\"query\":\"HTTP 500\"}) → tool result L01, validator pass, outcome completed. Evaluation Pass chỉ khi các assertion về quyền, schema, evidence và outcome đều đạt.",
+      "check": "Không log API key, full essay hay raw authorization header. Dùng IDs và fingerprint khi đủ. Không thay expected để pass.\nGhi trace ID cũ/mới và kết quả regression.\nKiểm các case cũ trên holdout độc lập trước phát hành."
     }
   ],
   "G5": [

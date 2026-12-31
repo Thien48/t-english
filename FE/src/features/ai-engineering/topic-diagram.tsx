@@ -4,6 +4,8 @@ import { withNodeContracts } from "./node-contracts";
 import { DiagramViewer } from "./diagram-viewer";
 import { DiagramStopNotes } from "./concept-glossary";
 import agentDiagrams from "./agent-topic-diagrams.json";
+import regressionDiagram from "./a08-regression-diagram.json";
+import { TraceDiagrams } from "./trace-diagrams";
 import topicArchify from "./topic-archify-diagrams.json";
 import hotspotData from "./diagram-hotspots.json";
 import type { DiagramNode } from "./diagram-node-overlay";
@@ -79,7 +81,10 @@ export function TopicDiagram({ data, moduleId, topic, integrated = false }: { da
       <h4 id="topic-diagram-title">{data.title}</h4>
       <TechnicalParagraphs text={data.caption} {...textProps}/>
     </figcaption>
-    <div className={styles.archifyCanvas}><DiagramViewer id={archify.assetId} diagram={archify} topic nodes={withNodeContracts(archify.assetId,hotspots[archify.assetId])} /></div>
+    {data.code==="A08"?<TraceDiagrams
+      run={{id:archify.assetId,...archify,nodes:withNodeContracts(archify.assetId,hotspots[archify.assetId])}}
+      regression={{id:"A08-regression",...regressionDiagram,nodes:withNodeContracts("A08-regression",hotspots["A08-regression"])}}/>
+      :<div className={styles.archifyCanvas}><DiagramViewer id={archify.assetId} diagram={archify} topic nodes={withNodeContracts(archify.assetId,hotspots[archify.assetId])} /></div>}
     <details className={styles.readingFlow}>
       <summary>Đọc luồng vận hành bằng văn bản</summary>
       <ol aria-label="Luồng vận hành của chủ đề">
@@ -90,6 +95,7 @@ export function TopicDiagram({ data, moduleId, topic, integrated = false }: { da
     {moduleId === "G3" && topic === 4 && <div className={styles.branch} data-mcp-compatibility-note><div className={styles.branchIcon}><CircleAlert size={20} aria-hidden /></div><div><strong>Deprecated · không áp dụng mới</strong><p><TechnicalText text="Roots, Sampling và Logging là ghi chú tương thích phiên bản, không phải bước trong luồng MRTR. Chúng chưa bị removed ở MCP 2026-07-28." {...textProps}/></p><ul>{data.stages[4].nodes.map(node=><li key={node.title}><strong>{node.title}:</strong><TechnicalParagraphs text={node.detail} {...textProps}/></li>)}</ul></div></div>}
     {(data.code === "A01" || data.code === "H01") && <DiagramStopNotes harness={data.code === "H01"} />}
     <div className={styles.branch}><div className={styles.branchIcon}>{isLoop ? <RotateCcw size={20} aria-hidden="true"/> : <CircleAlert size={20} aria-hidden="true"/>}</div><div><strong>{isLoop ? "Vòng lặp / điều kiện dừng" : "Nhánh lỗi hoặc điều kiện quan trọng"}</strong><TechnicalParagraphs text={data.branch} {...textProps}/></div></div>
+    {data.code==="A08" && <div className={styles.source}><a href="https://openai.github.io/openai-agents-python/tracing/" target="_blank" rel="noreferrer">OpenAI · Tracing <ExternalLink size={14} aria-hidden /></a><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noreferrer">Anthropic · Agent evals <ExternalLink size={14} aria-hidden /></a><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noreferrer">OpenAI · Evaluation best practices <ExternalLink size={14} aria-hidden /></a></div>}
     {internal && <p className={styles.source}><a href="https://huggingface.co/learn/llm-course/chapter1/5" target="_blank" rel="noreferrer">Hugging Face · Decoder-only Transformer <ExternalLink size={14} aria-hidden="true" /></a></p>}
     {compaction && <div className={styles.source}><a href="https://developers.openai.com/api/docs/guides/compaction" target="_blank" rel="noreferrer">OpenAI · Compaction <ExternalLink size={14} aria-hidden="true" /></a><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noreferrer">Anthropic · Context engineering <ExternalLink size={14} aria-hidden="true" /></a></div>}
   </figure>;

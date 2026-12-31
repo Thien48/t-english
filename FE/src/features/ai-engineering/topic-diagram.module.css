@@ -74,3 +74,12 @@
 /* A lightweight view of the same source diagram, next to the theory steps. */
 .theoryDiagram { display:grid; gap:var(--space-3); min-width:0; margin:0; padding:var(--space-3); border:1px solid var(--line); border-radius:var(--radius-control); background:var(--detail); align-self:start; }
 .theoryDiagram .heading strong { color:var(--text); font-weight:var(--weight-strong); line-height:1.45; text-wrap:balance; }
+
+/* Two related phases, not a second long chart stacked below the first. */
+.traceDiagrams { display:grid; min-width:0; gap:var(--space-3); }
+.traceTabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.traceTabs button { min-height:44px; padding:8px 10px; border:1px solid var(--line); border-radius:var(--radius-control); background:var(--surface); color:var(--text); font:inherit; font-weight:var(--weight-strong); font-size:var(--text-secondary); cursor:pointer; text-align:center; line-height:1.4; }
+.traceTabs button[aria-pressed="true"] { color:var(--on-action); background:var(--action); border-color:var(--action); }
+.traceTabs button:hover:not([aria-pressed="true"]) { border-color:var(--accent); background:var(--soft); }
+.traceTabs button:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+.traceConnection { margin:0; color:var(--muted); font-size:var(--text-secondary); line-height:1.6; }

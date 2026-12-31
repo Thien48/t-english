@@ -43,8 +43,8 @@
   },
   "A08": {
     "title": "Trace để tìm lỗi ở đúng tầng",
-    "alt": "Run trace liên kết model, executor, observation, final gate. Ghi trace đã redact; khoanh vùng prompt/model, tool/data, runtime; dựng regression trước và sau sửa. Gate chưa đủ evidence trả incomplete, trace không phải chain-of-thought.",
-    "width": 868,
-    "height": 668
+    "alt": "Run ID liên kết Model decide, Executor, Observation và Run final gate. Runtime ghi span và outcome vào Original trace đã redact. Run incomplete ghi stop reason. Trace ID là đầu vào của vòng regression tiếp theo.",
+    "width": 1072,
+    "height": 494
   }
 }

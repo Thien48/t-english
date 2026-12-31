@@ -29,6 +29,7 @@ import { StopPolicyLesson } from "./stop-policy-lesson";
 import { BankExamples } from "./bank-examples";
 import { ProductionLab, hasProductionLab, claudePracticePath } from "./production-labs";
 import { guideHref } from "./routes";
+import { ModuleMenu } from "./module-menu";
 export { guideHref } from "./routes";
 import styles from "./guide.module.css";
 
@@ -38,6 +39,7 @@ export type GuideSearch = { module?: string | string[]; topic?: string | string[
 
 const sections = content.sections;
 const total = sections.reduce((sum, section) => sum + section.cards.length, 0);
+const modules = sections.map(section=>({id:section.n,title:section.title,count:section.cards.length,group:section.group}));
 
 // Keep long explanations readable on narrow screens without removing any sentences.
 function ReadingParagraphs(props: { text: string; moduleId?: string; topic?: number; attentionNote?: string }) {
@@ -57,7 +59,9 @@ export function resolveGuide(search: GuideSearch) {
 export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
   const selected = resolveGuide(search);
   if (selected === undefined) notFound();
-  if (!selected) return <section className={styles.guide} lang="vi">
+  if (!selected) return <section className={styles.moduleLayout} lang="vi">
+    <ModuleMenu key="catalog" modules={modules} />
+    <div className={styles.guide}>
     <header className={styles.hero} id="lesson-top">
       <p className={styles.tag}>AIM L2c → L3a</p>
       <h1>Cẩm nang AI Engineering</h1>
@@ -65,15 +69,11 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
       <div className={styles.stats}><span>{sections.length} module</span><span>{total} chủ đề</span><span>{content.refs.length} nguồn đọc sâu</span><span>{total} sơ đồ chủ đề Archify</span><span>{total} best practices</span></div>
     </header>
     <Link className={styles.practiceEntry} href={claudePracticePath}><div><strong>Claude Certification · Thực chiến</strong><p>Lộ trình ôn riêng · 5 hướng năng lực · Bài mô phỏng và Python lab</p></div><ArrowRight size={22} aria-hidden="true"/></Link>
-    <h2>Mục lục</h2>
-    <div className={styles.catalog}>
-      {sections.map(section => <Link className={styles.moduleLink} href={guideHref(section.n)} key={section.n}>
-        <span className={styles.number}>{section.n}</span><span className={styles.moduleName}><strong>{section.title}</strong><span>{section.cards.length} chủ đề · {section.group}</span></span><ArrowRight size={20} aria-hidden />
-      </Link>)}
-    </div>
+    <AppCard className={styles.panel}><h2>Bắt đầu học</h2><p>Chọn module trong mục lục để mở bài. Bạn có thể chuyển module ngay trong lúc đọc mà không cần quay lại trang tổng quan.</p><Link className={styles.textLink} href={guideHref("00")}>Bắt đầu từ LLM Foundation <ArrowRight size={18} aria-hidden /></Link></AppCard>
     <AppCard className={styles.panel}><h2>Phương pháp học</h2><ReadingParagraphs text={"Đọc tình huống và phần giải thích trước.\nỞ phần Hỏi sâu, tự giải thích vì sao và thử xử lý tình huống lỗi.\nĐối chiếu hướng giải. Mở gợi ý nếu bí."}/><p>Khi đã hiểu, mở phần kỹ thuật chuyên sâu và nguồn gốc để đọc thuật ngữ, tự làm thử và kiểm tra kết quả. Không cần học thuộc tất cả trong một lượt.</p><a href="#ai-sources" className={styles.textLink}>Xem toàn bộ nguồn tham khảo ↓</a></AppCard>
     <AnthropicAudit />
     <details className={styles.panel} id="ai-sources"><summary>Thư viện {content.refs.length} nguồn chính thức và chuyên sâu</summary><ul className={styles.sources}>{content.refs.map(([id, title, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {title} <ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
+    </div>
   </section>;
 
   const { section, index, topic } = selected;
@@ -205,7 +205,9 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
     <details className={styles.panel} id="ai-module-sources"><summary>Nguồn tham khảo ({sources.length})</summary><ul className={styles.sources}>{sources.map(([id, label, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {label}<ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
       </>) }
   ];
-  return <section className={styles.guide} lang="vi">
+  return <section className={styles.moduleLayout} lang="vi">
+    <ModuleMenu key={section.n+":"+topic} modules={modules} currentModule={section.n} currentTopic={topic} />
+    <div className={styles.guide}>
     <nav className={styles.breadcrumb} aria-label="Điều hướng cẩm nang"><Link href={guideHref()}><ArrowLeft size={18} aria-hidden /> Mục lục</Link><span>Module {index + 1}/{sections.length}</span></nav>
     <header className={styles.hero} id="lesson-top">
       <p className={styles.tag}>{section.n} · {section.group}</p><h1>{section.title}</h1><ReadingParagraphs {...termContext} text={moduleIntros[moduleId]} />
@@ -218,5 +220,6 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         previousLesson={{href:previous + "#lesson-top",label:topic === 1 && index === 0 ? "Về mục lục" : "Bài trước"}}
         nextLesson={{href:next + "#lesson-top",label:topic === section.cards.length && index === sections.length - 1 ? "Về mục lục" : "Bài tiếp theo"}} />
     </article>
+    </div>
   </section>;
 }

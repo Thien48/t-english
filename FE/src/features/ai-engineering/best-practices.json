@@ -689,13 +689,15 @@
       "module": "G4",
       "topic": 8,
       "title": "Trace đủ debug nhưng không chép bí mật",
-      "action": "Gắn trace ID xuyên run, span từng model/tool/gate.\nLưu duration, model/version, token/cost, outcome/error class và evidence IDs. Redact PII/secret trước export, có retention/access policy.",
+      "action": "Gắn trace ID xuyên run, span từng model/tool/gate.\nLưu duration, model/version, token/cost, outcome/error class và evidence IDs. Redact PII/secret trước export, có retention/access policy.\nLưu baseline trace ID và fixture với rubric cố định. Rerun bản sửa trong sandbox, đánh giá outcome thật và trace mới trước khi chấm.",
       "why": "Trace phân biệt thời gian model, tool và chờ approval.\nContent raw không cần thiết cho đa số phân tích và có thể lộ dữ liệu.",
       "example": "Incident debit sai nhưng tracing chỉ có HTTP 500, hoặc log đầy đủ payment token khiến sự cố bảo mật thứ hai.",
-      "check": "Fixture timeout tool, high latency model, denied gate.\nassert phân biệt được lỗi, trace correlation đúng và scanner không tìm raw key/PII đã cấm.",
+      "check": "Fixture timeout tool, high latency model, denied gate.\nassert phân biệt được lỗi, trace correlation đúng và scanner không tìm raw key/PII đã cấm.\nKiểm case invalid_argument trước/sau cùng fixture. Chỉ pass khi các assertion bắt buộc đạt, ghi Fail/Incomplete rõ ràng khi không đủ tiêu chí hoặc dữ liệu.",
       "refs": [
         "TRACING",
-        "SRE_MON"
+        "SRE_MON",
+        "AGENT_EVAL",
+        "EVAL"
       ],
       "code": "A08"
     },
