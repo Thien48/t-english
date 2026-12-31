@@ -416,7 +416,7 @@
       "n": "G4",
       "group": "RUNTIME PATTERN",
       "title": "Agent",
-      "desc": "Agent là vòng lặp lựa chọn hành động động. Không phải mọi lời gọi LLM đều là agent.",
+      "desc": "Agent là hệ thống sử dụng LLM để quyết định bước tiếp theo dựa trên mục tiêu, trạng thái hiện tại và kết quả quan sát. Quá trình này có thể lặp lại cho đến khi đạt mục tiêu hoặc gặp điều kiện dừng.\nKhông phải mọi lời gọi LLM đều tạo thành một Agent.",
       "flow": [
         "Goal + state",
         "Model chọn bước",

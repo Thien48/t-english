@@ -443,7 +443,7 @@
       "Sau khi đủ điều kiện hoàn thành, dùng DB transaction cập nhật trạng thái bài học (ready) và checkpoint workflow ngày 12 (completed), có thể ở hai bảng khác nhau. Nếu lỗi, rollback toàn bộ thay đổi trong phạm vi transaction đó.",
       "Chỉ khi transaction đã commit và xác minh mọi điều kiện hoàn thành ngày 12, mới chuyển sang ngày 13."
     ],
-    "check": "Crash trước khi ghi: sau restart, tạo bài ngày 12 đúng một lần.\nCrash sau khi ghi nhưng trước completed: dùng lại bài hợp lệ. Nếu metadata hoặc tác vụ phụ còn thiếu, xử lý phần thiếu trước khi đổi trạng thái.\nCrash sau completed: xác minh trạng thái hoàn tất rồi tiếp tục ngày 13.\nHai worker cùng đọc chưa có bài rồi insert đồng thời: chỉ một bản ghi (planId, day) tồn tại. Worker thua đọc lại và kiểm tra kết quả.\nKhông được chuyển ngày 13 khi bất kỳ điều kiện bắt buộc của ngày 12 chưa đạt.",
+    "check": "Crash trước khi ghi: sau restart, tạo bài ngày 12 đúng một lần.\nCrash sau khi ghi nhưng trước completed: dùng lại bài hợp lệ. Nếu metadata hoặc tác vụ phụ còn thiếu, xử lý phần thiếu trước khi đổi trạng thái.\nCrash sau completed: xác minh trạng thái hoàn tất rồi tiếp tục ngày 13.\nHai worker cùng đọc chưa có bài rồi insert đồng thời: chỉ một bản ghi (planId, day) tồn tại. Worker gặp xung đột khi INSERT đọc lại bản ghi đã được worker khác lưu thành công (commit) và kiểm tra nội dung có hợp lệ không.\nKhông được chuyển ngày 13 khi bất kỳ điều kiện bắt buộc của ngày 12 chưa đạt.",
     "advanced": "Unique constraint chỉ ngăn bản ghi trùng, không ngăn hai worker cùng tạo nội dung hoặc gọi dịch vụ ngoài. Dùng cơ chế sở hữu tác vụ (lease hoặc khóa phù hợp) và cập nhật trạng thái có điều kiện để ngăn worker cũ/đua nhau chuyển bước.\nKhi gọi dịch vụ ngoài DB như gửi email, transaction DB không bao trùm dịch vụ đó. Outbox là bảng lưu ý định gửi cùng transaction với dữ liệu nghiệp vụ. Worker đọc ý định đã commit để gửi.\nDùng idempotency key nếu dịch vụ hỗ trợ và đối chiếu kết quả trước khi hoàn tất. Outbox không tự bảo đảm gửi đúng một lần. Nếu không xác minh được kết quả ở dịch vụ ngoài, chuyển sang đối soát thay vì retry mù.\nVí dụ PostgreSQL: dùng INSERT ... ON CONFLICT DO NOTHING rồi đọc lại bản ghi đã commit bằng câu lệnh mới ở Read Committed. Nếu dùng insert thường và gặp lỗi unique, phải rollback transaction hoặc savepoint phù hợp trước khi đọc lại. Ở mức isolation khác, có thể cần retry toàn transaction.",
     "code": "A02",
     "hint": "Sau khi server restart, trạng thái đang xử lý không cho biết dữ liệu đã ghi thành công hay chưa. Hãy tìm bằng chứng trong DB trước.",
@@ -470,8 +470,8 @@
       }
     ],
     "transfer": {
-      "question": "Giả sử hai worker cùng khôi phục workflow ngày 12. Cả hai đọc checkpoint thấy processing, rồi cùng kiểm tra DB và chưa có bài ngày 12. Làm sao chỉ tạo một bản ghi? Nếu worker thắng đã lưu bài nhưng metadata bắt buộc chưa có, worker còn lại được đánh dấu completed không?",
-      "answer": "Dùng unique constraint trên cặp khóa (planId, day), hai cột NOT NULL, và insert có xử lý xung đột. Worker thua đọc lại bản ghi đã commit và kiểm tính hợp lệ. Không được đánh dấu completed nếu metadata hoặc tác vụ phụ bắt buộc chưa xong. Khóa unique chỉ bảo đảm một bản ghi, cần kiểm quyền sở hữu và chuyển trạng thái có điều kiện để tránh cả hai cùng chạy bước sau."
+      "question": "Giả sử hai worker cùng khôi phục workflow ngày 12. Cả hai đọc checkpoint thấy processing, rồi cùng kiểm tra DB và chưa có bài ngày 12. Làm sao chỉ tạo một bản ghi? Nếu bài đã được một worker lưu thành công nhưng metadata bắt buộc chưa có, worker còn lại được đánh dấu completed không?",
+      "answer": "Dùng unique constraint trên cặp khóa (planId, day), hai cột NOT NULL, và insert có xử lý xung đột. Worker gặp xung đột khi INSERT đọc lại bản ghi mà worker khác đã commit và kiểm tra tính hợp lệ. Không được đánh dấu completed nếu metadata hoặc tác vụ phụ bắt buộc chưa xong. Khóa unique chỉ bảo đảm một bản ghi, cần kiểm quyền sở hữu và chuyển trạng thái có điều kiện để tránh cả hai cùng chạy bước sau."
     }
   },
   "G4/3": {
@@ -693,7 +693,7 @@
     "hint": "Mỗi worker cap không đủ.\nCần cấp phát global atomic.",
     "transfer": {
       "question": "Job giới hạn 8 model calls. Đã gửi 7, bốn worker đồng thời thấy còn 1 slot. Làm sao chứng minh call thứ 9 không xảy ra?",
-      "answer": "Reserve một slot atomic dùng chung trước mọi dispatch, kể cả retry. Chỉ một worker thắng slot cuối. SDK retry phải được tính hoặc tắt. Test provider spy thấy đúng tối đa 8 calls và ba worker bị từ chối."
+      "answer": "Reserve một slot atomic dùng chung trước mọi dispatch, kể cả retry. Chỉ một worker được cấp slot cuối. SDK retry phải được tính hoặc tắt. Test provider spy thấy đúng tối đa 8 calls và ba worker bị từ chối."
     }
   },
   "G6/3": {
