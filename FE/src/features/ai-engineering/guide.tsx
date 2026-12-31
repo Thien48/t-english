@@ -214,11 +214,9 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
     <nav className={styles.pagination} aria-label="Chọn chủ đề">{section.cards.map((card, i) => <Link href={guideHref(section.n, i + 1)} key={i} aria-label={`Chủ đề ${i + 1}: ${card[1]}`} aria-current={i + 1 === topic ? "page" : undefined}>{i + 1}</Link>)}</nav>
     <article className={styles.reader} key={section.n + ":" + topic}>
       <header className={styles.topicHeader}><span className={styles.topicCode}>{code}</span><div><h2>{title}</h2><p>{beginner.plainTitle}</p></div></header>
-      <LessonSections parts={lessonParts} />
+      <LessonSections parts={lessonParts}
+        previousLesson={{href:previous + "#lesson-top",label:topic === 1 && index === 0 ? "Về mục lục" : "Bài trước"}}
+        nextLesson={{href:next + "#lesson-top",label:topic === section.cards.length && index === sections.length - 1 ? "Về mục lục" : "Bài tiếp theo"}} />
     </article>
-    <nav aria-label="Bài trước và bài tiếp theo" className={styles.pager}>
-      <Link href={previous + "#lesson-top"}><ArrowLeft size={18} aria-hidden />{topic === 1 && index === 0 ? "Về mục lục" : "Bài trước"}</Link>
-      <Link href={next + "#lesson-top"}>{topic === section.cards.length && index === sections.length - 1 ? "Về mục lục" : "Bài tiếp theo"}<ArrowRight size={18} aria-hidden /></Link>
-    </nav>
   </section>;
 }

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, List } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Check, List, ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./guide.module.css";
-import { groupLessonParts, lessonPartPurposes, expandReadingPages, canonicalReadingPage, type ReadingPage } from "./lesson-navigation";
+import { groupLessonParts, lessonPartPurposes, expandReadingPages, canonicalReadingPage, pageNeighborsInSection, type ReadingPage } from "./lesson-navigation";
 
 export type LessonPart = { id: string; label: string; body: ReactNode; pages?:readonly ReadingPage[] };
 const changeEvent = "ai-lesson-section-change";
@@ -32,7 +33,8 @@ export function LessonReadingPages({pages}:{pages:readonly (ReadingPage & {body:
   </div>;
 }
 
-export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) {
+type LessonLink = {href:string;label:string};
+export function LessonSections({ parts: sourceParts, previousLesson, nextLesson }: { parts: LessonPart[]; previousLesson:LessonLink; nextLesson:LessonLink }) {
   const groups=groupLessonParts(sourceParts);
   const parts=groups.flatMap(group=>group.parts);
   const pages=expandReadingPages(parts);
@@ -41,6 +43,8 @@ export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) 
   const selectedPage=pages[pageIndex];
   const index=parts.findIndex(part=>part.id===selectedPage.partId);
   const selected=parts[index];
+  const {previous:previousPage,next:nextPage}=pageNeighborsInSection(pages,selectedPage);
+  const menu=useRef<HTMLElement>(null);
   const pageContent = useRef<HTMLDivElement>(null);
 
   // A bookmark opens the actual reading surface rather than the long section menu.
@@ -85,8 +89,23 @@ export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) 
     });
   }
 
-  return <div className={styles.lessonSections} data-lesson-sections>
-    <nav className={styles.sectionMenu} id="lesson-section-menu" aria-label="Trong bài học">
+  return <div className={styles.lessonSections} data-lesson-sections data-has-pages={selectedPage.total>1}>
+    <div className={styles.readingNavigation}>
+      <nav className={styles.topicControls} aria-label="Bài trước và bài tiếp theo">
+        <Link href={previousLesson.href} aria-label={previousLesson.label}><ChevronLeft size={18} aria-hidden/><span>{previousLesson.label}</span></Link>
+        <button type="button" aria-controls="lesson-section-menu" aria-label="Mục lục bài học" onClick={()=>{menu.current?.scrollIntoView({block:"start",behavior:"instant"});menu.current?.querySelector<HTMLAnchorElement>('a[aria-current="location"]')?.focus({preventScroll:true});}}><List size={17} aria-hidden/><span>Mục lục bài</span></button>
+        <Link href={nextLesson.href} aria-label={nextLesson.label}><span>{nextLesson.label}</span><ChevronRight size={18} aria-hidden/></Link>
+      </nav>
+      {selectedPage.total>1 && <nav className={styles.bookControls} aria-label="Lật trang trong mục">
+        {previousPage ? <a href={"#" + previousPage.id} aria-label="Trang trước" title={previousPage.label} onClick={event=>select(event,previousPage.id,true)}><ArrowLeft size={18} aria-hidden/><span className={styles.pageArrowLabel}>Trang trước</span></a> : <button type="button" disabled aria-label="Trang trước"><ArrowLeft size={18} aria-hidden/><span className={styles.pageArrowLabel}>Trang trước</span></button>}
+        <div className={styles.bookPosition} aria-live="polite">
+          <strong>{selectedPage.label}</strong>
+          <span>Trang {selectedPage.position}/{selectedPage.total} · {selected.label}</span>
+        </div>
+        {nextPage ? <a className={styles.bookNext} href={"#" + nextPage.id} aria-label="Trang tiếp theo" title={nextPage.label} onClick={event=>select(event,nextPage.id,true)}><span className={styles.pageArrowLabel}>Trang sau</span><ArrowRight size={18} aria-hidden/></a> : <button type="button" disabled aria-label="Trang tiếp theo"><span className={styles.pageArrowLabel}>Trang sau</span><ArrowRight size={18} aria-hidden/></button>}
+      </nav>}
+    </div>
+    <nav className={styles.sectionMenu} id="lesson-section-menu" ref={menu} aria-label="Trong bài học">
       <div className={styles.sectionMenuHeader}>
         <span><List size={18} aria-hidden /> <strong>Nội dung bài học</strong></span>
         <span className={styles.sectionCount} aria-live="polite">Phần {index + 1}/{parts.length}</span>
@@ -106,14 +125,6 @@ export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) 
       </div>
       <p className={styles.sectionPurpose} data-lesson-purpose aria-live="polite"><strong>{selected.label}:</strong> {lessonPartPurposes[selected.id] ?? "Đọc thêm kiến thức liên quan đến chủ đề."}</p>
       <div className={styles.sectionTrack} aria-hidden><span style={{transform: "scaleX(" + ((index + 1) / parts.length) + ")"}} /></div>
-    </nav>
-    <nav className={styles.bookControls} aria-label="Lật trang trong bài">
-      {pageIndex > 0 ? <a href={"#" + pages[pageIndex-1].id} aria-label="Trang trước" title={pages[pageIndex-1].label} onClick={event=>select(event,pages[pageIndex-1].id,true)}><ArrowLeft size={18} aria-hidden/><span className={styles.pageArrowLabel}>Trang trước</span></a> : <button type="button" disabled aria-label="Trang trước"><ArrowLeft size={18} aria-hidden/><span className={styles.pageArrowLabel}>Trang trước</span></button>}
-      <div className={styles.bookPosition} aria-live="polite">
-        <strong>{selectedPage.label}</strong>
-        <span>{selectedPage.total>1 ? `Trang ${selectedPage.position}/${selectedPage.total} của phần này · ` : ""}{pageIndex+1}/{pages.length} toàn bài</span>
-      </div>
-      {pageIndex < pages.length-1 ? <a className={styles.bookNext} href={"#" + pages[pageIndex+1].id} aria-label="Trang tiếp theo" title={pages[pageIndex+1].label} onClick={event=>select(event,pages[pageIndex+1].id,true)}><span className={styles.pageArrowLabel}>Trang sau</span><ArrowRight size={18} aria-hidden/></a> : <button type="button" disabled aria-label="Trang tiếp theo"><span className={styles.pageArrowLabel}>Trang sau</span><ArrowRight size={18} aria-hidden/></button>}
     </nav>
     <div className={styles.sectionViewport} onClick={followInternal} ref={pageContent} tabIndex={-1}>
       {parts.map(part => <div key={part.id} id={"lesson-panel-" + part.id}

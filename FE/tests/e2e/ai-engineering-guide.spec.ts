@@ -430,7 +430,7 @@ test("lesson menu shows one focused part, preserves deep links, keyboard, histor
   await expect(page.locator("#ai-theory")).toBeVisible();
   await expect(page.locator("#ai-scenario")).toBeHidden();
   await expect(visibleParts).toHaveCount(1);
-  const book=page.getByRole("navigation",{name:"Lật trang trong bài"});
+  const book=page.getByRole("navigation",{name:"Lật trang trong mục"});
   await book.getByRole("link",{name:"Trang tiếp theo"}).click();
   await expect(page).toHaveURL(/#ai-theory-example$/);
   await expect(active).toHaveText("Lý thuyết & vận hành");
@@ -438,7 +438,10 @@ test("lesson menu shows one focused part, preserves deep links, keyboard, histor
   await book.getByRole("link",{name:"Trang tiếp theo"}).click();
   await expect(page).toHaveURL(/#ai-theory-review$/);
   await expect(active).toHaveText("Lý thuyết & vận hành");
-  await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+  await expect(book.getByRole("button",{name:"Trang tiếp theo"})).toBeDisabled();
+  await expect(page.locator("#ai-example")).toBeHidden();
+  await page.getByRole("button",{name:"Mục lục bài học"}).click();
+  await openPart(page,"Ví dụ thực tế");
   await expect(active).toHaveText("Ví dụ thực tế");
   await expect(page.locator("#ai-example")).toBeVisible();
   await expect(page.locator("#ai-theory")).toBeHidden();
@@ -603,8 +606,8 @@ test("AI is a separate course with canonical URLs, old bookmarks, and no languag
   await page.screenshot({ path: info.outputPath("ai-independent-catalog.png"), fullPage: true });
   await page.goto("/guest/ai-engineering?module=00&topic=1#ai-theory");
   await expect(page).toHaveURL(/\/ai-engineering\?module=00&topic=1#ai-theory$/);
-  await page.getByRole("navigation",{name:"Lật trang trong bài"}).getByRole("link",{name:"Trang tiếp theo"}).click();
-  await page.getByRole("navigation",{name:"Lật trang trong bài"}).getByRole("link",{name:"Trang tiếp theo"}).click();
+  await page.getByRole("navigation",{name:"Lật trang trong mục"}).getByRole("link",{name:"Trang tiếp theo"}).click();
+  await page.getByRole("navigation",{name:"Lật trang trong mục"}).getByRole("link",{name:"Trang tiếp theo"}).click();
   await page.locator('#ai-theory [data-theory-part="terms"] > summary').click();
   await expect(page.getByRole("button", { name: "Attention (cơ chế chú ý)" })).toBeVisible();
   const header = page.locator("[data-ai-engineering-shell] header");
@@ -970,14 +973,16 @@ test("all theory lessons connect concepts to mechanisms, examples and misconcept
       await expect(practical.locator("[data-case-part=processing] li")).toHaveCount(3);
       for(const part of ["nature","mechanism"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
       for(const part of ["example","misconceptions","terms"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeHidden();
-      const book=page.getByRole("navigation",{name:"Lật trang trong bài"});
+      const book=page.getByRole("navigation",{name:"Lật trang trong mục"});
       await expect(panel.locator("[data-reading-page]:visible")).toHaveCount(1);
+      await expect(book.getByRole("button",{name:"Trang trước"})).toBeDisabled();
       await book.getByRole("link",{name:"Trang tiếp theo"}).click();
       await expect(panel.locator('[data-reading-page="ai-theory-example"]')).toBeVisible();
       for(const part of ["example","misconceptions"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
       await expect(panel.locator('[data-theory-part="mechanism"]')).toBeHidden();
       await book.getByRole("link",{name:"Trang tiếp theo"}).click();
       await expect(panel.locator('[data-reading-page="ai-theory-review"]')).toBeVisible();
+      await expect(book.getByRole("button",{name:"Trang tiếp theo"})).toBeDisabled();
       await expect(panel.locator('[data-theory-part="example"]')).toBeHidden();
       const terms=panel.locator('[data-theory-part="terms"]');
       await expect(terms).not.toHaveAttribute("open","");
@@ -1069,7 +1074,7 @@ test("theory integrates the same interactive Archify diagram and practical workf
   await expect(diagram.getByRole("img")).toHaveAttribute("src","/ai-engineering/diagrams/A01-dark.svg");
   await page.screenshot({path:info.outputPath("theory-visual-dark.png")});
   await page.locator("html").evaluate(el=>el.classList.remove("dark"));
-  await page.getByRole("navigation",{name:"Lật trang trong bài"}).getByRole("link",{name:"Trang tiếp theo"}).click();
+  await page.getByRole("navigation",{name:"Lật trang trong mục"}).getByRole("link",{name:"Trang tiếp theo"}).click();
   const casePreview=theory.locator("[data-theory-case-preview]");
   await expect(casePreview).not.toHaveAttribute("open","");
   await casePreview.getByText("Theo dõi cách xử lý qua ví dụ thực tế",{exact:true}).click();
@@ -1081,7 +1086,7 @@ test("theory integrates the same interactive Archify diagram and practical workf
   expect(previewSteps).toEqual(fullSteps);
   await page.goBack();
   await expect(theory).toBeVisible();
-  await page.getByRole("navigation",{name:"Lật trang trong bài"}).getByRole("link",{name:"Trang trước"}).click();
+  await page.getByRole("navigation",{name:"Lật trang trong mục"}).getByRole("link",{name:"Trang trước"}).click();
   await theory.getByText("Đọc thêm: Luồng kỹ thuật từng bước",{exact:true}).click();
   await expect(theory.locator("#ai-steps > ol")).toBeVisible();
   await expect(page).toHaveURL(/#ai-theory$/);
@@ -1094,7 +1099,7 @@ test("theory integrates the same interactive Archify diagram and practical workf
 test("book controls stay reachable, change pages independently of lesson, and reveal node contracts", async ({ page }, info) => {
   await page.goto("/ai-engineering?module=G4&topic=1#ai-steps");
   const menu = page.getByRole("navigation", {name:"Trong bài học"});
-  const book = page.getByRole("navigation",{name:"Lật trang trong bài"});
+  const book = page.getByRole("navigation",{name:"Lật trang trong mục"});
   await expect(menu.getByRole("link",{name:"Lý thuyết & vận hành",exact:true})).toHaveAttribute("aria-current","location");
   await expect(menu.getByRole("link",{name:"Vận hành",exact:true})).toHaveCount(0);
   await expect(page.locator('[data-theory-diagram="G4/1"]')).toBeVisible();
@@ -1126,13 +1131,16 @@ test("book controls stay reachable, change pages independently of lesson, and re
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({path:info.outputPath("book-reader.png")});
   await expect(book.getByRole("link",{name:"Bài tiếp theo"})).toHaveCount(0);
-  await page.getByRole("navigation",{name:"Bài trước và bài tiếp theo"}).getByRole("link",{name:"Bài tiếp theo"}).click();
+  const lessonNav=page.getByRole("navigation",{name:"Bài trước và bài tiếp theo"});
+  await expect(lessonNav.getByRole("link",{name:"Bài tiếp theo"})).toBeInViewport();
+  await expect(lessonNav.getByRole("link",{name:"Bài trước"})).toBeInViewport();
+  await lessonNav.getByRole("link",{name:"Bài tiếp theo"}).click();
   await expect(page).toHaveURL(/module=G4&topic=2#lesson-top$/);
 });
 
 test("Planning and durable state reads as three small pages inside one section", async ({page},info)=>{
   await page.goto("/ai-engineering?module=G4&topic=2#ai-theory");
-  const book=page.getByRole("navigation",{name:"Lật trang trong bài"});
+  const book=page.getByRole("navigation",{name:"Lật trang trong mục"});
   const menu=page.getByRole("navigation",{name:"Trong bài học"});
   const panel=page.locator('[data-theory-lesson="G4/2"]');
   await expect(book).toContainText("Trang 1/3");
@@ -1140,7 +1148,8 @@ test("Planning and durable state reads as three small pages inside one section",
   await expect(panel.locator('[data-theory-part="mechanism"]')).toBeVisible();
   await expect(panel.locator('[data-theory-part="example"]')).toBeHidden();
   await expect(panel.locator('[data-theory-part="terms"]')).toBeHidden();
-  await expect(book.getByRole("link")).toHaveCount(2);
+  await expect(book.getByRole("link")).toHaveCount(1);
+  await expect(book.getByRole("button",{name:"Trang trước"})).toBeDisabled();
   await page.screenshot({path:info.outputPath("planning-page-1.png")});
   await book.getByRole("link",{name:"Trang tiếp theo"}).click();
   await expect(page).toHaveURL(/module=G4&topic=2#ai-theory-example$/);
@@ -1154,6 +1163,8 @@ test("Planning and durable state reads as three small pages inside one section",
   await book.getByRole("link",{name:"Trang tiếp theo"}).click();
   await expect(page).toHaveURL(/module=G4&topic=2#ai-theory-review$/);
   await expect(book).toContainText("Trang 3/3");
+  await expect(book.getByRole("button",{name:"Trang tiếp theo"})).toBeDisabled();
+  await expect(page.locator("#ai-example")).toBeHidden();
   await expect(panel.locator('[data-theory-part="terms"]')).toBeVisible();
   await expect(panel.locator('[data-theory-part="example"]')).toBeHidden();
   await panel.getByText("Tra cứu thuật ngữ chi tiết",{exact:true}).click();
@@ -1165,4 +1176,30 @@ test("Planning and durable state reads as three small pages inside one section",
   await expect(book).toContainText("Trang 2/3");
   await expect(panel.locator("[data-reading-page]:visible")).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+
+test("page bounds never cross menu sections and lesson navigation is always visible",async({page},info)=>{
+  await page.goto("/ai-engineering?module=G4&topic=2#ai-theory");
+  const book=page.getByRole("navigation",{name:"Lật trang trong mục"});
+  const topics=page.getByRole("navigation",{name:"Bài trước và bài tiếp theo"});
+  const menu=page.getByRole("navigation",{name:"Trong bài học"});
+  await expect(book.getByRole("button",{name:"Trang trước"})).toBeDisabled();
+  await page.locator('[data-theory-diagram="G4/2"]').scrollIntoViewIfNeeded();
+  await expect(topics).toBeInViewport();
+  await expect(book).toBeInViewport();
+  await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+  await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+  await expect(book.getByRole("button",{name:"Trang tiếp theo"})).toBeDisabled();
+  await expect(page).toHaveURL(/module=G4&topic=2#ai-theory-review$/);
+  await expect(menu.getByRole("link",{name:"Lý thuyết & vận hành",exact:true})).toHaveAttribute("aria-current","location");
+  await page.screenshot({path:info.outputPath("last-page-bounded.png")});
+  await topics.getByRole("button",{name:"Mục lục bài học"}).click();
+  await openPart(page,"Ví dụ thực tế");
+  await expect(book).toHaveCount(0);
+  await expect(page.locator("#ai-example")).toBeVisible();
+  await expect(topics.getByRole("link",{name:"Bài tiếp theo"})).toBeInViewport();
+  await topics.getByRole("link",{name:"Bài tiếp theo"}).click();
+  await expect(page).toHaveURL(/module=G4&topic=3#lesson-top$/);
+  await expect(page.locator("#ai-scenario")).toBeVisible();
 });

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import guide from "@/features/ai-engineering/content.json";
 import beginner from "@/features/ai-engineering/beginner-content.json";
 import lessons from "@/features/ai-engineering/theory-lessons.json";
-import {groupLessonParts,lessonGroupDefinitions,lessonPartPurposes,expandReadingPages,theoryReadingPages,canonicalReadingPage} from "@/features/ai-engineering/lesson-navigation";
+import {groupLessonParts,lessonGroupDefinitions,lessonPartPurposes,expandReadingPages,theoryReadingPages,canonicalReadingPage,pageNeighborsInSection} from "@/features/ai-engineering/lesson-navigation";
 const entries:Record<string,{code:string;nature:string;mechanism:string[];example:string;misconceptions:{mistake:string;correction:string}[]}>=lessons;
 
 describe("four-part theory",()=>{
@@ -73,5 +73,10 @@ describe("book reading pages",()=>{
     expect(pages.slice(1,4).map(p=>p.position)).toEqual([1,2,3]);
     expect(canonicalReadingPage("ai-steps")).toBe("ai-theory");
     expect(canonicalReadingPage("ai-theory-example")).toBe("ai-theory-example");
+    expect(pageNeighborsInSection(pages,pages[0])).toEqual({previous:undefined,next:undefined});
+    expect(pageNeighborsInSection(pages,pages[1])).toEqual({previous:undefined,next:pages[2]});
+    expect(pageNeighborsInSection(pages,pages[2])).toEqual({previous:pages[1],next:pages[3]});
+    expect(pageNeighborsInSection(pages,pages[3])).toEqual({previous:pages[2],next:undefined});
+    expect(pageNeighborsInSection(pages,pages[4])).toEqual({previous:undefined,next:undefined});
   });
 });

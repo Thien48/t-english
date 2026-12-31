@@ -53,3 +53,11 @@ export function expandReadingPages<T extends ReadingPage & {pages?:readonly Read
 export function canonicalReadingPage(hash:string) {
   return hash==="ai-steps"?"ai-theory":hash;
 }
+
+
+// Page controls must never navigate into an adjacent menu section.
+export function pageNeighborsInSection<T extends {id:string;partId:string}>(pages:readonly T[],current:T) {
+  const scoped=pages.filter(page=>page.partId===current.partId);
+  const position=scoped.findIndex(page=>page.id===current.id);
+  return {previous:position>0?scoped[position-1]:undefined,next:position>=0&&position<scoped.length-1?scoped[position+1]:undefined};
+}
