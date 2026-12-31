@@ -7,6 +7,8 @@ import deepContent from "./deep-content.json";
 import beginnerContent from "./beginner-content.json";
 import agentPracticeContent from "./agent-practice.json";
 import questionLadders from "./question-ladders.json";
+import deepQuizBank from "./deep-quiz-bank.json";
+import { DeepQuiz, type DeepQuizItem } from "./deep-quiz";
 import { WorkedChallenge } from "./worked-challenge";
 import moduleIntros from "./module-intros.json";
 import { ModuleDiagram } from "./module-diagram";
@@ -70,7 +72,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
     </header>
     <Link className={styles.practiceEntry} href={claudePracticePath}><div><strong>Claude Certification · Thực chiến</strong><p>Lộ trình ôn riêng · 5 hướng năng lực · Bài mô phỏng và Python lab</p></div><ArrowRight size={22} aria-hidden="true"/></Link>
     <AppCard className={styles.panel}><h2>Bắt đầu học</h2><p>Chọn module trong mục lục để mở bài. Bạn có thể chuyển module ngay trong lúc đọc mà không cần quay lại trang tổng quan.</p><Link className={styles.textLink} href={guideHref("00")}>Bắt đầu từ LLM Foundation <ArrowRight size={18} aria-hidden /></Link></AppCard>
-    <AppCard className={styles.panel}><h2>Phương pháp học</h2><ReadingParagraphs text={"Đọc tình huống và phần giải thích trước.\nỞ phần Hỏi sâu, tự giải thích vì sao và thử xử lý tình huống lỗi.\nĐối chiếu hướng giải. Mở gợi ý nếu bí."}/><p>Khi đã hiểu, mở phần kỹ thuật chuyên sâu và nguồn gốc để đọc thuật ngữ, tự làm thử và kiểm tra kết quả. Không cần học thuộc tất cả trong một lượt.</p><a href="#ai-sources" className={styles.textLink}>Xem toàn bộ nguồn tham khảo ↓</a></AppCard>
+    <AppCard className={styles.panel}><h2>Phương pháp học</h2><ReadingParagraphs text={"Đọc tình huống và phần giải thích trước.\nỞ phần Hỏi sâu, luyện 10 câu trắc nghiệm tình huống và kiểm tra lý do trả lời.\nĐối chiếu hướng giải. Mở gợi ý nếu bí."}/><p>Khi đã hiểu, mở phần kỹ thuật chuyên sâu và nguồn gốc để đọc thuật ngữ, tự làm thử và kiểm tra kết quả. Không cần học thuộc tất cả trong một lượt.</p><a href="#ai-sources" className={styles.textLink}>Xem toàn bộ nguồn tham khảo ↓</a></AppCard>
     <AnthropicAudit />
     <details className={styles.panel} id="ai-sources"><summary>Thư viện {content.refs.length} nguồn chính thức và chuyên sâu</summary><ul className={styles.sources}>{content.refs.map(([id, title, href]) => <li key={id}><a href={href} target="_blank" rel="noreferrer">[{id}] {title} <ExternalLink size={15} aria-hidden /></a></li>)}</ul></details>
     </div>
@@ -83,6 +85,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
   const detailed = deepContent[moduleId][topic - 1];
   const beginner = beginnerContent[moduleId][topic - 1];
   const ladder = questionLadders[moduleId][topic - 1];
+  const questions = (deepQuizBank as Record<string, DeepQuizItem[]>)[moduleId + "/" + topic] ?? [];
   const practice: AgentPractice | undefined = section.n === "G4" ? agentPracticeContent[code as keyof typeof agentPracticeContent] : undefined;
   const previous = topic > 1 ? guideHref(section.n, topic - 1) : index > 0 ? guideHref(sections[index - 1].n, sections[index - 1].cards.length) : guideHref();
   const next = topic < section.cards.length ? guideHref(section.n, topic + 1) : index + 1 < sections.length ? guideHref(sections[index + 1].n) : guideHref();
@@ -160,18 +163,17 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
       </section>) }] : []),
     { id: "ai-example", label: "Ví dụ thực tế", body: <PracticalExample moduleId={moduleId} topic={topic} hasLab={hasProductionLab(section.n,topic)} priorNote={["G1/2", "G4/3", "G8/1"].includes(`${moduleId}/${topic}`) ? priorExample : undefined} /> },
     { id: "ai-deep-dive", label: "Hỏi sâu", body: (<section id="ai-deep-dive" className={styles.deepDive}>
-        <p className={styles.kicker}>04+ · Học bằng cách đặt câu hỏi tiếp nối</p>
         <h3>Hỏi sâu để hiểu bản chất</h3>
-        <p className={styles.caseNote}>Tình huống doanh nghiệp giả lập, không giới hạn ở T-English. Câu thứ nhất tìm hiểu nguyên lý; câu thứ hai thử thách thiết kế và xử lý lỗi. Hãy tự suy nghĩ trước, rồi mở lời giải khi cần.</p>
-        <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><ReadingParagraphs {...termContext} text={ladder.scenario} /></div>
-        {ladder.questions.map((item, i) => <div className={styles.deepQuestion} key={item.question}>
-          <p className={styles.kicker}>{i === 0 ? "Câu 1 · Vì sao / cơ chế" : "Câu 2 · Nếu phát sinh lỗi / trade-off"}</p>
-          <div className={styles.questionPrompt}><span>Yêu cầu</span><h4><TechnicalText text={item.question} /></h4></div>
-          <details className={styles.studyDetails}>
-            <summary>{i === 0 ? "Tự suy nghĩ trước · Xem giải thích nguyên lý" : "Tự suy nghĩ trước · Xem hướng giải"}</summary>
-            <ReadingParagraphs {...termContext} text={item.answer} />
-          </details>
-        </div>)}
+        <p className={styles.caseNote}>10 câu tình huống khó. Chọn đáp án rồi kiểm tra.</p>
+        <DeepQuiz key={moduleId+"/"+topic} questions={questions} moduleId={moduleId} topic={topic}/>
+        <details className={styles.studyDetails}>
+          <summary>Tự luận mở rộng (tùy chọn)</summary>
+          <div className={styles.deepScenario}><strong>Tình huống thực tế</strong><ReadingParagraphs {...termContext} text={ladder.scenario} /></div>
+          {ladder.questions.map((item,i)=><div className={styles.deepQuestion} key={item.question}>
+            <h4><TechnicalText text={item.question}/></h4>
+            <details className={styles.studyDetails}><summary>Xem giải thích câu {i+1}</summary><ReadingParagraphs {...termContext} text={item.answer}/></details>
+          </div>)}
+        </details>
         <a className={styles.textLink} href="#ai-module-sources">Đọc thêm các nguồn chính thức của module ↓</a>
       </section>) },
     ...(hasAnthropicAddition(section.n, topic) ? [{ id: "ai-anthropic", label: "Bổ sung Anthropic", body: (<AnthropicLesson module={section.n} topic={topic} />) }] : []),

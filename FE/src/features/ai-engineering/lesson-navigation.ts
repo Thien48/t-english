@@ -27,7 +27,7 @@ export const lessonPartPurposes:Record<string,string> = {
   "ai-stop-policy":"Khám phá điều kiện dừng, giới hạn và mô phỏng controller.",
   "ai-capitalization":"Đào sâu ảnh hưởng của cách viết và cách thiết kế thí nghiệm.",
   "ai-mcp-version":"Đối chiếu đặc tả và thay đổi tương thích theo phiên bản.",
-  "ai-deep-dive":"Giải thích vì sao, đối chiếu trade-off và hiểu sâu bản chất.",
+  "ai-deep-dive":"Luyện 10 câu tình huống khó, kiểm tra đáp án và giải thích từng lựa chọn.",
   "ai-anthropic":"Đọc đối chiếu nguyên lý và tài liệu kỹ thuật chuyên sâu.",
   "ai-compare":"So sánh hai cách triển khai và điều kiện lựa chọn.",
   "ai-check":"Tự kiểm tra các khái niệm cơ bản.",

@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import anthropic from "../../src/features/ai-engineering/anthropic-coverage.json";
+import quizBank from "../../src/features/ai-engineering/deep-quiz-bank.json";
+import AxeBuilder from "@axe-core/playwright";
 
 async function openPart(page: Page, name: string) {
   const menu = page.getByRole("navigation", {name:"Trong bài học"});
@@ -194,42 +196,73 @@ test("Agent production guide explains stopping, validation and trace debugging",
   await expect(page.locator("#ai-production")).toHaveCount(0);
 });
 
-test("all deep-dive answers are hidden until each learner chooses to reveal them", async ({ page }, info) => {
-  test.setTimeout(90000);
-  const modules: [string,number][] = [["00",6],["G1",4],["G2",7],["G3",6],["G4",8],["G5",4],["G6",4],["G7",4],["G8",4],["G9",6],["10",4]];
-  for (const [id,count] of modules) {
-    const topics=info.project.name==="desktop"?Array.from({length:count},(_,i)=>i+1):[1];
-    for(const topic of topics){
-      await page.goto(`/ai-engineering?module=${id}&topic=${topic}#ai-deep-dive`);
-      const ladder=page.locator("#ai-deep-dive");
-      await expect(ladder.getByRole("heading",{name:"Hỏi sâu để hiểu bản chất"})).toBeVisible();
-      const first=ladder.locator("details").nth(0),follow=ladder.locator("details").nth(1);
-      await expect(ladder.locator("details")).toHaveCount(2);
-      await expect(ladder.locator("details[open]")).toHaveCount(0);
-      await expect(first.locator("[data-reading-row]").first()).toBeHidden();
-      await expect(follow.locator("[data-reading-row]").first()).toBeHidden();
-      await first.locator("summary").click();
-      await expect(first.locator("[data-reading-row]").first()).toBeVisible();
-      await expect(follow.locator("[data-reading-row]").first()).toBeHidden();
-      await first.locator("summary").click();
-      await expect(first.locator("[data-reading-row]").first()).toBeHidden();
-      await follow.locator("summary").click();
-      await expect(follow.locator("[data-reading-row]").first()).toBeVisible();
-      await expect(first.locator("[data-reading-row]").first()).toBeHidden();
-      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-      if(id==="G8"&&topic===1){
-        await follow.locator("summary").click();
-        await ladder.getByRole("heading",{name:/Harness phải chịu trách nhiệm/}).scrollIntoViewIfNeeded();
-        await page.screenshot({path:info.outputPath("question-ladder-closed.png")});
-      }
-    }
+test("deep-dive quiz presents ten questions per topic and conceals feedback before checking", async ({page},info)=>{
+  test.setTimeout(120000);
+  const modules=Object.keys(quizBank);
+  for(const key of info.project.name==="desktop"?modules:modules.filter(id=>id.endsWith("/1"))){
+    const [module,topic]=key.split("/");
+    await page.goto(`/ai-engineering?module=${module}&topic=${topic}#ai-deep-dive`);
+    const quiz=page.locator(`[data-deep-quiz="${key}"]`);
+    await expect(quiz).toBeVisible();
+    await expect(quiz).toContainText("Câu 1/10");
+    await expect(quiz.getByRole("radio")).toHaveCount(4);
+    await expect(quiz.locator("[data-quiz-feedback]")).toHaveCount(0);
+    await expect(quiz.getByRole("button",{name:"Kiểm tra đáp án"})).toBeDisabled();
+    await expect(page.locator("#ai-deep-dive details[open]")).toHaveCount(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
+});
+
+test("deep-dive quiz checks wrong and right choices, scores, reviews and resets per lesson",async({page},info)=>{
   await page.goto("/ai-engineering?module=G4&topic=1#ai-deep-dive");
-  await page.locator("#ai-deep-dive details").first().locator("summary").click();
+  const key="G4/1", items=quizBank[key];
+  const quiz=page.locator(`[data-deep-quiz="${key}"]`);
+  const heading=quiz.getByRole("heading").first();
+  const radios=quiz.getByRole("radio");
+  await expect(heading).toHaveText(items[0].question);
+  const wrong=(items[0].answer+1)%4;
+  await radios.nth(wrong).check();
+  await expect(quiz.locator("[data-quiz-feedback]")).toHaveCount(0);
+  await page.screenshot({path:info.outputPath("deep-quiz-question.png")});
+  await quiz.getByRole("button",{name:"Kiểm tra đáp án"}).click();
+  const feedback=quiz.locator("[data-quiz-feedback]");
+  await expect(feedback).toHaveAttribute("data-correct","false");
+  await expect(feedback).toContainText(items[0].optionNotes[wrong]!);
+  await expect(feedback).toContainText(items[0].explanation);
+  await expect(radios.first()).toBeDisabled();
+  await page.screenshot({path:info.outputPath("deep-quiz-feedback.png")});
+  const light=await new AxeBuilder({page}).include("[data-deep-quiz]").analyze();
+  expect(light.violations).toEqual([]);
+  await page.evaluate(()=>document.documentElement.classList.add("dark"));
+  await page.screenshot({path:info.outputPath("deep-quiz-dark.png")});
+  const dark=await new AxeBuilder({page}).include("[data-deep-quiz]").analyze();
+  expect(dark.violations).toEqual([]);
+  await page.evaluate(()=>document.documentElement.classList.remove("dark"));
+  await quiz.getByRole("button",{name:"Câu tiếp theo"}).click();
+  await expect(heading).toHaveText(items[1].question);
+  await expect(feedback).toHaveCount(0);
+  await quiz.getByRole("button",{name:"Câu trước"}).click();
+  await expect(feedback).toHaveAttribute("data-correct","false");
+  await quiz.getByRole("button",{name:"Câu tiếp theo"}).click();
+  for(let i=1;i<10;i++){
+    await expect(quiz).toContainText(`Câu ${i+1}/10`);
+    await radios.nth(items[i].answer).check();
+    await quiz.getByRole("button",{name:"Kiểm tra đáp án"}).click();
+    await expect(feedback).toHaveAttribute("data-correct","true");
+    await quiz.getByRole("button",{name:i===9?"Xem kết quả":"Câu tiếp theo"}).click();
+  }
+  await expect(quiz.getByRole("heading",{name:"Kết quả: 9/10 câu đúng"})).toBeVisible();
+  await page.screenshot({path:info.outputPath("deep-quiz-result.png")});
+  await quiz.getByRole("button",{name:"Xem lại câu 1, sai",exact:true}).click();
+  await expect(feedback).toHaveAttribute("data-correct","false");
+  await quiz.getByRole("button",{name:"Về kết quả"}).click();
+  await quiz.getByRole("button",{name:"Luyện lại"}).click();
+  await expect(quiz).toContainText("0/10 đã trả lời");
+  await expect(feedback).toHaveCount(0);
   await page.getByRole("link",{name:"Bài tiếp theo"}).click();
-  await expect(page).toHaveURL(/topic=2/);
-  await page.getByRole("link",{name:"Hỏi sâu",exact:true}).click();
-  await expect(page.locator("#ai-deep-dive details[open]")).toHaveCount(0);
+  await openPart(page,"Hỏi sâu");
+  await expect(page.locator('[data-deep-quiz="G4/2"]')).toContainText("Câu 1/10");
+  await expect(page.locator("[data-quiz-feedback]")).toHaveCount(0);
 });
 
 test("topic-specific diagrams render for every lesson on desktop, tablet and phone", async ({ page }, info) => {
@@ -864,7 +897,8 @@ test("authored knowledge bullets remain separate on desktop and mobile in both t
 
 test("recovery explanation has complete capitalized reading bullets", async ({page}, info) => {
   await page.goto("/ai-engineering?module=G4&topic=2#ai-deep-dive");
-  const answer=page.locator("#ai-deep-dive details").nth(1);
+  await page.getByText("Tự luận mở rộng (tùy chọn)",{exact:true}).click();
+  const answer=page.locator("#ai-deep-dive details").nth(2);
   await expect(answer).not.toHaveAttribute("open","");
   await answer.locator("summary").click();
   const rows=answer.locator("[data-reading-row]");

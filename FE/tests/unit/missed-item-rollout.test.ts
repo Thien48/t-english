@@ -17,6 +17,7 @@ const MIXED_ITEMS = "exam sets mix item types (blanks, matching, typed answers, 
 const GENERATED = "its questions are built per round from word lists or banks, so there is no fixed catalog question to return to";
 const NEEDS_AUDIO = "its items play synthesized speech or audio and need a review card with a player";
 const deferred: Record<string, string> = {
+  "src/features/ai-engineering/deep-quiz.tsx": "AI handbook practice has session-local scoring and review; its scenario bank is separate from persisted language-learning missed-item catalogs",
   "src/features/review/missed-review.tsx": "this is the review session itself; it rates through the review endpoint",
   "src/features/reading/components/exam-reading-session.tsx": MIXED_ITEMS,
   "src/features/listening/components/exam-listening-session.tsx": MIXED_ITEMS,
