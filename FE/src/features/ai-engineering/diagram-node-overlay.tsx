@@ -6,10 +6,13 @@ import { X, ArrowRight, Info } from "lucide-react";
 import styles from "./diagram-node-overlay.module.css";
 import { ReadingRows } from "./technical-render";
 
+export type NodeContract = { input:string; output:string; activation:string };
+
 export type DiagramNode = {
   id: string;
   label: string;
   detail: string;
+  contract?: NodeContract;
   x: number;
   y: number;
   width: number;
@@ -30,9 +33,10 @@ export function DiagramNodeOverlay({nodes, width, height, portalContainer, mode 
   const prefix=useId();
   function cancelClose(){if(timer.current!==null)clearTimeout(timer.current);timer.current=null;}
   function close(){cancelClose();pinned.current=false;setActive(null);}
-  function hover(id:string,pointer:string){if(pointer!=="mouse"||pinned.current)return;cancelClose();setActive(id);}
+  function hasHover(pointer:string){return pointer==="mouse" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;}
+  function hover(id:string,pointer:string){if(!hasHover(pointer)||pinned.current)return;cancelClose();setActive(id);}
   function leave(pointer:string){
-    if(pointer!=="mouse"||pinned.current)return;
+    if(!hasHover(pointer)||pinned.current)return;
     cancelClose();timer.current=setTimeout(()=>{if(!pinned.current)setActive(null);timer.current=null;},240);
   }
   useEffect(()=>{
@@ -62,15 +66,22 @@ export function DiagramNodeOverlay({nodes, width, height, portalContainer, mode 
         </Popover.Trigger>
         <Popover.Portal container={portalContainer ?? undefined}>
           <Popover.Content className={styles.popup} aria-labelledby={`${prefix}-${node.id}`} side="bottom" align="center" sideOffset={8} collisionPadding={12} collisionBoundary={portalContainer ?? undefined}
-            onPointerEnter={e=>{if(e.pointerType==="mouse")cancelClose();}} onPointerLeave={e=>leave(e.pointerType)}
+            onPointerEnter={e=>{if(hasHover(e.pointerType))cancelClose();}} onPointerLeave={e=>leave(e.pointerType)}
             onOpenAutoFocus={e=>{if(!pinned.current)e.preventDefault();}}
             onCloseAutoFocus={e=>{if(!restoreFocus.current)e.preventDefault();restoreFocus.current=false;}}
             onEscapeKeyDown={e=>{e.preventDefault();close();}}>
             <div className={styles.header}><div><span>Sơ đồ · giải thích node</span><h4 id={`${prefix}-${node.id}`}>{node.label}</h4></div><Popover.Close ref={closeButton} className={styles.close} aria-label="Đóng giải thích node"><X size={18} aria-hidden/></Popover.Close></div>
             <div className={styles.body} tabIndex={0} role="region" aria-label="Nội dung giải thích node">
-              <ReadingRows text={node.detail}/>
-              {node.incoming.length>0&&<div className={styles.relations}><strong>Nhận từ</strong><ul>{node.incoming.map((e,i)=><li key={i}><span>{e.source}</span><ArrowRight size={14} aria-hidden/><span>{e.label}</span></li>)}</ul></div>}
-              {node.outgoing.length>0&&<div className={styles.relations}><strong>Đi tiếp khi</strong><ul>{node.outgoing.map((e,i)=><li key={i} data-kind={e.kind}><span>{e.label}</span><ArrowRight size={14} aria-hidden/><span>{e.target}</span></li>)}</ul></div>}
+              <div className={styles.contract} data-node-contract>
+                <div><h5>Chức năng</h5><ReadingRows text={node.detail}/></div>
+                {node.contract && <>
+                  <div><h5>Đầu vào (Input)</h5><ReadingRows text={node.contract.input}/></div>
+                  <div><h5>Đầu ra (Output)</h5><ReadingRows text={node.contract.output}/></div>
+                  <div><h5>Điều kiện kích hoạt / xử lý</h5><ReadingRows text={node.contract.activation}/></div>
+                </>}
+              </div>
+              {node.incoming.length>0&&<div className={styles.relations}><strong>Luồng vào · từ khối</strong><ul>{node.incoming.map((e,i)=><li key={i}><span>{e.source}</span><ArrowRight size={14} aria-hidden/><span>{e.label}</span></li>)}</ul></div>}
+              {node.outgoing.length>0&&<div className={styles.relations}><strong>Luồng ra · nhánh tiếp theo</strong><ul>{node.outgoing.map((e,i)=><li key={i} data-kind={e.kind}><span>{e.label}</span><ArrowRight size={14} aria-hidden/><span>{e.target}</span></li>)}</ul></div>}
               {!node.outgoing.length&&<p className={styles.terminal}>Điểm kết thúc của nhánh này.</p>}
             </div>
             <Popover.Arrow className={styles.arrow}/>

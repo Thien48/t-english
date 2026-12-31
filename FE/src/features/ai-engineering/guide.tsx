@@ -10,7 +10,7 @@ import questionLadders from "./question-ladders.json";
 import { WorkedChallenge } from "./worked-challenge";
 import moduleIntros from "./module-intros.json";
 import { ModuleDiagram } from "./module-diagram";
-import { TopicDiagram, TheoryDiagramPreview } from "./topic-diagram";
+import { TopicDiagram } from "./topic-diagram";
 import { BestPracticeLesson, hasBestPractice } from "./best-practices";
 import topicDiagrams from "./topic-diagrams.json";
 import sourceAudit from "./source-audit.json";
@@ -18,10 +18,13 @@ import capitalization from "./capitalization-study.json";
 import { AnthropicLesson, AnthropicAudit, hasAnthropicAddition } from "./anthropic-review";
 import { AnthropicComparison } from "./anthropic-comparison";
 import { LessonSections, type LessonPart } from "./lesson-sections";
+import { theoryReadingPages } from "./lesson-navigation";
 import { TheoryLesson } from "./theory-lesson";
 import { PracticalExample, PracticalExamplePreview } from "./practical-example";
 import { getLessonTerms, TechnicalText, TechnicalParagraphs } from "./technical-text";
 import { ConceptGlossary } from "./concept-glossary";
+import { withNodeContracts } from "./node-contracts";
+import stopNodes from "./harness-stop-hotspots.json";
 import { StopPolicyLesson } from "./stop-policy-lesson";
 import { BankExamples } from "./bank-examples";
 import { ProductionLab, hasProductionLab, claudePracticePath } from "./production-labs";
@@ -93,26 +96,24 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
         <h3><TechnicalText {...termContext} text={beginner.scenario} /></h3>
       <p>Hãy đọc tình huống và thử nghĩ cách giải quyết trước khi chuyển sang Lý thuyết. Bạn có thể học lần lượt hoặc chọn bất kỳ phần nào trong menu.</p>
       </section>) },
-    { id: "ai-theory", label: "Lý thuyết", body: (<section id="ai-theory" className={styles.chapter}>
+    { id: "ai-theory", label: "Lý thuyết & vận hành", pages:theoryReadingPages, body: (<section id="ai-theory" className={styles.chapter}>
         <p className={styles.kicker}>02 · Hiểu bản chất</p>
-        <h3>Lý thuyết</h3>
+        <h3>Lý thuyết &amp; vận hành</h3>
         <TheoryLesson moduleId={moduleId} topic={topic}
           terms={<ReadingParagraphs {...termContext} text={beginner.explanation} attentionNote={code === "F01" ? "Attention (cơ chế chú ý)" : undefined} />}
           glossary={<ConceptGlossary moduleId={moduleId} topic={topic} />}
-          diagram={<TheoryDiagramPreview data={topicDiagrams[moduleId][topic - 1]} moduleId={moduleId} topic={topic} />}
+          diagram={<><TopicDiagram data={topicDiagrams[moduleId][topic - 1]} moduleId={moduleId} topic={topic} integrated />
+            <details className={styles.studyDetails} id="ai-steps"><summary>Đọc thêm: Luồng kỹ thuật từng bước</summary>
+              <ReadingParagraphs {...termContext} text={beginner.walkthrough} />
+              <ReadingParagraphs {...termContext} text={operation} />
+              <ol className={styles.trace}>{detailed.steps.map((step, i) => <li key={i}><span className={styles.stepNumber} aria-hidden="true">{String(i+1).padStart(2,"0")}</span><div className={styles.traceBody}><ReadingParagraphs {...termContext} text={step} /></div></li>)}</ol>
+              <ModuleDiagram id={moduleId} expanded={false} />
+            </details></>}
           casePreview={<PracticalExamplePreview moduleId={moduleId} topic={topic} />}
-          exampleExtra={code === "F01" ? <BankExamples /> : undefined} />
-        <details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs {...termContext} text={theory} /><ReadingParagraphs {...termContext} text={detailed.concept} attentionNote={code === "F01" ? "Attention giúp một token sử dụng ngữ cảnh" : undefined} /></details>
+          exampleExtra={code === "F01" ? <BankExamples /> : undefined}
+          deepTheory={<details className={styles.studyDetails}><summary>Đọc thêm: Lý thuyết chuyên sâu</summary><ReadingParagraphs {...termContext} text={theory} /><ReadingParagraphs {...termContext} text={detailed.concept} attentionNote={code === "F01" ? "Attention giúp một token sử dụng ngữ cảnh" : undefined} /></details>} />
       </section>) },
-    ...(moduleId === "G8" && topic === 1 ? [{ id: "ai-stop-policy", label: "Stop policy", body: <StopPolicyLesson terms={getLessonTerms(moduleId,topic)} /> }] : []),
-    { id: "ai-steps", label: "Vận hành", body: (<section id="ai-steps" className={styles.chapter}>
-        <p className={styles.kicker}>03 · Hình dung luồng chạy</p>
-        <h3>Cách vận hành</h3>
-        <ReadingParagraphs {...termContext} text={beginner.walkthrough} />
-        <TopicDiagram data={topicDiagrams[moduleId][topic - 1]} moduleId={moduleId} topic={topic} />
-        <ModuleDiagram id={moduleId} expanded={topic === 1 && moduleId !== "G4"} />
-        <details className={styles.studyDetails}><summary>Đọc thêm: Luồng kỹ thuật từng bước</summary><ReadingParagraphs {...termContext} text={operation} /><ol className={styles.trace}>{detailed.steps.map((step, i) => <li key={i}><span className={styles.stepNumber} aria-hidden="true">{String(i+1).padStart(2,"0")}</span><div className={styles.traceBody}><ReadingParagraphs {...termContext} text={step} /></div></li>)}</ol></details>
-      </section>) },
+    ...(moduleId === "G8" && topic === 1 ? [{ id: "ai-stop-policy", label: "Stop policy", body: <StopPolicyLesson terms={getLessonTerms(moduleId,topic)} nodes={withNodeContracts("H01-stop",stopNodes)} /> }] : []),
     ...(hasBestPractice(moduleId,topic) ? [{ id: "ai-best-practice", label: "Best practice", body: <BestPracticeLesson moduleId={moduleId} topic={topic} /> }] : []),
     ...(section.n === "G1" && topic === 1 ? [{ id: "ai-capitalization", label: "Viết hoa", body: (<section className={styles.productionStudy} id="ai-capitalization">
         <p className={styles.kicker}>03+ · Kỹ thuật viết prompt và kiểm chứng</p>
@@ -216,7 +217,7 @@ export function AiEngineeringGuide({ search }: { search: GuideSearch }) {
       <LessonSections parts={lessonParts} />
     </article>
     <nav aria-label="Bài trước và bài tiếp theo" className={styles.pager}>
-      <Link href={previous + "#lesson-top"}><ArrowLeft size={18} aria-hidden />{topic === 1 && index === 0 ? "Mục lục" : "Bài trước"}</Link>
+      <Link href={previous + "#lesson-top"}><ArrowLeft size={18} aria-hidden />{topic === 1 && index === 0 ? "Về mục lục" : "Bài trước"}</Link>
       <Link href={next + "#lesson-top"}>{topic === section.cards.length && index === sections.length - 1 ? "Về mục lục" : "Bài tiếp theo"}<ArrowRight size={18} aria-hidden /></Link>
     </nav>
   </section>;

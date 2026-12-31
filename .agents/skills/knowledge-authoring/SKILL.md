@@ -98,12 +98,14 @@ Output: "Fixture kiểm logic, vẫn cần eval tích hợp với model thật."
 - Preserve existing runnable exercises and production labs. If a topic has no separate lab, state that clearly instead of implying a graded challenge is a completed implementation. Link to the lab (when present) or the independent challenge.
 - Validate every topic's six blocks, technical consistency, explicit safety/failure contrast and mobile reading layout. Keep the theory and case examples complementary, not text duplicates.
 
-## Connect theory, visualization and operation
+## Integrate theory and operation as one reading page
 
-- In every theory lesson, show the existing topic Archify diagram alongside the ordered mechanism; on mobile, stack the diagram above the mechanism. Use the same exported asset/hotspot metadata as detailed operation, including accessible zoom and node inspection. Do not redraw a divergent diagram or imply a one-to-one mapping from teaching bullets to graph nodes unless authored.
-- Keep the separate Vận hành panel intact: detailed stages, branch/stop conditions, module diagram and technical trace. Link to it from the theory mechanism.
-- Keep the short concept illustration in theory. Offer an independently collapsible walkthrough of the same practical case's scenario and processing steps, linking to the full case with input, expected/observed output, rationale and failure. Do not author duplicate variants of the same case.
-- Check every topic's diagram identity against Vận hành; test open/close, focus, hover/tap, section navigation, text-size preferences and layout across desktop, tablet and phone.
+- Use one section named "Lý thuyết & vận hành" with semantic reading pages: page 1 short nature + ordered mechanism + one full interactive Archify diagram; page 2 concept example + misconceptions; page 3 terminology + deeper theory. Do not put all three on one scroll surface. Keep the former technical walkthrough, actual stages, branch/stop conditions, module diagram and trace accessible as expandable supplementary material on the same page. Never render a duplicate topic diagram or a separate Vận hành menu item.
+- Explain every node with a substantive contract: **function** (what it does and which layer owns it), **input** (specific data, state or evidence), **output** (artifact, observable state or reason), **activation** (prerequisite, event, gate or branch). Preserve the graph's exact labels, identity and edges; don't fabricate AND/OR semantics, endpoints or permissions from a connection label. Use `node-contracts.json` keyed by asset ID and node ID.
+- Few-shot — weak: "Controller: budget." Better: function: "Controller cập nhật evidence và counters, kiểm max iterations/no-progress." Input: "State, evidence, số lượt đã dùng, deadline và tiến độ." Output: "Cho phép lặp hoặc dừng với stop reason." Activation: "Kiểm tra sau observation hoặc khi evidence gate báo thiếu. Chỉ lặp khi còn budget và stop policy cho phép."
+- Keep one semantic page visible at a time, with a single in-lesson Prev/Next pager. It moves through actual slices of theory before the next menu section, without changing topic. Keep previous/next topic controls separately at the end of the topic, not in the page pager; show local page count within multipart sections and overall page count, preserve deep links, keyboard focus, reduced motion and mobile touch.
+- Keep the short concept example and an independently collapsible walkthrough of the same practical case, linking to the full input, output, rationale and failure example. Do not author duplicate variants.
+- Verify every diagram's node contract coverage and actual rendering. Test hover/click/tap, scrolling within long node explanations, dark/light and page versus lesson navigation.
 
 ## Publish gate (instruction + few-shot + validation)
 

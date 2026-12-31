@@ -3,9 +3,9 @@
 import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, List } from "lucide-react";
 import styles from "./guide.module.css";
-import { groupLessonParts, lessonPartPurposes } from "./lesson-navigation";
+import { groupLessonParts, lessonPartPurposes, expandReadingPages, canonicalReadingPage, type ReadingPage } from "./lesson-navigation";
 
-export type LessonPart = { id: string; label: string; body: ReactNode };
+export type LessonPart = { id: string; label: string; body: ReactNode; pages?:readonly ReadingPage[] };
 const changeEvent = "ai-lesson-section-change";
 const getHash = () => window.location.hash.slice(1);
 const serverHash = () => "";
@@ -23,18 +23,30 @@ function isOrdinaryClick(event: MouseEvent) {
   return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
+// Keep the section title/menu stable while showing only one authored slice.
+export function LessonReadingPages({pages}:{pages:readonly (ReadingPage & {body:ReactNode})[]}) {
+  const hash=canonicalReadingPage(useSyncExternalStore(subscribe,getHash,serverHash));
+  const active=pages.find(page=>page.id===hash)?.id ?? pages[0].id;
+  return <div className={styles.readingPages}>
+    {pages.map(page=><div key={page.id} data-reading-page={page.id} hidden={page.id!==active} className={styles.readingPage} aria-label={page.label} role="region">{page.body}</div>)}
+  </div>;
+}
+
 export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) {
   const groups=groupLessonParts(sourceParts);
   const parts=groups.flatMap(group=>group.parts);
-  const hash = useSyncExternalStore(subscribe, getHash, serverHash);
-  const index = Math.max(0, parts.findIndex(part => part.id === hash));
-  const selected = parts[index];
-  const menu = useRef<HTMLElement>(null);
+  const pages=expandReadingPages(parts);
+  const hash=canonicalReadingPage(useSyncExternalStore(subscribe,getHash,serverHash));
+  const pageIndex=Math.max(0,pages.findIndex(page=>page.id===hash));
+  const selectedPage=pages[pageIndex];
+  const index=parts.findIndex(part=>part.id===selectedPage.partId);
+  const selected=parts[index];
+  const pageContent = useRef<HTMLDivElement>(null);
 
-  // An existing bookmarked section opens that section and keeps its menu in reach.
+  // A bookmark opens the actual reading surface rather than the long section menu.
   useEffect(() => {
-    if (sourceParts.some(part => part.id === getHash())) {
-      const frame = requestAnimationFrame(() => menu.current?.scrollIntoView({ block: "start", behavior: "instant" }));
+    if (sourceParts.some(part => part.id === canonicalReadingPage(getHash()) || part.pages?.some(page=>page.id===canonicalReadingPage(getHash())))) {
+      const frame = requestAnimationFrame(() => pageContent.current?.scrollIntoView({ block: "start", behavior: "instant" }));
       return () => cancelAnimationFrame(frame);
     }
   }, [sourceParts]);
@@ -49,8 +61,8 @@ export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) 
     }
     if (fromFooter) {
       requestAnimationFrame(() => {
-        menu.current?.scrollIntoView({ block: "start", behavior: "instant" });
-        menu.current?.querySelector<HTMLAnchorElement>('a[href="' + href + '"]')?.focus({ preventScroll: true });
+        pageContent.current?.scrollIntoView({ block: "start", behavior: "instant" });
+        pageContent.current?.focus({preventScroll:true});
       });
     }
   }
@@ -58,8 +70,9 @@ export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) 
     const target = event.target;
     if (!(target instanceof Element)) return;
     const link = target.closest<HTMLAnchorElement>("a[href^='#']");
-    const id = link?.getAttribute("href")?.slice(1);
-    if (!id || !parts.some(part => part.id === id) || event.defaultPrevented) return;
+    const rawId = link?.getAttribute("href")?.slice(1);
+    const id = rawId === "ai-steps" ? "ai-theory" : rawId;
+    if (!id || !pages.some(page => page.id === id) || event.defaultPrevented) return;
     if (!isOrdinaryClick(event)) return;
     event.preventDefault();
     if (window.location.hash !== "#" + id) {
@@ -67,13 +80,13 @@ export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) 
       window.dispatchEvent(new Event(changeEvent));
     }
     requestAnimationFrame(() => {
-      menu.current?.scrollIntoView({ block: "start", behavior: "instant" });
-      menu.current?.querySelector<HTMLAnchorElement>('a[href="#' + id + '"]')?.focus({ preventScroll: true });
+      pageContent.current?.scrollIntoView({ block: "start", behavior: "instant" });
+      pageContent.current?.focus({preventScroll:true});
     });
   }
 
   return <div className={styles.lessonSections} data-lesson-sections>
-    <nav className={styles.sectionMenu} id="lesson-section-menu" ref={menu} aria-label="Trong bài học">
+    <nav className={styles.sectionMenu} id="lesson-section-menu" aria-label="Trong bài học">
       <div className={styles.sectionMenuHeader}>
         <span><List size={18} aria-hidden /> <strong>Nội dung bài học</strong></span>
         <span className={styles.sectionCount} aria-live="polite">Phần {index + 1}/{parts.length}</span>
@@ -85,7 +98,7 @@ export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) 
             {group.parts.map(part => <a key={part.id} href={"#" + part.id}
               aria-current={part.id === selected.id ? "location" : undefined}
               aria-controls={"lesson-panel-" + part.id}
-              onClick={event => select(event, part.id)}>
+              onClick={event => select(event, part.id, true)}>
               <span>{part.label}</span>{part.id === selected.id && <Check size={15} aria-hidden />}
             </a>)}
           </div>
@@ -94,16 +107,20 @@ export function LessonSections({ parts: sourceParts }: { parts: LessonPart[] }) 
       <p className={styles.sectionPurpose} data-lesson-purpose aria-live="polite"><strong>{selected.label}:</strong> {lessonPartPurposes[selected.id] ?? "Đọc thêm kiến thức liên quan đến chủ đề."}</p>
       <div className={styles.sectionTrack} aria-hidden><span style={{transform: "scaleX(" + ((index + 1) / parts.length) + ")"}} /></div>
     </nav>
-    <div className={styles.sectionViewport} onClick={followInternal}>
+    <nav className={styles.bookControls} aria-label="Lật trang trong bài">
+      {pageIndex > 0 ? <a href={"#" + pages[pageIndex-1].id} aria-label="Trang trước" title={pages[pageIndex-1].label} onClick={event=>select(event,pages[pageIndex-1].id,true)}><ArrowLeft size={18} aria-hidden/><span className={styles.pageArrowLabel}>Trang trước</span></a> : <button type="button" disabled aria-label="Trang trước"><ArrowLeft size={18} aria-hidden/><span className={styles.pageArrowLabel}>Trang trước</span></button>}
+      <div className={styles.bookPosition} aria-live="polite">
+        <strong>{selectedPage.label}</strong>
+        <span>{selectedPage.total>1 ? `Trang ${selectedPage.position}/${selectedPage.total} của phần này · ` : ""}{pageIndex+1}/{pages.length} toàn bài</span>
+      </div>
+      {pageIndex < pages.length-1 ? <a className={styles.bookNext} href={"#" + pages[pageIndex+1].id} aria-label="Trang tiếp theo" title={pages[pageIndex+1].label} onClick={event=>select(event,pages[pageIndex+1].id,true)}><span className={styles.pageArrowLabel}>Trang sau</span><ArrowRight size={18} aria-hidden/></a> : <button type="button" disabled aria-label="Trang tiếp theo"><span className={styles.pageArrowLabel}>Trang sau</span><ArrowRight size={18} aria-hidden/></button>}
+    </nav>
+    <div className={styles.sectionViewport} onClick={followInternal} ref={pageContent} tabIndex={-1}>
       {parts.map(part => <div key={part.id} id={"lesson-panel-" + part.id}
         data-lesson-part={part.id} hidden={part.id !== selected.id}
         role="region" aria-label={part.label} className={styles.lessonPart}>
         {part.body}
       </div>)}
     </div>
-    <nav className={styles.sectionPager} aria-label="Phần trước và phần tiếp theo">
-      {index > 0 ? <a href={"#" + parts[index-1].id} onClick={event => select(event, parts[index-1].id, true)}><ArrowLeft size={18} aria-hidden/><span><small>Phần trước</small><strong>{parts[index-1].label}</strong></span></a> : <span className={styles.sectionStart}>Bắt đầu bài học</span>}
-      {index < parts.length - 1 ? <a className={styles.sectionNext} href={"#" + parts[index+1].id} onClick={event => select(event, parts[index+1].id, true)}><span><small>Phần tiếp theo</small><strong>{parts[index+1].label}</strong></span><ArrowRight size={18} aria-hidden/></a> : <span className={styles.sectionStart}>Đã đến phần cuối</span>}
-    </nav>
   </div>;
 }

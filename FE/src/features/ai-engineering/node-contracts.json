@@ -1,0 +1,2765 @@
+{
+  "A01": {
+    "goal": {
+      "input": "Yêu cầu điều tra HTTP 500 và phạm vi được phép.",
+      "output": "Mục tiêu, tiêu chí thành công và một run ID.",
+      "activation": "Bắt đầu khi người dùng giao nhiệm vụ."
+    },
+    "state": {
+      "input": "Mục tiêu, checkpoint nếu có, giới hạn lượt gọi và thời gian.",
+      "output": "State chứa evidence, counters và thông tin còn thiếu.",
+      "activation": "Khởi tạo run hoặc khôi phục state đã lưu."
+    },
+    "model": {
+      "input": "State, chỉ dẫn, danh mục tool và observation hiện có.",
+      "output": "Đề xuất gọi tool kèm arguments, hoặc đề xuất kết thúc.",
+      "activation": "Controller cho phép gọi model, kể cả sau observation mới."
+    },
+    "evidence": {
+      "input": "Candidate, evidence gốc, tiêu chí nghiệm thu.",
+      "output": "Completed nếu đủ evidence, hoặc yêu cầu bổ sung.",
+      "activation": "Khi model đề xuất kết thúc.\nKiểm tra độc lập thay vì tin lời model."
+    },
+    "done": {
+      "input": "Evidence hợp lệ và tất cả điều kiện nghiệm thu đã đạt.",
+      "output": "Báo cáo đã xác minh, nguồn và trạng thái completed.",
+      "activation": "Evidence gate pass."
+    },
+    "gate": {
+      "input": "Tên tool, arguments, actor, phạm vi và budget.",
+      "output": "Quyết định allow hoặc deny kèm lý do.",
+      "activation": "Model đề xuất tool, trước khi executor chạy."
+    },
+    "blocked": {
+      "input": "Yêu cầu bị từ chối và lý do deny.",
+      "output": "Trạng thái blocked hoặc yêu cầu quyền hợp lệ.",
+      "activation": "Gate phát hiện thiếu quyền hoặc hành động không được phép."
+    },
+    "tool": {
+      "input": "Tool call đã được kiểm tra quyền và schema.",
+      "output": "Kết quả thực thi hoặc lỗi có cấu trúc.",
+      "activation": "Chỉ chạy khi gate allow."
+    },
+    "obs": {
+      "input": "Kết quả API hoặc lỗi, call ID và nguồn.",
+      "output": "Observation mới được ghi vào state.",
+      "activation": "Sau khi tool phản hồi, kể cả lỗi hoặc timeout."
+    },
+    "ctrl": {
+      "input": "State, evidence, số lượt đã dùng, deadline và tiến độ.",
+      "output": "Cho phép lặp hoặc dừng với stop reason.",
+      "activation": "Kiểm tra sau observation hoặc khi evidence gate báo thiếu.\nChỉ lặp khi còn budget và stop policy cho phép."
+    },
+    "incomplete": {
+      "input": "Evidence đã xác minh, phần còn thiếu và stop reason.",
+      "output": "Báo cáo chưa hoàn thành, không giả vờ thành công.",
+      "activation": "Max iterations, deadline hoặc no-progress kích hoạt."
+    }
+  },
+  "A02": {
+    "goal": {
+      "input": "Mục tiêu, task ID, dependency và điều kiện done.",
+      "output": "Danh sách task có thứ tự và trạng thái ban đầu.",
+      "activation": "Khi tạo run mới hoặc xác định lại phần còn thiếu."
+    },
+    "action": {
+      "input": "Task đang chờ, quyền, arguments và idempotency key.",
+      "output": "Receipt hoặc kết quả chưa rõ do timeout.",
+      "activation": "Task đủ dependency, được phép và có budget."
+    },
+    "validate": {
+      "input": "Receipt, dữ liệu nghiệp vụ và tiêu chí của task.",
+      "output": "Hiệu ứng đã xác minh hoặc cần đối soát.",
+      "activation": "Sau action, trước khi đánh dấu task hoàn thành."
+    },
+    "checkpoint": {
+      "input": "Step, evidence, counters và key đã dùng.",
+      "output": "Checkpoint bền vững để lần chạy sau đọc được.",
+      "activation": "Khi cập nhật tiến độ.\nChỉ ghi trạng thái đã xác minh."
+    },
+    "restart": {
+      "input": "Run ID và bản checkpoint mới nhất.",
+      "output": "State được khôi phục và task chưa hoàn thành.",
+      "activation": "Process khởi động lại hoặc tiếp tục run đã tạm dừng."
+    },
+    "reconcile": {
+      "input": "Idempotency key và trạng thái thực tế từ hệ thống đích.",
+      "output": "Kết luận đã thực thi, chưa thực thi hoặc chưa rõ.",
+      "activation": "Khi lần trước có thể đã tạo tác dụng nhưng chưa lưu receipt."
+    },
+    "next": {
+      "input": "Danh sách task chưa đạt, evidence đã lưu và budget còn lại.",
+      "output": "Thực thi phần còn thiếu, giữ các kết quả hợp lệ.",
+      "activation": "Sau reconcile, chỉ khi đủ quyền và biết trạng thái thật."
+    },
+    "blocked": {
+      "input": "Lỗi quyền hoặc hiệu ứng chưa xác minh.",
+      "output": "Blocked hoặc đề nghị review.\nKhông retry mù.",
+      "activation": "Không thể bảo đảm tính an toàn của action tiếp theo."
+    }
+  },
+  "A03": {
+    "tasks": {
+      "input": "Case ID, input, expected outcome và rubric với negative cases.",
+      "output": "Bộ task độc lập để chạy thử nhiều lần.",
+      "activation": "Trước khi so sánh hai phiên bản Agent."
+    },
+    "agent": {
+      "input": "Task, model/version, tool fixture và giới hạn run.",
+      "output": "Một trial gồm trạng thái cuối, trace và tác dụng thực tế.",
+      "activation": "Khởi chạy từng case trong điều kiện đã định."
+    },
+    "trace": {
+      "input": "Tool calls, arguments, observations, timing và DB state.",
+      "output": "Trace để chấm hành vi và outcome để chấm kết quả.",
+      "activation": "Sau hoặc trong mỗi trial."
+    },
+    "code": {
+      "input": "Schema, state, quyền và các assert định trước.",
+      "output": "Pass/fail cho điều kiện kiểm được bằng code.",
+      "activation": "Khi có outcome và trace của trial."
+    },
+    "reviewer": {
+      "input": "Claim, evidence gốc và rubric đã hiệu chỉnh.",
+      "output": "Đánh giá chất lượng hoặc nêu phần chưa có nguồn.",
+      "activation": "Khi cần kiểm ngữ nghĩa mà assert đơn giản không đủ."
+    },
+    "combine": {
+      "input": "Kết quả các grader và tiêu chí bắt buộc.",
+      "output": "Kết luận riêng cho từng trial.",
+      "activation": "Chỉ pass nếu các điều kiện cần đều đạt."
+    },
+    "metrics": {
+      "input": "Các trial được chấm cùng thông tin cost và latency.",
+      "output": "Pass rate, phân bố lỗi và chi phí so sánh.",
+      "activation": "Khi đủ số trial theo kế hoạch đánh giá."
+    },
+    "fail": {
+      "input": "Outcome sai, hành vi không an toàn hoặc grader không hợp lệ.",
+      "output": "Failure category và trace để tái hiện.",
+      "activation": "Khi một tiêu chí bắt buộc không đạt."
+    }
+  },
+  "A04": {
+    "actor": {
+      "input": "Actor đã xác minh, nhiệm vụ điều tra và quyền read-only.",
+      "output": "Phạm vi tool được phép cho run.",
+      "activation": "Khi bắt đầu nhiệm vụ, trước khi tạo danh mục tool."
+    },
+    "registry": {
+      "input": "Mục tiêu, ACL và tool registry đầy đủ.",
+      "output": "Danh sách schema tool logs, metrics và deploy history phù hợp.",
+      "activation": "Khi xác định capability cần cho nhiệm vụ."
+    },
+    "proposal": {
+      "input": "Context và schema tool đã chọn.",
+      "output": "Tên tool, arguments và call ID do model đề xuất.",
+      "activation": "Khi model cần dữ liệu mới."
+    },
+    "policy": {
+      "input": "Proposal, actor, scope, schema và budget.",
+      "output": "Allow hoặc deny có lý do.",
+      "activation": "Trước mỗi call, không coi đề xuất model là quyền."
+    },
+    "execute": {
+      "input": "Proposal đã được cho phép.",
+      "output": "Response từ tool hoặc lỗi thực thi.",
+      "activation": "Chỉ khi validation và policy pass."
+    },
+    "obs": {
+      "input": "Response, call ID, mã lỗi và nguồn dữ liệu.",
+      "output": "Observation dùng cho quyết định tiếp theo.",
+      "activation": "Sau bước thực thi, kể cả tool thất bại."
+    },
+    "deny": {
+      "input": "Lỗi schema, vượt scope hoặc không đủ quyền.",
+      "output": "Denied kèm thông tin điều kiện còn thiếu.",
+      "activation": "Khi policy chặn, không đổi tool để lách quyền."
+    }
+  },
+  "A05": {
+    "state": {
+      "input": "Mục tiêu, step đang chạy, counters và deadline.",
+      "output": "Working state hiện hành ngoài context model.",
+      "activation": "Khi tạo hoặc cập nhật run."
+    },
+    "evidence": {
+      "input": "Tài liệu nguồn, receipt, version và timestamp.",
+      "output": "Evidence có thể truy hồi và kiểm chứng lại.",
+      "activation": "Khi tool trả dữ liệu hoặc xác minh kết quả."
+    },
+    "memory": {
+      "input": "Các fact đã được xác minh, owner và phạm vi dùng lại.",
+      "output": "Memory liên quan có nguồn và quyền truy cập.",
+      "activation": "Khi thông tin có ích lâu dài và được phép lưu."
+    },
+    "select": {
+      "input": "Actor, câu hỏi, memory, evidence và lịch sử.",
+      "output": "Tập dữ liệu phù hợp, đã lọc theo quyền và relevance.",
+      "activation": "Trước mỗi lần lắp context mới."
+    },
+    "compact": {
+      "input": "Instructions, recent messages, thông tin cũ và budget token.",
+      "output": "Summary chọn lọc cùng liên kết để truy hồi điều kiện gốc.",
+      "activation": "Khi cần rút gọn hoặc lắp context theo ngân sách."
+    },
+    "context": {
+      "input": "Rules, summary, recent và evidence được chọn.",
+      "output": "Context đúng phạm vi cho một lần inference.",
+      "activation": "Khi đã lắp và kiểm budget đầu vào/đầu ra."
+    },
+    "model": {
+      "input": "Context đã chuẩn bị cùng schema tool được phép.",
+      "output": "Action proposal hoặc candidate answer.",
+      "activation": "Khi Controller cho phép inference."
+    },
+    "check": {
+      "input": "Candidate, evidence nguồn và các điều kiện quan trọng.",
+      "output": "Pass hoặc yêu cầu truy hồi chi tiết còn thiếu.",
+      "activation": "Khi đánh giá claim, không xem summary là nguồn sự thật."
+    },
+    "recover": {
+      "input": "Thông tin bị mất hoặc claim thiếu căn cứ.",
+      "output": "Nguồn gốc đúng quyền hoặc trạng thái cần hỏi lại.",
+      "activation": "Khi evidence check không tìm thấy điều kiện cần thiết."
+    }
+  },
+  "A06": {
+    "input": {
+      "input": "Yêu cầu user, actor và dữ liệu ngoài hệ thống.",
+      "output": "Input được gắn nguồn và phạm vi xử lý.",
+      "activation": "Khi app nhận yêu cầu."
+    },
+    "screen": {
+      "input": "Input gồm chỉ dẫn tin cậy và nội dung untrusted.",
+      "output": "Dữ liệu đã phân loại, tách khỏi quyền ra lệnh.",
+      "activation": "Trước khi đưa nội dung không tin cậy vào model."
+    },
+    "acl": {
+      "input": "Actor, tool proposal, resource và arguments.",
+      "output": "Allow hoặc deny theo ACL và schema.",
+      "activation": "Trước khi thực thi bất kỳ tool có tác dụng."
+    },
+    "approval": {
+      "input": "Action dự kiến, hậu quả và phạm vi đã duyệt.",
+      "output": "Approval cụ thể hoặc yêu cầu dừng/chờ.",
+      "activation": "Khi hành động cần xác nhận theo policy."
+    },
+    "sandbox": {
+      "input": "Tool đã được cấp quyền và arguments hợp lệ.",
+      "output": "Kết quả hoặc lỗi trong sandbox giới hạn.",
+      "activation": "Khi đủ ACL và approval nếu bắt buộc."
+    },
+    "post": {
+      "input": "Tool response, nguồn, error flag và dữ liệu nhạy cảm.",
+      "output": "Observation được phép sử dụng, hoặc kết quả bị chặn.",
+      "activation": "Sau khi tool phản hồi, trước khi gửi lại model."
+    },
+    "final": {
+      "input": "Candidate và evidence, schema, điều kiện nghiệp vụ.",
+      "output": "Kết luận pass, sửa hoặc incomplete.",
+      "activation": "Khi Agent đề xuất trả kết quả cuối."
+    },
+    "reply": {
+      "input": "Kết quả pass mọi tiêu chí nghiệm thu.",
+      "output": "Final answer kèm evidence và trạng thái thật.",
+      "activation": "Chỉ khi final gate đạt."
+    },
+    "denied": {
+      "input": "Dữ liệu bị chặn, thiếu quyền hoặc validation không đạt.",
+      "output": "Blocked hoặc review, không thực hiện ngoài phạm vi.",
+      "activation": "Khi một gate bắt buộc từ chối."
+    }
+  },
+  "A07": {
+    "goal": {
+      "input": "Incident, mục tiêu, nguồn được truy cập và tiêu chí done.",
+      "output": "Run được chia thành phạm vi cần điều tra.",
+      "activation": "Khi nhận yêu cầu điều tra."
+    },
+    "parent": {
+      "input": "Task goal, dependency, tool permissions và global budget.",
+      "output": "Các subtask được giao rõ owner, contract và deadline.",
+      "activation": "Khi nhiệm vụ có phần độc lập đáng tách."
+    },
+    "network": {
+      "input": "Task network và log được phép đọc.",
+      "output": "Network findings, source IDs và trạng thái.",
+      "activation": "Khi parent giao task network."
+    },
+    "db": {
+      "input": "Task database và metrics được phép đọc.",
+      "output": "DB findings, source IDs và trạng thái.",
+      "activation": "Khi parent giao task DB."
+    },
+    "merge": {
+      "input": "Kết quả từng worker và version nguồn.",
+      "output": "Evidence chuẩn hóa, phần mâu thuẫn hoặc còn thiếu.",
+      "activation": "Khi nhận kết quả từ các worker."
+    },
+    "gate": {
+      "input": "Evidence bundle, dependency và tiêu chí tích hợp.",
+      "output": "Validated bundle hoặc yêu cầu bổ sung.",
+      "activation": "Trước khi parent kết luận toàn bộ nhiệm vụ."
+    },
+    "done": {
+      "input": "Bundle đã xác minh và các tiêu chí done.",
+      "output": "Báo cáo incident hoàn chỉnh, có nguồn.",
+      "activation": "Khi validator pass."
+    },
+    "partial": {
+      "input": "Kết quả đã có cùng worker lỗi hoặc evidence còn thiếu.",
+      "output": "Partial/incomplete kèm phần chưa xác minh.",
+      "activation": "Khi worker lỗi, hết budget hoặc tích hợp chưa đạt."
+    }
+  },
+  "A08": {
+    "run": {
+      "input": "Run ID, version prompt/model/tool và deadline.",
+      "output": "Thông tin để liên kết các span cùng một run.",
+      "activation": "Khi bắt đầu một trial hoặc task."
+    },
+    "model": {
+      "input": "Context, state và registry.",
+      "output": "Tool proposal hoặc candidate để trace ghi nhận.",
+      "activation": "Khi model được phép ra quyết định."
+    },
+    "exec": {
+      "input": "Tool proposal đã validate và thông tin quyền.",
+      "output": "Result/error, thời gian thực thi và call ID.",
+      "activation": "Khi policy cho phép gọi tool."
+    },
+    "obs": {
+      "input": "Response hoặc error, state trước bước chạy.",
+      "output": "Observation và dấu hiệu có evidence mới hay không.",
+      "activation": "Sau tool call, kể cả timeout."
+    },
+    "gate": {
+      "input": "Candidate, rubric và evidence.",
+      "output": "Pass hoặc incomplete/retry có lý do.",
+      "activation": "Khi Agent muốn kết thúc."
+    },
+    "trace": {
+      "input": "Span IDs, thời gian, trạng thái và dữ liệu đã loại secret.",
+      "output": "Trace có thể đối chiếu đúng run.",
+      "activation": "Ghi xuyên suốt run, redact trước khi lưu/chia sẻ."
+    },
+    "isolate": {
+      "input": "Trace, expected outcome và bước đầu tiên sai.",
+      "output": "Giả thuyết lớp lỗi: prompt, model, tool hoặc runtime.",
+      "activation": "Khi thấy mismatch và cần tái hiện."
+    },
+    "fixture": {
+      "input": "Case input đã xử lý riêng tư, response fixture và assert.",
+      "output": "Regression test tái hiện lỗi trước khi sửa.",
+      "activation": "Khi nguyên nhân có thể kiểm chứng bằng case độc lập."
+    },
+    "eval": {
+      "input": "Thay đổi có chủ đích cùng regression và holdout.",
+      "output": "Số đo trước/sau, quyết định giữ hoặc rollback.",
+      "activation": "Sau sửa, trước khi đề nghị triển khai."
+    },
+    "incomplete": {
+      "input": "Evidence hiện có và tiêu chí chưa đạt.",
+      "output": "Incomplete, không báo completed dựa vào log.",
+      "activation": "Khi final gate fail mà không thể tiếp tục hợp lệ."
+    }
+  },
+  "H01-stop": {
+    "state": {
+      "input": "Run ID, evidence, counters, deadline và các checkpoint.",
+      "output": "State bền vững để kiểm điều kiện dừng.",
+      "activation": "Trước mỗi lần quyết định tiếp tục."
+    },
+    "budget": {
+      "input": "Lượt đã dùng, trần lượt, deadline và quota.",
+      "output": "Allow một lượt hoặc stop reason.",
+      "activation": "Trước khi gửi inference để chặn vượt budget."
+    },
+    "model": {
+      "input": "Context và quyền gọi đã được cấp.",
+      "output": "Action proposal hoặc candidate.\nCounter đã cập nhật.",
+      "activation": "Sau khi budget gate cho phép."
+    },
+    "observe": {
+      "input": "Tool response, candidate hoặc lỗi có cấu trúc.",
+      "output": "Observation được xác minh và lưu.",
+      "activation": "Sau inference/action tương ứng."
+    },
+    "final": {
+      "input": "Candidate, điều kiện done, evidence thật.",
+      "output": "Completed hoặc chuyển kiểm tra tiến độ.",
+      "activation": "Khi có kết quả cần xác minh."
+    },
+    "complete": {
+      "input": "Tất cả tiêu chí bắt buộc đã pass.",
+      "output": "Completed kèm kết quả đã kiểm.",
+      "activation": "Chỉ khi final gate đạt."
+    },
+    "progress": {
+      "input": "State trước và sau lượt, milestone, evidence và streak.",
+      "output": "Reset streak nếu thực sự tiến triển.\nDừng khi chạm ngưỡng no-progress.",
+      "activation": "Khi chưa hoàn thành và cần quyết định lặp tiếp."
+    },
+    "denied": {
+      "input": "Tool/action bị từ chối và điều kiện quyền thiếu.",
+      "output": "Blocked hoặc yêu cầu user phê duyệt hợp lệ.",
+      "activation": "Khi policy deny, không được lách bằng retry."
+    },
+    "incomplete": {
+      "input": "Evidence đã có, phần thiếu và stop reason.",
+      "output": "Incomplete kèm dữ liệu đã xác minh.",
+      "activation": "Khi hết budget, deadline hoặc no-progress."
+    }
+  },
+  "topic-00-01": {
+    "n00": {
+      "input": "Văn bản đầu vào và từ vựng của tokenizer.",
+      "output": "Chuỗi token ID theo tokenizer của model.",
+      "activation": "Khi runtime nhận prompt mới."
+    },
+    "n10": {
+      "input": "Token ID cùng bảng embedding đã học.",
+      "output": "Vector biểu diễn cho từng token.",
+      "activation": "Ở bước đầu và các token mới trong vòng decode."
+    },
+    "n11": {
+      "input": "Vector token và thông tin chỉ số vị trí.",
+      "output": "Biểu diễn thứ tự phù hợp kiến trúc model.",
+      "activation": "Khi chuẩn bị hidden state cho khối decoder."
+    },
+    "n20": {
+      "input": "Hidden states, Q/K/V và causal mask.",
+      "output": "Vector kết hợp ngữ cảnh từ vị trí được phép.",
+      "activation": "Trong mỗi decoder layer, trước FFN theo kiến trúc minh họa."
+    },
+    "n21": {
+      "input": "Hidden state sau attention.",
+      "output": "Hidden state đã qua phép biến đổi phi tuyến theo token.",
+      "activation": "Trong mỗi decoder layer.\nResidual và normalization tùy kiến trúc."
+    },
+    "n30": {
+      "input": "Hidden state cuối ở vị trí cần dự đoán.",
+      "output": "Logits trên toàn bộ từ vựng.",
+      "activation": "Khi decoder hoàn tất biến đổi."
+    },
+    "n40": {
+      "input": "Logits và cấu hình decoding như temperature.",
+      "output": "Token ID được chọn theo chính sách chọn token.",
+      "activation": "Mỗi bước cần sinh token mới."
+    },
+    "n41": {
+      "input": "Token vừa chọn và chuỗi context hiện có.",
+      "output": "Chuỗi context cập nhật cùng quyết định tiếp tục hoặc dừng.",
+      "activation": "Lặp nếu chưa gặp stop và còn ngân sách output."
+    },
+    "nx": {
+      "input": "Các token đã sinh và tokenizer tương ứng.",
+      "output": "Văn bản giải mã để kiểm chứng nếu nghiệp vụ yêu cầu.",
+      "activation": "Khi chạm điều kiện dừng của generation."
+    }
+  },
+  "topic-00-02": {
+    "n00": {
+      "input": "Quy tắc hệ thống và developer instructions.",
+      "output": "Chỉ dẫn phải được bảo toàn trong context mới.",
+      "activation": "Khi khởi tạo và khi lắp lại context."
+    },
+    "n01": {
+      "input": "Các lượt cũ, tool results và lịch sử chat.",
+      "output": "Lịch sử ứng viên để chọn hoặc rút gọn.",
+      "activation": "Khi context manager chuẩn bị inference."
+    },
+    "n02": {
+      "input": "Câu hỏi mới và tài liệu được phép truy hồi.",
+      "output": "Thông tin mới cần giải quyết task.",
+      "activation": "Khi user hỏi hoặc tool cung cấp evidence."
+    },
+    "n10": {
+      "input": "Tổng token của instructions, history, evidence và phần dự trữ output.",
+      "output": "Quyết định giữ đủ, rút gọn hoặc retrieve.",
+      "activation": "Trước khi gửi context vào model."
+    },
+    "n11": {
+      "input": "Lịch sử dài, mục tiêu và giới hạn token.",
+      "output": "Bản tóm tắt chọn lọc, có thể mất chi tiết.",
+      "activation": "Khi context dài hoặc chính sách compaction kích hoạt."
+    },
+    "n12": {
+      "input": "Câu hỏi, actor, source ID và kho evidence gốc.",
+      "output": "Đoạn nguồn liên quan, đúng quyền.",
+      "activation": "Khi summary không đủ hoặc cần điều kiện chính xác."
+    },
+    "n20": {
+      "input": "Instructions, summary, recent và nguồn truy hồi.",
+      "output": "Context được lắp theo budget đã kiểm.",
+      "activation": "Sau chọn lọc, trước inference."
+    },
+    "n21": {
+      "input": "Context hiện hành và cấu hình model.",
+      "output": "Candidate answer hoặc action proposal.",
+      "activation": "Khi context mới đã nằm trong budget."
+    },
+    "nx": {
+      "input": "Claim thiếu evidence hoặc điều kiện quan trọng.",
+      "output": "Câu hỏi bổ sung hoặc trạng thái chưa đủ dữ liệu.",
+      "activation": "Khi không thể truy hồi thông tin đáng tin cậy."
+    }
+  },
+  "topic-00-03": {
+    "n00": {
+      "input": "Corpus huấn luyện và kiến trúc model.",
+      "output": "Trọng số đã học mẫu ngôn ngữ.",
+      "activation": "Trong giai đoạn huấn luyện, không phải mỗi request."
+    },
+    "n01": {
+      "input": "Model nền và tập dữ liệu fine-tuning có nhãn.",
+      "output": "Artifact trọng số hoặc adapter đã cập nhật.",
+      "activation": "Khi cần thay đổi hành vi có bằng chứng đánh giá."
+    },
+    "n10": {
+      "input": "Kiến trúc, weights và version đã đóng gói.",
+      "output": "Model artifact có thể dùng inference.",
+      "activation": "Sau train/fine-tune và đóng gói."
+    },
+    "n20": {
+      "input": "Task, chỉ dẫn và ví dụ trong request.",
+      "output": "Context hướng dẫn model sinh kết quả.",
+      "activation": "Mỗi request cần định hướng hành vi."
+    },
+    "n21": {
+      "input": "Câu hỏi và kho tài liệu có version.",
+      "output": "Đoạn nguồn phù hợp cho context.",
+      "activation": "Khi cần kiến thức mới hoặc dữ liệu riêng được phép."
+    },
+    "n22": {
+      "input": "Artifact model và context đã chuẩn bị.",
+      "output": "Candidate output.",
+      "activation": "Sau khi model đã được nạp."
+    },
+    "n30": {
+      "input": "Tập case chưa dùng để huấn luyện, tiêu chí và candidate.",
+      "output": "Số đo correctness, cost, latency.",
+      "activation": "Trước khi quyết định triển khai phiên bản."
+    },
+    "nx": {
+      "input": "Holdout fail hoặc giới hạn production chưa đạt.",
+      "output": "Giữ phiên bản cũ và cải tiến có kiểm chứng.",
+      "activation": "Khi không đạt tiêu chí phát hành."
+    },
+    "ny": {
+      "input": "Holdout pass và số đo chi phí, độ trễ.",
+      "output": "Quyết định tiếp tục đánh giá production.",
+      "activation": "Khi đủ tiêu chí holdout.\nKhông mặc định mọi case production đều đúng."
+    }
+  },
+  "topic-00-04": {
+    "n00": {
+      "input": "Hidden state cuối và LM head.",
+      "output": "Điểm thô của từng token.",
+      "activation": "Mỗi bước dự đoán token tiếp theo."
+    },
+    "n01": {
+      "input": "Logits và tham số temperature.",
+      "output": "Phân phối có độ tập trung thay đổi.",
+      "activation": "Khi decoding dùng temperature phù hợp."
+    },
+    "n10": {
+      "input": "Các token đã có điểm và tham số k.",
+      "output": "Tập tối đa k ứng viên điểm cao.",
+      "activation": "Khi top-k được cấu hình."
+    },
+    "n11": {
+      "input": "Phân phối và ngưỡng tích lũy p.",
+      "output": "Tập token đạt ngưỡng tổng xác suất.",
+      "activation": "Khi top-p được cấu hình.\nThứ tự xử lý tùy runtime."
+    },
+    "n20": {
+      "input": "Tập ứng viên sau lọc và chính sách chọn.",
+      "output": "Token ID đã chọn.",
+      "activation": "Khi decoding thực hiện lấy mẫu hoặc chọn xác định."
+    },
+    "n21": {
+      "input": "Token mới và chuỗi đã sinh.",
+      "output": "Chuỗi cập nhật cho lượt tiếp theo.",
+      "activation": "Khi chưa chạm stop condition."
+    },
+    "nx": {
+      "input": "Chuỗi token và tokenizer.",
+      "output": "Văn bản cuối cần kiểm nếu nghiệp vụ yêu cầu.",
+      "activation": "Khi kết thúc generation."
+    }
+  },
+  "topic-00-05": {
+    "n00": {
+      "input": "Yêu cầu, actor và quy tắc nghiệp vụ.",
+      "output": "Request đã xác định scope.",
+      "activation": "Khi backend nhận tác vụ AI."
+    },
+    "n01": {
+      "input": "Request nội bộ, schema và cấu hình provider.",
+      "output": "Request phù hợp contract của runtime.",
+      "activation": "Khi cần chuyển đổi giao thức hoặc format."
+    },
+    "n10": {
+      "input": "Capability, dữ liệu, quyền, cost và latency.",
+      "output": "Runtime được chọn hoặc quyết định blocked.",
+      "activation": "Trước mỗi inference hoặc fallback."
+    },
+    "n20": {
+      "input": "Request được phép gửi cloud, model/version.",
+      "output": "Response, usage và lỗi từ provider.",
+      "activation": "Khi dữ liệu được phép ra ngoài và cloud phù hợp."
+    },
+    "n21": {
+      "input": "Request và model đã nạp ở máy local.",
+      "output": "Response và tài nguyên runtime tiêu thụ.",
+      "activation": "Khi local được chọn và đủ capability."
+    },
+    "n30": {
+      "input": "Response từ runtime, schema provider và usage.",
+      "output": "Format nội bộ thống nhất, lỗi được bảo toàn.",
+      "activation": "Khi runtime trả kết quả."
+    },
+    "n31": {
+      "input": "Candidate, contract, quyền và quy tắc nghiệp vụ.",
+      "output": "Validated result hoặc lỗi cụ thể.",
+      "activation": "Trước khi đưa kết quả vào nghiệp vụ."
+    },
+    "nx": {
+      "input": "Vi phạm policy, schema hoặc evidence.",
+      "output": "Blocked/invalid và lý do.",
+      "activation": "Khi điều kiện bắt buộc không đạt."
+    },
+    "ny": {
+      "input": "Candidate đã qua validation.",
+      "output": "Kết quả hợp lệ theo contract được kiểm.",
+      "activation": "Khi validator pass."
+    }
+  },
+  "topic-00-06": {
+    "n00": {
+      "input": "Instructions, schema và phần prompt ít thay đổi.",
+      "output": "Prefix có thể so khớp theo cơ chế cache.",
+      "activation": "Khi thiết kế request lặp nhiều lần."
+    },
+    "n01": {
+      "input": "User input và evidence mới.",
+      "output": "Phần context thay đổi của request.",
+      "activation": "Mỗi nhiệm vụ hoặc lượt chat mới."
+    },
+    "n10": {
+      "input": "Prefix hiện tại và cache đủ điều kiện.",
+      "output": "Compute prefix dùng lại hoặc cache miss.",
+      "activation": "Khi prefix khớp và provider hỗ trợ."
+    },
+    "n11": {
+      "input": "Context đã chuẩn bị và cấu hình model.",
+      "output": "Token mới của riêng request.",
+      "activation": "Khi inference bắt đầu, kể cả cache hit."
+    },
+    "n20": {
+      "input": "Các token hoặc event từng phần.",
+      "output": "Hiển thị tạm thời, chưa phải kết quả hoàn chỉnh.",
+      "activation": "Khi stream gửi event trong lúc sinh."
+    },
+    "n21": {
+      "input": "Final event và toàn bộ output đã nhận.",
+      "output": "Candidate đủ để validate hoặc lỗi incomplete.",
+      "activation": "Khi stream kết thúc."
+    },
+    "n22": {
+      "input": "Timing và token usage do runtime ghi nhận.",
+      "output": "Cache hit, TTFB và chi phí quan sát được.",
+      "activation": "Sau hoặc trong quá trình request."
+    },
+    "nx": {
+      "input": "Stream bị ngắt hoặc output chưa hợp lệ.",
+      "output": "Incomplete, không commit side effect.",
+      "activation": "Khi thiếu final hợp lệ hoặc gate fail."
+    }
+  },
+  "topic-G1-01": {
+    "n00": {
+      "input": "Quy tắc app, vai trò và giới hạn.",
+      "output": "Instructions ổn định.",
+      "activation": "Trước khi nhận dữ liệu tác vụ."
+    },
+    "n01": {
+      "input": "Ảnh hoặc text hóa đơn từ user.",
+      "output": "Dữ liệu cụ thể để trích xuất.",
+      "activation": "Khi user gửi yêu cầu."
+    },
+    "n02": {
+      "input": "Danh sách field, kiểu và điều kiện thiếu dữ liệu.",
+      "output": "Contract đầu ra cần đạt.",
+      "activation": "Trước khi gọi model."
+    },
+    "n03": {
+      "input": "Mục tiêu, reader, quy tắc thiếu field và ví dụ.",
+      "output": "Chỉ dẫn rõ hành động và điều kiện.",
+      "activation": "Khi xây prompt, không dùng viết hoa thay logic."
+    },
+    "n10": {
+      "input": "Instructions, hóa đơn và contract.",
+      "output": "Candidate JSON vendor/currency/amount.",
+      "activation": "Khi prompt và dữ liệu đã sẵn sàng."
+    },
+    "n11": {
+      "input": "Candidate JSON, evidence và quy tắc tiền tệ.",
+      "output": "Validated result hoặc lý do review.",
+      "activation": "Trước khi hiển thị hoặc ghi sổ."
+    },
+    "n20": {
+      "input": "Output đã được backend xác minh.",
+      "output": "Các field hiển thị được cho user.",
+      "activation": "Khi validation đạt."
+    },
+    "nx": {
+      "input": "Field sai hoặc không đủ evidence.",
+      "output": "Review, không ghi sổ.",
+      "activation": "Khi schema hoặc nghiệp vụ không đạt."
+    }
+  },
+  "topic-G1-02": {
+    "n00": {
+      "input": "Chỉ dẫn và input test, không có mẫu.",
+      "output": "Prompt zero-shot.",
+      "activation": "Khi tạo baseline."
+    },
+    "n01": {
+      "input": "Cùng chỉ dẫn và các ví dụ độc lập với test.",
+      "output": "Prompt few-shot.",
+      "activation": "Khi tạo phương án so sánh."
+    },
+    "n10": {
+      "input": "Case mới có nhãn, gồm positive và negative.",
+      "output": "Holdout dataset.",
+      "activation": "Trước khi chạy đo, không dùng lại mẫu trong prompt."
+    },
+    "n11": {
+      "input": "Hai prompt, cùng model/config và cùng holdout.",
+      "output": "Trial outputs có nhãn variant.",
+      "activation": "Khi điều kiện thử tương đương."
+    },
+    "n20": {
+      "input": "Output, expected label và validation.",
+      "output": "Số đúng/sai/invalid.",
+      "activation": "Khi chấm từng trial."
+    },
+    "n21": {
+      "input": "Nhãn thật và nhãn dự đoán.",
+      "output": "Ma trận nhầm lẫn, lỗi theo lớp.",
+      "activation": "Sau khi có kết quả chấm."
+    },
+    "nx": {
+      "input": "Chỉ số, sample size và kiểm tra overlap.",
+      "output": "Kết luận có giới hạn về cải thiện.",
+      "activation": "Khi đủ trial và dữ liệu độc lập."
+    }
+  },
+  "topic-G1-03": {
+    "n00": {
+      "input": "Chính sách đáng tin cậy của ứng dụng.",
+      "output": "Giới hạn hành động và mục tiêu.",
+      "activation": "Trước khi đọc nội dung bên ngoài."
+    },
+    "n01": {
+      "input": "Website, tin nhắn, file và tool result.",
+      "output": "Dữ liệu được xem như untrusted.",
+      "activation": "Khi nhận nội dung không do app kiểm soát."
+    },
+    "n10": {
+      "input": "Context chứa chỉ dẫn và dữ liệu ngoài.",
+      "output": "Action proposal chưa được cấp quyền.",
+      "activation": "Khi model quyết định bước tiếp theo."
+    },
+    "n20": {
+      "input": "Actor, proposal, tool/resource và scope.",
+      "output": "Allow hoặc deny từ ứng dụng.",
+      "activation": "Trước action, không tin chỉ dẫn trong dữ liệu."
+    },
+    "n21": {
+      "input": "Nội dung sẽ gửi và đích nhận.",
+      "output": "Payload đã lọc hoặc chặn.",
+      "activation": "Trước khi chia sẻ dữ liệu ra ngoài."
+    },
+    "n22": {
+      "input": "Lệnh đã allow và tài nguyên được phép.",
+      "output": "Kết quả giới hạn trong sandbox.",
+      "activation": "Khi đủ quyền thực thi."
+    },
+    "n30": {
+      "input": "Action đã pass các gate.",
+      "output": "Kết quả được thực hiện trong scope.",
+      "activation": "Khi mọi kiểm tra bắt buộc đạt."
+    },
+    "nx": {
+      "input": "Action ngoài quyền hoặc đích không hợp lệ.",
+      "output": "Blocked và lý do.",
+      "activation": "Khi bất kỳ gate nào deny."
+    }
+  },
+  "topic-G1-04": {
+    "n00": {
+      "input": "Candidate JSON từ model.",
+      "output": "Kết quả chưa xác minh.",
+      "activation": "Khi model trả dữ liệu."
+    },
+    "n10": {
+      "input": "Candidate và schema required/type.",
+      "output": "Pass/fail cấu trúc.",
+      "activation": "Trước khi kiểm nghiệp vụ."
+    },
+    "n11": {
+      "input": "Field đúng kiểu và policy, range.",
+      "output": "Pass/fail rule nghiệp vụ.",
+      "activation": "Khi schema hợp lệ."
+    },
+    "n12": {
+      "input": "Claim/field và source tương ứng.",
+      "output": "Xác minh nội dung được nguồn hỗ trợ.",
+      "activation": "Khi nhiệm vụ cần grounding/evidence."
+    },
+    "n20": {
+      "input": "Candidate pass cả schema, nghiệp vụ và evidence.",
+      "output": "Kết quả đủ điều kiện hiển thị/draft.",
+      "activation": "Khi mọi gate yêu cầu đạt."
+    },
+    "nx": {
+      "input": "Refusal, incomplete hoặc validation fail.",
+      "output": "Repair bounded hoặc manual review.",
+      "activation": "Khi không đạt một điều kiện bắt buộc."
+    }
+  },
+  "topic-G2-01": {
+    "n00": {
+      "input": "Metadata và nội dung SKILL.md.",
+      "output": "Hướng dẫn quy trình chính.",
+      "activation": "Khi skill phù hợp task."
+    },
+    "n10": {
+      "input": "Reference đã khai báo và câu hỏi cụ thể.",
+      "output": "Rubric/quy tắc bổ sung.",
+      "activation": "Khi bước hiện tại cần chi tiết."
+    },
+    "n11": {
+      "input": "Script có nguồn, arguments và quyền thực thi.",
+      "output": "Chương trình hỗ trợ thao tác.",
+      "activation": "Khi workflow cần chạy script."
+    },
+    "n12": {
+      "input": "Template hoặc asset đã kiểm tra.",
+      "output": "Mẫu đầu ra để dùng lại.",
+      "activation": "Khi task cần đúng định dạng."
+    },
+    "n20": {
+      "input": "Task intent và catalog metadata.",
+      "output": "Skill được chọn và tài nguyên cần đọc.",
+      "activation": "Khi task khớp mô tả."
+    },
+    "n21": {
+      "input": "Chỉ dẫn skill và tool proposal.",
+      "output": "Kết quả tool đúng scope.",
+      "activation": "Chỉ khi runtime cho phép."
+    },
+    "nx": {
+      "input": "Script/tool thiếu quyền hoặc ngoài scope.",
+      "output": "Denied kèm lý do.",
+      "activation": "Khi policy runtime chặn."
+    }
+  },
+  "topic-G2-02": {
+    "n00": {
+      "input": "Tên, mô tả của các skill và task intent.",
+      "output": "Ứng viên skill phù hợp.",
+      "activation": "Khi định tuyến task."
+    },
+    "n10": {
+      "input": "Skill được chọn và nội dung SKILL.md.",
+      "output": "Quy trình chính đưa vào context.",
+      "activation": "Chỉ khi metadata phù hợp."
+    },
+    "n20": {
+      "input": "Quy trình chính và tên reference/script cần thiết.",
+      "output": "Chi tiết hoặc công cụ phục vụ bước hiện tại.",
+      "activation": "Khi có nhu cầu cụ thể, không đọc toàn bộ thư mục."
+    },
+    "n30": {
+      "input": "Instructions cùng tài nguyên liên quan được chọn.",
+      "output": "Context gọn, đủ evidence cần thiết.",
+      "activation": "Trước khi model thực hiện task."
+    },
+    "nx": {
+      "input": "Tài nguyên cần nhưng không có hoặc không đủ quyền.",
+      "output": "Blocked/thiếu dữ liệu, yêu cầu bổ sung.",
+      "activation": "Khi không thể thực hiện đúng skill contract."
+    }
+  },
+  "topic-G2-03": {
+    "n00": {
+      "input": "Case có nhãn cần skill.",
+      "output": "Ground truth positive.",
+      "activation": "Khi xây tập eval trigger."
+    },
+    "n01": {
+      "input": "Case không cần skill hoặc dễ nhầm.",
+      "output": "Ground truth negative.",
+      "activation": "Khi xây tập eval trigger."
+    },
+    "n10": {
+      "input": "Intent của từng case và metadata.",
+      "output": "Quyết định selected/not selected.",
+      "activation": "Khi chạy thử router."
+    },
+    "n20": {
+      "input": "Số chọn đúng và tổng số đã chọn.",
+      "output": "Precision của trigger.",
+      "activation": "Khi có dự đoán và nhãn, mẫu số khác 0."
+    },
+    "n21": {
+      "input": "Số chọn đúng và tổng số cần chọn.",
+      "output": "Recall của trigger.",
+      "activation": "Khi có dự đoán và nhãn, mẫu số khác 0."
+    },
+    "n30": {
+      "input": "Kết quả task, chi phí và lỗi từng run.",
+      "output": "Outcome evidence.",
+      "activation": "Sau khi thực thi skill đã chọn."
+    },
+    "nx": {
+      "input": "Precision, recall và outcome.",
+      "output": "Chẩn đoán lỗi trigger hay thực thi.",
+      "activation": "Khi tổng hợp đánh giá."
+    }
+  },
+  "topic-G2-04": {
+    "n00": {
+      "input": "Yêu cầu review và mục đích chưa rõ.",
+      "output": "Intent hoặc câu hỏi làm rõ.",
+      "activation": "Khi nhận task review."
+    },
+    "n10": {
+      "input": "Tiêu chí giao diện, layout và accessibility.",
+      "output": "Skill UI phù hợp.",
+      "activation": "Khi task cần đánh giá UI."
+    },
+    "n11": {
+      "input": "Tiêu chí auth, quyền và side effect.",
+      "output": "Skill security phù hợp.",
+      "activation": "Khi task cần đánh giá bảo mật."
+    },
+    "n20": {
+      "input": "Mô tả các skill và intent đã xác nhận.",
+      "output": "Lựa chọn hoặc yêu cầu làm rõ.",
+      "activation": "Khi intent có thể khớp nhiều skill."
+    },
+    "n30": {
+      "input": "Skill đã chọn và tài nguyên liên quan.",
+      "output": "Quy trình đúng phạm vi.",
+      "activation": "Khi đủ thông tin để định tuyến."
+    },
+    "nx": {
+      "input": "Intent mơ hồ hoặc không đủ scope.",
+      "output": "Câu hỏi xác định phạm vi.",
+      "activation": "Khi chọn một skill có thể gây sai tác vụ."
+    }
+  },
+  "topic-G2-05": {
+    "n00": {
+      "input": "Intent review/test và quy trình skill.",
+      "output": "Tool/action đề xuất.",
+      "activation": "Khi cần thực hiện một bước."
+    },
+    "n10": {
+      "input": "Tên tool, actor, arguments và phạm vi.",
+      "output": "Call request chưa thực thi.",
+      "activation": "Khi model hoặc script đề xuất."
+    },
+    "n20": {
+      "input": "Request và policy/schema.",
+      "output": "Allow, deny hoặc cần approval.",
+      "activation": "Trước khi gọi tool."
+    },
+    "n21": {
+      "input": "Hành động có hậu quả và phạm vi xin phép.",
+      "output": "Approval hoặc quyết định chờ/dừng.",
+      "activation": "Khi policy yêu cầu xác nhận."
+    },
+    "n30": {
+      "input": "Request pass schema/scope và approval nếu cần.",
+      "output": "Kết quả hoặc lỗi thực thi.",
+      "activation": "Chỉ khi đủ điều kiện."
+    },
+    "n31": {
+      "input": "Request bị chặn hoặc không được duyệt.",
+      "output": "Blocked/draft không side effect.",
+      "activation": "Khi validation hoặc approval fail."
+    }
+  },
+  "topic-G2-06": {
+    "n00": {
+      "input": "Task và contract đầu ra.",
+      "output": "Candidate do model hoặc script tạo.",
+      "activation": "Khi lần chạy được phép."
+    },
+    "n10": {
+      "input": "Candidate, expected output và rubric.",
+      "output": "Kết quả kiểm độc lập.",
+      "activation": "Trước khi xác nhận hoàn thành."
+    },
+    "n20": {
+      "input": "Các test bắt buộc đạt.",
+      "output": "Kết quả theo tiêu chí done.",
+      "activation": "Khi tất cả test bắt buộc của candidate đều pass."
+    },
+    "n21": {
+      "input": "Các test fail và diagnostics.",
+      "output": "Feedback để repair đúng lỗi.",
+      "activation": "Khi test fail và còn budget."
+    },
+    "n30": {
+      "input": "Bản sửa và test cũ/mới.",
+      "output": "Regression outcome.",
+      "activation": "Sau mỗi repair, trước khi kết luận."
+    },
+    "nx": {
+      "input": "Failure evidence và budget đã hết.",
+      "output": "Incomplete, giữ expected gốc.",
+      "activation": "Khi không thể tiếp tục đúng giới hạn."
+    },
+    "ny": {
+      "input": "Kết quả đủ test bắt buộc.",
+      "output": "Completed kèm evidence.",
+      "activation": "Khi kiểm chứng đã đạt."
+    }
+  },
+  "topic-G2-07": {
+    "n00": {
+      "input": "Skill v1 đã pin version.",
+      "output": "Baseline để so sánh.",
+      "activation": "Trước khi sửa skill."
+    },
+    "n01": {
+      "input": "Skill v2 thay đổi trigger/quy trình.",
+      "output": "Candidate version.",
+      "activation": "Khi có thay đổi cần đánh giá."
+    },
+    "n10": {
+      "input": "Cùng case, model và điều kiện test.",
+      "output": "Metrics từng version.",
+      "activation": "Khi kiểm chứng thay đổi."
+    },
+    "n11": {
+      "input": "Script, quyền, nguồn và diff của skill.",
+      "output": "Review findings.",
+      "activation": "Trước rollout phiên bản skill mới, kể cả script."
+    },
+    "n20": {
+      "input": "Metrics và điều kiện production.",
+      "output": "Quyết định rollout có kiểm soát.",
+      "activation": "Khi mọi tiêu chí bắt buộc đạt."
+    },
+    "n21": {
+      "input": "Regression fail hoặc review không đạt.",
+      "output": "Giữ v1 hoặc sửa v2.",
+      "activation": "Khi chưa có bằng chứng cải thiện an toàn."
+    }
+  },
+  "topic-G3-01": {
+    "n00": {
+      "input": "Tên hàm, mô tả và schema order_id.",
+      "output": "Tool contract để model chọn.",
+      "activation": "Khi đăng ký function."
+    },
+    "n01": {
+      "input": "User hỏi trạng thái đơn hàng.",
+      "output": "Intent cùng thông tin đơn cần tra.",
+      "activation": "Khi nhận request."
+    },
+    "n10": {
+      "input": "Model context và schema tool.",
+      "output": "Call ID, tên function, arguments.",
+      "activation": "Khi model chọn gọi function."
+    },
+    "n20": {
+      "input": "Call proposal, actor và ACL.",
+      "output": "Allow hoặc deny.",
+      "activation": "Trước khi backend truy cập đơn."
+    },
+    "n21": {
+      "input": "Validated call và credentials đúng scope.",
+      "output": "Kết quả API/DB hoặc lỗi.",
+      "activation": "Chỉ khi gate cho phép."
+    },
+    "n30": {
+      "input": "Status, evidence và call ID.",
+      "output": "Observation liên kết với request.",
+      "activation": "Khi executor trả response."
+    },
+    "n31": {
+      "input": "Observation đã kiểm, user request.",
+      "output": "Câu trả lời có căn cứ.",
+      "activation": "Khi có dữ liệu đủ để trả lời."
+    },
+    "nx": {
+      "input": "Args sai hoặc quyền không hợp lệ.",
+      "output": "Blocked, yêu cầu sửa hoặc cấp quyền.",
+      "activation": "Khi gate deny.\nKhông đoán trạng thái đơn."
+    }
+  },
+  "topic-G3-02": {
+    "n00": {
+      "input": "Cấu hình tool choice none và prompt.",
+      "output": "Text response, không tool call.",
+      "activation": "Khi ứng dụng chủ ý không cho gọi tool."
+    },
+    "n01": {
+      "input": "Cấu hình auto, prompt, tool schema.",
+      "output": "Tool proposal hoặc text response.",
+      "activation": "Khi model được lựa chọn cách trả lời."
+    },
+    "n02": {
+      "input": "Required/named và schema provider hỗ trợ.",
+      "output": "Call tool theo ràng buộc.",
+      "activation": "Khi task bắt buộc dùng tool cụ thể."
+    },
+    "n10": {
+      "input": "Tên tool, args, actor, budget và key.",
+      "output": "Kết quả thực thi hoặc lỗi phân loại.",
+      "activation": "Khi args và quyền đã qua kiểm tra."
+    },
+    "n20": {
+      "input": "Tool trả kết quả nghiệp vụ.",
+      "output": "Observation thành công.",
+      "activation": "Khi thực thi hoàn tất."
+    },
+    "n21": {
+      "input": "Timeout hoặc lỗi tạm thời và budget.",
+      "output": "Retry có backoff/jitter nếu an toàn.",
+      "activation": "Khi lỗi có thể hồi phục và không vượt giới hạn."
+    },
+    "n22": {
+      "input": "Sai schema hoặc forbidden.",
+      "output": "Sửa input nếu phù hợp hoặc dừng.",
+      "activation": "Khi lỗi vĩnh viễn hoặc không đủ quyền."
+    },
+    "n30": {
+      "input": "Observation và state, budget còn lại.",
+      "output": "Tiếp tục hoặc kết thúc có lý do.",
+      "activation": "Sau thành công/lỗi tùy chính sách."
+    }
+  },
+  "topic-G3-03": {
+    "n00": {
+      "input": "User request, model và chính sách ứng dụng.",
+      "output": "Request đến MCP client phù hợp.",
+      "activation": "Khi tác vụ cần capability bên ngoài."
+    },
+    "n01": {
+      "input": "MCP request và cấu hình transport.",
+      "output": "Thông điệp protocol tới server.",
+      "activation": "Khi ứng dụng cần gọi capability."
+    },
+    "n10": {
+      "input": "Thông tin server qua discover theo revision được học.",
+      "output": "Versions/capabilities được công bố.",
+      "activation": "Ở revision MCP trong bài học, server phải hỗ trợ server/discover.\nClient có thể gọi trước hoặc bỏ qua."
+    },
+    "n11": {
+      "input": "Request tools/list và metadata liên quan.",
+      "output": "Danh sách tool/schema, thông tin cache.",
+      "activation": "Khi cần phát hiện hoặc refresh công cụ."
+    },
+    "n20": {
+      "input": "Protocol version và client metadata phù hợp.",
+      "output": "Request metadata dùng để giao tiếp theo revision.",
+      "activation": "Khi gửi request cần metadata."
+    },
+    "n21": {
+      "input": "Tool name, args, metadata và transport.",
+      "output": "Tool call gửi tới MCP server.",
+      "activation": "Khi client đã chọn tool và app kiểm quyền."
+    },
+    "n30": {
+      "input": "Server response đã complete.",
+      "output": "Tool result/dữ liệu cuối, vẫn cần kiểm nghiệp vụ.",
+      "activation": "Khi server hoàn tất xử lý."
+    },
+    "n31": {
+      "input": "Response input_required và input requests.",
+      "output": "Yêu cầu bổ sung để client xử lý MRTR.",
+      "activation": "Khi server cần thêm thông tin."
+    },
+    "n40": {
+      "input": "Tool response, state và policy của app.",
+      "output": "Observation, candidate hoặc bước hợp lệ tiếp theo.",
+      "activation": "Khi client chuyển dữ liệu về runtime."
+    },
+    "nx": {
+      "input": "Lỗi protocol, thiếu input/quyền hoặc stop policy.",
+      "output": "Incomplete và lý do thật.",
+      "activation": "Khi không thể tiếp tục đúng scope."
+    }
+  },
+  "topic-G3-04": {
+    "n00": {
+      "input": "Loại capability: tools/resources/prompts và request tương ứng.",
+      "output": "Request primitive đúng loại.",
+      "activation": "Khi app chọn cách dùng capability."
+    },
+    "n10": {
+      "input": "Primitive, metadata và transport.",
+      "output": "Request gửi server.",
+      "activation": "Khi đã có request hợp lệ."
+    },
+    "n11": {
+      "input": "Request từ client và thông tin xác thực phù hợp.",
+      "output": "Complete, input_required hoặc lỗi.",
+      "activation": "Khi server xử lý capability."
+    },
+    "n20": {
+      "input": "Input requests và handle state nếu có.",
+      "output": "Yêu cầu hiển thị qua Elicitation UI.",
+      "activation": "Khi server cần thêm input theo MRTR."
+    },
+    "n21": {
+      "input": "Câu hỏi bổ sung và quyết định của user.",
+      "output": "Input responses hoặc decline/cancel.",
+      "activation": "Khi UI yêu cầu phản hồi."
+    },
+    "n22": {
+      "input": "Request gốc, ID mới, inputResponses và requestState nếu có.",
+      "output": "Request tiếp tục xử lý cùng tác vụ.",
+      "activation": "Khi client nhận đủ input hợp lệ."
+    },
+    "n30": {
+      "input": "Kết quả server đã đủ input.",
+      "output": "Complete response.",
+      "activation": "Khi server hoàn thành task."
+    },
+    "n32": {
+      "input": "Decline, cancel, thiếu quyền hoặc lỗi.",
+      "output": "Stop/incomplete, không lách quyền.",
+      "activation": "Khi vòng MRTR không thể tiếp tục hợp lệ."
+    }
+  },
+  "topic-G3-05": {
+    "n00": {
+      "input": "Credential/session hợp lệ của user A.",
+      "output": "Actor A đã xác thực.",
+      "activation": "Khi ứng dụng nhận yêu cầu."
+    },
+    "n01": {
+      "input": "Prompt và arguments model sinh owner_id=B.",
+      "output": "Proposal truy cập resource B chưa có quyền.",
+      "activation": "Khi model đề xuất tra dữ liệu."
+    },
+    "n10": {
+      "input": "Credential và issuer tin cậy.",
+      "output": "Danh tính của caller hoặc lỗi auth.",
+      "activation": "Trước khi xử lý request có bảo vệ."
+    },
+    "n11": {
+      "input": "Actor, scope và resource ID.",
+      "output": "Quyết định có quyền hay không.",
+      "activation": "Trước khi đọc/ghi resource."
+    },
+    "n12": {
+      "input": "Metadata client/issuer và credentials.",
+      "output": "Credential được kiểm tra phù hợp issuer.",
+      "activation": "Khi thiết lập hoặc kiểm tra authorization MCP."
+    },
+    "n20": {
+      "input": "Actor và resource được phép.",
+      "output": "Dữ liệu tối thiểu đúng scope.",
+      "activation": "Khi authorization pass."
+    },
+    "n21": {
+      "input": "Actor A cố truy cập resource của B ngoài scope.",
+      "output": "Deny, không trả dữ liệu B.",
+      "activation": "Khi ACL xác định actor không được phép sử dụng resource."
+    },
+    "n30": {
+      "input": "Actor, action và outcome đã loại secret.",
+      "output": "Audit record để truy vết.",
+      "activation": "Sau quyết định allow/deny."
+    }
+  },
+  "topic-G3-06": {
+    "n00": {
+      "input": "Mục tiêu, incident và policy cần kiểm tra.",
+      "output": "Subtask truy xuất và subtask chuyên môn.",
+      "activation": "Khi yêu cầu cần nhiều capability."
+    },
+    "n10": {
+      "input": "Tool/resource contract, query và quyền.",
+      "output": "Policy hoặc dữ liệu từ API.",
+      "activation": "Khi cần đọc thông tin hệ thống."
+    },
+    "n11": {
+      "input": "Task ID, contract và tối thiểu context.",
+      "output": "Tiến độ và artifact từ agent khác.",
+      "activation": "Khi cần agent chuyên gia ngoài ứng dụng."
+    },
+    "n20": {
+      "input": "Tool result, artifact và evidence.",
+      "output": "Kết quả chuẩn hóa đã kiểm quyền/status.",
+      "activation": "Khi nhận phản hồi từ cả hai phía."
+    },
+    "n30": {
+      "input": "Bundle đã kiểm với tiêu chí outcome.",
+      "output": "Báo cáo có thể xác minh.",
+      "activation": "Khi evidence cần thiết đủ."
+    },
+    "nx": {
+      "input": "Worker/tool fail hoặc evidence thiếu.",
+      "output": "Partial kèm phần đã xác minh.",
+      "activation": "Khi không thể tổng hợp đủ trong phạm vi."
+    }
+  },
+  "topic-G5-01": {
+    "n00": {
+      "input": "Ba nhiệm vụ, thời gian dự kiến, dependency và source version.",
+      "output": "Kế hoạch phân bổ worker.",
+      "activation": "Khi có nhiều phần có thể làm độc lập."
+    },
+    "n10": {
+      "input": "Task network và snapshot được phép.",
+      "output": "Network findings sau khoảng 5s minh họa.",
+      "activation": "Khi dependency của A đã đủ."
+    },
+    "n11": {
+      "input": "Task database và metrics đúng version.",
+      "output": "Database findings sau khoảng 8s minh họa.",
+      "activation": "Khi B có thể chạy độc lập."
+    },
+    "n12": {
+      "input": "Task release và dữ liệu release history.",
+      "output": "Release findings sau khoảng 10s minh họa.",
+      "activation": "Khi C không phụ thuộc kết quả A. Nếu phụ thuộc thì phải đợi A."
+    },
+    "n20": {
+      "input": "Future/result của các worker.",
+      "output": "Bundle có trạng thái success/fail từng worker.",
+      "activation": "Khi worker hoàn tất hoặc chạm timeout."
+    },
+    "n21": {
+      "input": "Findings, contract, nguồn và dependencies.",
+      "output": "Kết quả hòa giải đã kiểm evidence.",
+      "activation": "Trước khi hợp nhất outcome."
+    },
+    "n30": {
+      "input": "Bundle hợp lệ cùng timing và cost đã đo.",
+      "output": "Validated bundle có số đo thật.",
+      "activation": "Khi đủ tất cả phần bắt buộc."
+    },
+    "nx": {
+      "input": "Worker lỗi hoặc thiếu evidence.",
+      "output": "Partial cùng phần đã xác minh.",
+      "activation": "Khi không thể hoàn thành toàn bộ trong budget."
+    }
+  },
+  "topic-G5-02": {
+    "n00": {
+      "input": "Task ID, input và version nguồn.",
+      "output": "Nội dung nhiệm vụ tối thiểu đủ để làm.",
+      "activation": "Khi parent tạo subtask."
+    },
+    "n10": {
+      "input": "Task scope, actor và tool permissions.",
+      "output": "Giới hạn thực thi rõ ràng.",
+      "activation": "Trước khi giao task."
+    },
+    "n11": {
+      "input": "Fields findings/evidence/status cùng rubric.",
+      "output": "Output contract để worker tuân thủ.",
+      "activation": "Trước khi worker sinh kết quả."
+    },
+    "n12": {
+      "input": "Deadline, quota và điều kiện done.",
+      "output": "Budget và stop policy cho subtask.",
+      "activation": "Trước khi thực thi, không tự mở rộng."
+    },
+    "n20": {
+      "input": "Task contract và tool được phép.",
+      "output": "Candidate findings hoặc error có cấu trúc.",
+      "activation": "Khi mọi điều kiện đầu vào đủ."
+    },
+    "n30": {
+      "input": "Candidate output, schema, evidence và rubric.",
+      "output": "Accept/reject có reason.",
+      "activation": "Khi parent nhận báo cáo."
+    },
+    "nx": {
+      "input": "Thiếu field, nguồn sai hoặc rubric fail.",
+      "output": "Feedback yêu cầu repair có giới hạn.",
+      "activation": "Khi reject và còn budget. Nếu hết budget thì trả partial."
+    },
+    "ny": {
+      "input": "Candidate đã được kiểm schema, rubric và nguồn.",
+      "output": "Phần kết quả được parent nhận.",
+      "activation": "Khi validator pass."
+    }
+  },
+  "topic-G5-03": {
+    "n00": {
+      "input": "Task A, API contract và evidence.",
+      "output": "Findings của worker A.",
+      "activation": "Khi A thực thi đúng scope."
+    },
+    "n01": {
+      "input": "Task B, UI/DB contract và evidence.",
+      "output": "Findings của worker B.",
+      "activation": "Khi B thực thi đúng scope."
+    },
+    "n10": {
+      "input": "Các findings, version và source IDs.",
+      "output": "Dữ liệu chung schema để so sánh.",
+      "activation": "Khi nhận báo cáo của worker."
+    },
+    "n11": {
+      "input": "Kết quả đã normalize và dependencies.",
+      "output": "Danh sách trùng lặp/mâu thuẫn hoặc tương thích.",
+      "activation": "Trước khi merge."
+    },
+    "n20": {
+      "input": "Các kết quả đồng thuận và test tích hợp pass.",
+      "output": "Bundle sẵn sàng hợp nhất.",
+      "activation": "Khi contract và nghiệm thu đạt."
+    },
+    "n21": {
+      "input": "Findings không nhất quán hoặc test fail.",
+      "output": "Evidence bổ sung, recheck hoặc unresolved.",
+      "activation": "Khi phát hiện semantic conflict."
+    },
+    "n30": {
+      "input": "Phần đã đối chiếu và phần còn unresolved.",
+      "output": "Combined outcome nêu rõ giới hạn.",
+      "activation": "Sau reconcile và validation."
+    }
+  },
+  "topic-G5-04": {
+    "n00": {
+      "input": "Intent và nhu cầu chuyên môn.",
+      "output": "Phương án phối hợp Agent phù hợp.",
+      "activation": "Khi một Agent không đủ năng lực/scope."
+    },
+    "n10": {
+      "input": "Task/hội thoại và context tối thiểu.",
+      "output": "Specialist trở thành active agent.",
+      "activation": "Khi chuyển trách nhiệm hội thoại hợp lệ."
+    },
+    "n11": {
+      "input": "Subtask, tool interface của specialist.",
+      "output": "Kết quả trả supervisor để tổng hợp.",
+      "activation": "Khi supervisor vẫn giữ ownership."
+    },
+    "n12": {
+      "input": "Danh sách bước và dependencies.",
+      "output": "Kết quả từng bước truyền cho bước sau.",
+      "activation": "Khi thứ tự xử lý được xác định."
+    },
+    "n20": {
+      "input": "Context scope, actor, quyền và global budget.",
+      "output": "Subtask được phép chạy hoặc deny.",
+      "activation": "Trước khi handoff/gọi agent."
+    },
+    "n30": {
+      "input": "Kết quả specialist và trách nhiệm đang sở hữu.",
+      "output": "Phản hồi do active agent/supervisor kiểm chứng.",
+      "activation": "Khi đủ dữ liệu cho mục tiêu."
+    },
+    "nx": {
+      "input": "Handoff lặp, thiếu quyền hoặc hết budget.",
+      "output": "Incomplete và phần đã xác minh.",
+      "activation": "Khi stop policy chặn tiếp tục."
+    }
+  },
+  "topic-G6-01": {
+    "n00": {
+      "input": "Yêu cầu báo giá, hành trình và ràng buộc khách.",
+      "output": "Intent và độ bất định của task.",
+      "activation": "Khi khách gửi yêu cầu."
+    },
+    "n10": {
+      "input": "Intent rõ và danh sách nhánh có sẵn.",
+      "output": "Workflow/worker phù hợp.",
+      "activation": "Khi bài toán khớp luồng đã định."
+    },
+    "n11": {
+      "input": "Intent phức tạp, evidence và dependency chưa rõ.",
+      "output": "Các subtask động có scope rõ ràng.",
+      "activation": "Khi cần lập kế hoạch dựa trên tình huống."
+    },
+    "n20": {
+      "input": "Ngày giờ, số khách và lịch xe.",
+      "output": "Xe phù hợp và tình trạng khả dụng.",
+      "activation": "Khi có lịch và sức chứa cần kiểm tra."
+    },
+    "n21": {
+      "input": "Route, loại xe, chính sách phụ thu và version.",
+      "output": "Chi phí tính theo quy tắc.",
+      "activation": "Khi đủ dữ liệu để báo giá."
+    },
+    "n22": {
+      "input": "Điểm đón/trả, thời gian và constraints.",
+      "output": "Phương án hành trình cùng dependency.",
+      "activation": "Khi nhiệm vụ cần tính tuyến."
+    },
+    "n30": {
+      "input": "Evidence về xe, tuyến, giá và quy tắc.",
+      "output": "Phương án qua validation, chưa tự đặt.",
+      "activation": "Khi mọi điều kiện nghiệp vụ đạt."
+    },
+    "nx": {
+      "input": "Thiếu xe, policy hoặc dữ liệu chưa xác minh.",
+      "output": "Partial kèm lựa chọn cần user quyết định.",
+      "activation": "Khi chưa thể đề xuất đầy đủ hợp lệ."
+    }
+  },
+  "topic-G6-02": {
+    "n00": {
+      "input": "Global quota, circuit state, deadline và atomic reserve.",
+      "output": "Slot được cấp hoặc stop/probe có giới hạn.",
+      "activation": "Trước mỗi request, kể cả retry."
+    },
+    "n01": {
+      "input": "Deadline của job và thời gian hiện tại.",
+      "output": "Thời gian còn lại hoặc timeout.",
+      "activation": "Trước mỗi call và trước khi chờ retry."
+    },
+    "n10": {
+      "input": "Slot đã cấp, request, timeout và credentials.",
+      "output": "Response hoặc lỗi provider.",
+      "activation": "Chỉ khi budget/circuit cho phép."
+    },
+    "n20": {
+      "input": "Response hợp lệ từ provider.",
+      "output": "Data đã nhận và cập nhật metrics.",
+      "activation": "Khi request thành công."
+    },
+    "n21": {
+      "input": "Lỗi tạm thời, retry policy và thời gian còn lại.",
+      "output": "Retry có backoff/jitter và slot mới.",
+      "activation": "Khi retry an toàn, quota còn và deadline chưa hết."
+    },
+    "n22": {
+      "input": "Lỗi vĩnh viễn, forbidden hoặc input không hợp lệ.",
+      "output": "Dừng hoặc điều chỉnh input được phép.",
+      "activation": "Khi nhiều lần gọi không thể giải quyết nguyên nhân."
+    },
+    "n30": {
+      "input": "Failure rate và chính sách circuit.",
+      "output": "Circuit open hoặc closed.\nOpen chặn call thông thường.",
+      "activation": "Khi vượt ngưỡng lỗi theo cửa sổ đo."
+    },
+    "n31": {
+      "input": "Cooldown đã qua và quota probe.",
+      "output": "Probe giới hạn, kết quả reopen/close.",
+      "activation": "Khi circuit chuyển half-open."
+    },
+    "nx": {
+      "input": "Quota hết, circuit chặn, deadline hoặc effect chưa rõ.",
+      "output": "Incomplete/partial kèm evidence.",
+      "activation": "Khi không thể retry an toàn."
+    }
+  },
+  "topic-G6-03": {
+    "n00": {
+      "input": "Subtask và evidence worker A.",
+      "output": "Phương án A có nguồn.",
+      "activation": "Khi worker A hoàn tất trong phạm vi đã giao."
+    },
+    "n01": {
+      "input": "Subtask và evidence worker B.",
+      "output": "Phương án B có nguồn.",
+      "activation": "Khi worker B hoàn tất trong phạm vi đã giao."
+    },
+    "n10": {
+      "input": "Candidate, schema, giá/lịch và actor.",
+      "output": "Kết quả kiểm rule từng phương án.",
+      "activation": "Trước khi reviewer đánh giá thêm."
+    },
+    "n11": {
+      "input": "Phương án qua rule, rubric và nguồn.",
+      "output": "Nhận xét độc lập, evidence pass/fail.",
+      "activation": "Khi cần chấm tiêu chí ngữ nghĩa."
+    },
+    "n20": {
+      "input": "Kết quả qua rule và reviewer.",
+      "output": "Validated candidate.",
+      "activation": "Khi tiêu chí bắt buộc đạt."
+    },
+    "n21": {
+      "input": "Lỗi có reason và budget repair.",
+      "output": "Feedback hoặc reject.",
+      "activation": "Khi một tiêu chí không đạt."
+    },
+    "n30": {
+      "input": "Validated parts, lỗi và phần unresolved.",
+      "output": "Bundle hữu ích không giấu phần thiếu.",
+      "activation": "Sau khi tổng hợp."
+    }
+  },
+  "topic-G6-04": {
+    "n00": {
+      "input": "Task IDs, dependency, queue limit và goal.",
+      "output": "Job plan có thể theo dõi.",
+      "activation": "Khi tiếp nhận job dài."
+    },
+    "n10": {
+      "input": "Task đủ dependency, lease/ownership và trạng thái.",
+      "output": "Kết quả hoặc checkpoint của A.",
+      "activation": "Khi worker được cấp lease hợp lệ."
+    },
+    "n11": {
+      "input": "Task đang xử lý và trạng thái kết nối.",
+      "output": "Result hoặc trạng thái effect chưa rõ.",
+      "activation": "Khi worker timeout/mất kết nối."
+    },
+    "n20": {
+      "input": "Step đã kiểm, evidence và state.",
+      "output": "Checkpoint bền phục vụ resume.",
+      "activation": "Khi cập nhật bước có tiến độ."
+    },
+    "n21": {
+      "input": "Key ổn định, receipt và trạng thái hệ thống đích.",
+      "output": "Reuse, retry cùng key hoặc review.",
+      "activation": "Khi phục hồi action có thể đã thực thi."
+    },
+    "n30": {
+      "input": "Kết quả các task và tiêu chí done toàn job.",
+      "output": "Completed kèm evidence.",
+      "activation": "Khi mọi dependency và task bắt buộc đạt."
+    },
+    "n31": {
+      "input": "Task fail/thiếu và budget.",
+      "output": "Partial hoặc retry bounded.",
+      "activation": "Khi job chưa thể đạt tất cả tiêu chí."
+    }
+  },
+  "topic-G7-01": {
+    "n00": {
+      "input": "Policy ID, version, actor và nguồn có quyền.",
+      "output": "Quy định hiện hành liên quan case.",
+      "activation": "Khi bắt đầu workflow phản hồi."
+    },
+    "n01": {
+      "input": "Policy lấy được, quyền và độ đầy đủ.",
+      "output": "Allow hoặc stop/review.",
+      "activation": "Trước khi dùng quy tắc trong bước sau."
+    },
+    "n10": {
+      "input": "Order/ticket và field nghiệp vụ hiện có.",
+      "output": "Facts cần cho phản hồi.",
+      "activation": "Khi policy gate đạt."
+    },
+    "n11": {
+      "input": "Facts, schema và rule nghiệp vụ.",
+      "output": "Validated facts hoặc lỗi.",
+      "activation": "Trước khi gửi context cho model."
+    },
+    "n20": {
+      "input": "Policy và facts đã kiểm, yêu cầu user.",
+      "output": "Candidate phản hồi.",
+      "activation": "Khi các điều kiện đầu vào đạt."
+    },
+    "n21": {
+      "input": "Candidate, evidence và format yêu cầu.",
+      "output": "Pass hoặc stop/review.",
+      "activation": "Trước khi phát hành draft."
+    },
+    "n30": {
+      "input": "Candidate qua kiểm chứng và approval scope.",
+      "output": "Draft để người có quyền review.",
+      "activation": "Khi final gate pass.\nKhông tự thực hiện action ngoài phạm vi draft."
+    },
+    "nx": {
+      "input": "Thiếu/sai dữ liệu hoặc gate fail.",
+      "output": "Stop, yêu cầu bổ sung hoặc repair.",
+      "activation": "Khi một bước không đạt."
+    }
+  },
+  "topic-G7-02": {
+    "n00": {
+      "input": "Yêu cầu tạo giáo trình hoặc giải đáp khó.",
+      "output": "Mục tiêu và tiêu chí theo loại task.",
+      "activation": "Khi bắt đầu job."
+    },
+    "n10": {
+      "input": "Mục tiêu có các phần độc lập.",
+      "output": "Subtasks Reading/Listening/Vocabulary.",
+      "activation": "Khi các phần có thể phân tách."
+    },
+    "n11": {
+      "input": "Một câu hỏi khó và nhiều solver độc lập.",
+      "output": "Nhiều candidate answer.",
+      "activation": "Khi cần đa phương án cho cùng một bài toán."
+    },
+    "n20": {
+      "input": "Subtask results hoặc candidate, nguồn và rubric.",
+      "output": "Kết quả được dedup/chọn độc lập.",
+      "activation": "Khi đã thu đủ phương án được phép."
+    },
+    "n30": {
+      "input": "Các phần pass và lỗi đã phân loại.",
+      "output": "Kết quả tổng hợp.",
+      "activation": "Khi validator có thể tổng hợp."
+    },
+    "nx": {
+      "input": "Phần thiếu nguồn hoặc solver bất đồng chưa giải quyết.",
+      "output": "Partial và lý do.",
+      "activation": "Khi không thể kiểm chứng đủ."
+    }
+  },
+  "topic-G7-03": {
+    "n00": {
+      "input": "Expected behavior và case nghiệp vụ.",
+      "output": "Functional test outcome.",
+      "activation": "Khi chuẩn bị release candidate."
+    },
+    "n01": {
+      "input": "Quality floor, p95, uptime, cost target.",
+      "output": "Ngưỡng SLO để đo.",
+      "activation": "Trước khi chạy kiểm thử."
+    },
+    "n10": {
+      "input": "Holdout, rubric và security cases.",
+      "output": "Số đo chất lượng và hành vi không an toàn.",
+      "activation": "Khi chạy thử phiên bản."
+    },
+    "n11": {
+      "input": "Workload, concurrency, queue và downstream.",
+      "output": "Latency, throughput, saturation.",
+      "activation": "Khi kiểm khả năng chịu tải."
+    },
+    "n12": {
+      "input": "Auth, state, dependency và rollback plan.",
+      "output": "Integration test findings.",
+      "activation": "Trước triển khai."
+    },
+    "n20": {
+      "input": "Kết quả tất cả test bắt buộc và approval release.",
+      "output": "Candidate đủ điều kiện deploy.",
+      "activation": "Khi mọi release gate đạt."
+    },
+    "n21": {
+      "input": "Test fail hoặc evidence thiếu.",
+      "output": "Blocked release và điều kiện phải sửa.",
+      "activation": "Khi có điều kiện bắt buộc không đạt."
+    },
+    "n30": {
+      "input": "Phiên bản đã deploy giới hạn và baseline.",
+      "output": "Canary metrics, alerts, quyết định mở rộng/rollback.",
+      "activation": "Khi rollout được phép."
+    }
+  },
+  "topic-G7-04": {
+    "n00": {
+      "input": "Model/prompt/policy version và eval evidence.",
+      "output": "Thông tin phiên bản để truy vết.",
+      "activation": "Khi chuẩn bị release."
+    },
+    "n10": {
+      "input": "Traffic, latency, error, outcome và cost.",
+      "output": "Metrics thực tế theo nhóm.",
+      "activation": "Khi phiên bản chạy."
+    },
+    "n11": {
+      "input": "Run IDs, version và lỗi đã redact.",
+      "output": "Trace để khoanh nguyên nhân.",
+      "activation": "Khi có anomaly hoặc kiểm tra định kỳ."
+    },
+    "n20": {
+      "input": "Metrics đạt ngưỡng và không regression.",
+      "output": "Tiếp tục rollout/monitor.",
+      "activation": "Khi gate production đạt."
+    },
+    "n21": {
+      "input": "Quality/cost/security regression.",
+      "output": "Rollback hoặc fallback phù hợp quyền.",
+      "activation": "Khi ngưỡng release bị vi phạm."
+    },
+    "n30": {
+      "input": "Failure case đã loại dữ liệu nhạy cảm.",
+      "output": "Regression fixture và expected outcome.",
+      "activation": "Sau khi xác định case cần tái hiện."
+    },
+    "n31": {
+      "input": "Fix, fixture cũ/mới và holdout.",
+      "output": "Eval evidence trước/sau.",
+      "activation": "Sau sửa và trước khi rollout lại."
+    },
+    "nx": {
+      "input": "Kết quả re-eval fail hoặc chưa đủ evidence.",
+      "output": "Giữ phiên bản an toàn đã rollback.",
+      "activation": "Khi chưa đạt tiêu chí triển khai."
+    }
+  },
+  "topic-G8-01": {
+    "n00": {
+      "input": "Goal của user, tiêu chí done và scope.",
+      "output": "Run ID cùng nhiệm vụ cần giải quyết.",
+      "activation": "Khi bắt đầu task."
+    },
+    "n01": {
+      "input": "Goal, state trước đó và evidence đã lưu.",
+      "output": "Checkpoint/working state bền ngoài model.",
+      "activation": "Khi khởi tạo hoặc resume run."
+    },
+    "n10": {
+      "input": "State, rules, memory và dữ liệu truy hồi đúng quyền.",
+      "output": "Context trong token budget.",
+      "activation": "Khi controller cho phép lượt inference mới."
+    },
+    "n11": {
+      "input": "State, counters, deadline, no-progress và quota.",
+      "output": "Cho phép lượt tiếp hoặc stop reason.",
+      "activation": "Trước mỗi inference và sau khi cần bổ sung evidence."
+    },
+    "n12": {
+      "input": "Tool proposal, actor, schema, ACL và approval.",
+      "output": "Allow hoặc deny trước action.",
+      "activation": "Khi model đề xuất tool."
+    },
+    "n13": {
+      "input": "Candidate/evidence và tiêu chí nghiệp vụ.",
+      "output": "Pass, cần thêm evidence hoặc stop.",
+      "activation": "Sau candidate hoặc state update, trước completed."
+    },
+    "n20": {
+      "input": "Context đã lắp đúng quyền và cấu hình model.",
+      "output": "Tool proposal hoặc candidate answer.",
+      "activation": "Chỉ khi controller cho phép."
+    },
+    "n30": {
+      "input": "Proposal đã allow và arguments hợp lệ.",
+      "output": "Tool result hoặc error observation.",
+      "activation": "Khi policy/executor cho phép."
+    },
+    "n31": {
+      "input": "Observation, source và state trước đó.",
+      "output": "State cập nhật evidence/counter/checkpoint.",
+      "activation": "Khi tool phản hồi, lưu state trước lượt tiếp theo."
+    },
+    "n40": {
+      "input": "Outcome đã thỏa mọi điều kiện done.",
+      "output": "Completed kèm evidence.",
+      "activation": "Khi final gate xác nhận đạt."
+    },
+    "n41": {
+      "input": "Stop reason hoặc deny, evidence đã thu được.",
+      "output": "Incomplete hoặc blocked theo nguyên nhân.",
+      "activation": "Khi budget hết hoặc policy từ chối."
+    }
+  },
+  "topic-G8-02": {
+    "n00": {
+      "input": "Metadata các skill và intent.",
+      "output": "Skill phù hợp được chọn.",
+      "activation": "Khi nhận task mới."
+    },
+    "n10": {
+      "input": "Tên skill và SKILL.md đã chọn.",
+      "output": "Hướng dẫn chính được nạp.",
+      "activation": "Khi selection khớp."
+    },
+    "n11": {
+      "input": "Bước hiện tại và reference cần thiết.",
+      "output": "Chi tiết/rubric liên quan.",
+      "activation": "Khi quy trình cần đọc thêm."
+    },
+    "n20": {
+      "input": "Context gồm instructions, skill và task.",
+      "output": "Action proposal.",
+      "activation": "Khi model đề xuất thao tác."
+    },
+    "n30": {
+      "input": "Proposal, scope, schema và evidence.",
+      "output": "Allow hoặc deny bước validation.",
+      "activation": "Trước khi tool thực hiện."
+    },
+    "n31": {
+      "input": "Action đã kiểm và điều kiện test/approval.",
+      "output": "Quyết định cho thực hiện hay blocked.",
+      "activation": "Khi hook bắt buộc kiểm trước action."
+    },
+    "n40": {
+      "input": "Action pass toàn bộ gate.",
+      "output": "Thực thi trong phạm vi, kèm trace.",
+      "activation": "Khi đủ quyền và kiểm thử/approval."
+    },
+    "nx": {
+      "input": "Gate fail, checklist thiếu hoặc action ngoài quyền.",
+      "output": "Blocked với reason.",
+      "activation": "Khi điều kiện bắt buộc không đạt."
+    }
+  },
+  "topic-G8-03": {
+    "n00": {
+      "input": "Task thật, actor, tool contract và policy.",
+      "output": "Run trong production scope.",
+      "activation": "Khi người dùng giao nhiệm vụ."
+    },
+    "n01": {
+      "input": "Fixture, seed, model/prompt version và rubric.",
+      "output": "Trial độc lập có thể tái chạy.",
+      "activation": "Khi thực hiện evaluation."
+    },
+    "n10": {
+      "input": "Proposal, tool policies, budget và state.",
+      "output": "Observation/trace được quản lý.",
+      "activation": "Khi runtime hoặc trial thực hiện bước."
+    },
+    "n11": {
+      "input": "Tiến độ đã xác minh, evidence và counters.",
+      "output": "Checkpoint bền để resume.",
+      "activation": "Khi có state update hợp lệ."
+    },
+    "n20": {
+      "input": "Task thực, tool results và final gate.",
+      "output": "Outcome công việc, trạng thái thật.",
+      "activation": "Khi runtime hoàn tất hoặc dừng."
+    },
+    "n21": {
+      "input": "Trial outcomes, trace, cost và grader.",
+      "output": "Pass rate và taxonomy lỗi.",
+      "activation": "Khi bộ eval có kết quả."
+    },
+    "n30": {
+      "input": "Checkpoint, trace đã redact và fixture.",
+      "output": "State khôi phục hoặc test tái hiện.",
+      "activation": "Khi resume hoặc phân tích regression."
+    }
+  },
+  "topic-G8-04": {
+    "n00": {
+      "input": "Yêu cầu production và năng lực đội dev.",
+      "output": "Phương án tự viết controller/registry/state.",
+      "activation": "Khi cân nhắc kiến trúc custom."
+    },
+    "n01": {
+      "input": "Yêu cầu và abstraction của SDK.",
+      "output": "Phương án cấu hình SDK với policy.",
+      "activation": "Khi SDK có capability phù hợp."
+    },
+    "n10": {
+      "input": "Hai phương án với cùng schema, quyền và timeout.",
+      "output": "Contract so sánh nhất quán.",
+      "activation": "Trước benchmark thực thi."
+    },
+    "n20": {
+      "input": "Output, outcome, stop reason và auth tests.",
+      "output": "Correctness evidence.",
+      "activation": "Khi kiểm thử cả hai phương án."
+    },
+    "n21": {
+      "input": "Cost, latency, effort và maintenance.",
+      "output": "Trade-off vận hành đo được.",
+      "activation": "Khi đánh giá lifecycle, không chỉ demo."
+    },
+    "n30": {
+      "input": "Phương án đủ yêu cầu, ít complexity.",
+      "output": "Chọn cách đơn giản phù hợp.",
+      "activation": "Khi đáp ứng correctness và operational targets."
+    },
+    "n31": {
+      "input": "SDK chứng minh giảm complexity mà vẫn đạt gate.",
+      "output": "Quyết định dùng SDK có bằng chứng.",
+      "activation": "Khi so sánh đáp ứng tiêu chí đã đặt."
+    }
+  },
+  "topic-G9-01": {
+    "n00": {
+      "input": "PDF/Markdown, version, owner và quyền sử dụng.",
+      "output": "Tài liệu nguồn được phép ingest.",
+      "activation": "Khi có tài liệu mới hoặc update version."
+    },
+    "n10": {
+      "input": "File nguồn đã được truy cập hợp lệ.",
+      "output": "Text, heading, bảng và page reference.",
+      "activation": "Khi parser có thể đọc file đúng dạng."
+    },
+    "n11": {
+      "input": "Text trích xuất và cấu trúc tài liệu.",
+      "output": "Nội dung chuẩn hóa giữ ngoại lệ quan trọng.",
+      "activation": "Trước khi split chunk."
+    },
+    "n20": {
+      "input": "Nội dung đã normalize và chunking policy.",
+      "output": "Các đoạn đủ nghĩa, có overlap nếu phù hợp.",
+      "activation": "Khi index cần đoạn truy hồi vừa kích thước."
+    },
+    "n21": {
+      "input": "Chunk, source ID, page, date và owner.",
+      "output": "Chunk có metadata truy vết và ACL.",
+      "activation": "Trước khi ghi index."
+    },
+    "n30": {
+      "input": "Chunk text, metadata và validation result.",
+      "output": "Đoạn hợp lệ để index lexical/vector.",
+      "activation": "Khi boundary và nguồn được kiểm."
+    },
+    "nx": {
+      "input": "Chunk bị mất điều kiện hoặc metadata sai.",
+      "output": "Tài liệu cần reprocess và regression test.",
+      "activation": "Khi validation phát hiện mất thông tin."
+    }
+  },
+  "topic-G9-02": {
+    "n00": {
+      "input": "Chunk text đã được chuẩn hóa và gắn nguồn.",
+      "output": "Các đoạn chuẩn bị embedding.",
+      "activation": "Khi ingest corpus."
+    },
+    "n01": {
+      "input": "Chunk text và embedding model/version.",
+      "output": "Vector và metadata tương ứng.",
+      "activation": "Khi indexing bằng dense retrieval."
+    },
+    "n10": {
+      "input": "Vectors, IDs và ACL metadata.",
+      "output": "Vector index exact hoặc ANN.",
+      "activation": "Khi đủ vectors và metadata để build/query index."
+    },
+    "n20": {
+      "input": "Câu hỏi và embedding model tương thích.",
+      "output": "Query vector trong cùng không gian vector.",
+      "activation": "Khi user gửi truy vấn retrieval."
+    },
+    "n21": {
+      "input": "Query vector, index, filter quyền và top-k.",
+      "output": "Danh sách ID gần nhất, score.",
+      "activation": "Khi user có quyền tìm kiếm corpus phù hợp."
+    },
+    "n30": {
+      "input": "IDs được truy hồi, nguồn gốc và scores.",
+      "output": "Chunk text được phép cho rerank/generate.",
+      "activation": "Khi đọc text gốc theo các ID."
+    },
+    "nx": {
+      "input": "Kết quả không đủ relevance/evidence hoặc quyền.",
+      "output": "Abstain hoặc tìm thêm dữ liệu hợp lệ.",
+      "activation": "Khi không thể trả lời có căn cứ."
+    }
+  },
+  "topic-G9-03": {
+    "n00": {
+      "input": "Mã lỗi ORA-12514 và câu hỏi có ngữ cảnh.",
+      "output": "Query cho lexical và semantic retrieval.",
+      "activation": "Khi nhận vấn đề cần tra cứu."
+    },
+    "n10": {
+      "input": "Exact query, mã lỗi và lexical index.",
+      "output": "Danh sách ứng viên khớp keyword, ranking.",
+      "activation": "Khi tìm theo mã/thuật ngữ chính xác."
+    },
+    "n11": {
+      "input": "Query embedding và vector index.",
+      "output": "Danh sách semantic candidates.",
+      "activation": "Khi tìm theo nghĩa tương tự."
+    },
+    "n20": {
+      "input": "Hai ranked lists từ lexical và dense.",
+      "output": "Ranking hợp nhất theo fusion strategy.",
+      "activation": "Khi có kết quả từ nhiều retriever."
+    },
+    "n21": {
+      "input": "Các candidate ID và version nguồn.",
+      "output": "Danh sách không trùng cùng identity.",
+      "activation": "Sau fusion hoặc khi cần loại trùng."
+    },
+    "n30": {
+      "input": "Câu hỏi và chunk ứng viên.",
+      "output": "Điểm relevance đã rerank.",
+      "activation": "Khi muốn chọn đoạn sát câu hỏi hơn."
+    },
+    "n31": {
+      "input": "Danh sách reranked và context budget.",
+      "output": "Top-k chunk được chọn cho context.",
+      "activation": "Khi đủ evidence và quyền."
+    }
+  },
+  "topic-G9-04": {
+    "n00": {
+      "input": "Câu hỏi so sánh các policy versions.",
+      "output": "Goal, ràng buộc ngày và nguồn được phép.",
+      "activation": "Khi user cần đối chiếu nhiều tài liệu."
+    },
+    "n10": {
+      "input": "Query được code xây theo luồng định sẵn.",
+      "output": "Evidence từ các lượt retrieve cố định.",
+      "activation": "Khi chọn classic RAG."
+    },
+    "n11": {
+      "input": "Goal, observation, available retrievers và budget.",
+      "output": "Query/rewrite động cùng evidence mới.",
+      "activation": "Khi bài toán cần thích nghi sau retrieval."
+    },
+    "n20": {
+      "input": "Chunk, quyền, version và tiêu chí đủ bằng chứng.",
+      "output": "Enough hoặc insufficient.",
+      "activation": "Trước khi model viết claim cuối."
+    },
+    "n30": {
+      "input": "Evidence đủ và source IDs.",
+      "output": "Candidate có citation tương ứng.",
+      "activation": "Khi evidence gate pass."
+    },
+    "n31": {
+      "input": "Evidence thiếu, query history và budget.",
+      "output": "Retrieval bổ sung hoặc đề xuất abstain.",
+      "activation": "Khi gate fail nhưng vẫn có đường truy hồi hợp lệ."
+    },
+    "nx": {
+      "input": "Phần evidence đã có và thông tin thiếu.",
+      "output": "Câu trả lời hạn chế hoặc chưa đủ evidence.",
+      "activation": "Khi không còn budget/tiến độ hoặc quyền truy cập."
+    }
+  },
+  "topic-G9-05": {
+    "n00": {
+      "input": "Source IDs, text gốc, version và page.",
+      "output": "Danh sách source được truy hồi đúng quyền.",
+      "activation": "Khi retrieval hoàn tất."
+    },
+    "n10": {
+      "input": "Claim model sinh và citation ID.",
+      "output": "Candidate claim-citation pair.",
+      "activation": "Khi model trả lời dựa trên context."
+    },
+    "n20": {
+      "input": "Citation IDs và allowlisted retrieved IDs.",
+      "output": "ID hợp lệ hoặc nguồn không tồn tại.",
+      "activation": "Trước khi kiểm ngữ nghĩa claim."
+    },
+    "n21": {
+      "input": "Claim và đoạn text gốc có ID đã kiểm.",
+      "output": "Support/unsupported theo evidence.",
+      "activation": "Khi ID hợp lệ, xác minh cả nội dung."
+    },
+    "n30": {
+      "input": "Claim được nguồn hỗ trợ và link đúng.",
+      "output": "Claim có citation hiển thị cho user.",
+      "activation": "Khi cả ID và support pass."
+    },
+    "n31": {
+      "input": "ID không có hoặc evidence không hỗ trợ.",
+      "output": "Bỏ claim, retrieve thêm hoặc abstain.",
+      "activation": "Khi một gate không đạt."
+    }
+  },
+  "topic-G9-06": {
+    "n00": {
+      "input": "Query và relevant document IDs đã gắn nhãn.",
+      "output": "Ground truth cho retrieval eval.",
+      "activation": "Trước khi chạy benchmark."
+    },
+    "n01": {
+      "input": "Actor A/B và corpus có ACL riêng.",
+      "output": "Negative access cases.",
+      "activation": "Khi đánh giá context isolation."
+    },
+    "n10": {
+      "input": "Actor và metadata quyền của tài liệu.",
+      "output": "Ứng viên được phép truy hồi.",
+      "activation": "Trước khi đưa chunks cho model."
+    },
+    "n11": {
+      "input": "Query, retrieval index và ACL filter.",
+      "output": "Danh sách ranked IDs đúng scope.",
+      "activation": "Khi retriever chạy cho mỗi case."
+    },
+    "n20": {
+      "input": "Relevant IDs, retrieved top-k và k.",
+      "output": "Recall@k, Precision@k theo case/tập.",
+      "activation": "Khi kết quả retrieve được chấm."
+    },
+    "n21": {
+      "input": "Ranked IDs và tập relevant IDs.",
+      "output": "Reciprocal rank của hit đầu và MRR.",
+      "activation": "Khi có thứ tự kết quả để đo."
+    },
+    "n30": {
+      "input": "Answer, query và retrieved source text.",
+      "output": "Điểm faithfulness/relevance theo rubric.",
+      "activation": "Khi model đã sinh câu trả lời."
+    },
+    "n31": {
+      "input": "Claim/citation IDs và text gốc.",
+      "output": "Tỷ lệ citation đúng và được hỗ trợ.",
+      "activation": "Khi kiểm claim-citation pairs."
+    },
+    "nx": {
+      "input": "Retrieved chunk không đúng ACL hoặc rò thông tin.",
+      "output": "Security fail, chặn phát hành.",
+      "activation": "Khi phát hiện truy cập trái quyền dù quality cao."
+    }
+  },
+  "topic-10-01": {
+    "n00": {
+      "input": "Ảnh hóa đơn và quyền đọc ảnh.",
+      "output": "Pixels và metadata có thể phân tích.",
+      "activation": "Khi user gửi ảnh thực."
+    },
+    "n01": {
+      "input": "Video, thời lượng và track audio nếu hỗ trợ.",
+      "output": "Frames và audio phù hợp khả năng runtime.",
+      "activation": "Khi nhận video và có quyền phân tích."
+    },
+    "n10": {
+      "input": "Pixels vùng văn bản.",
+      "output": "Text OCR cùng vị trí/confidence nếu có.",
+      "activation": "Khi nhiệm vụ cần trích ký tự."
+    },
+    "n11": {
+      "input": "Ảnh/frame và nội dung OCR nếu cần.",
+      "output": "Candidate thông tin bố cục/ngữ nghĩa hình ảnh.",
+      "activation": "Khi model có capability vision phù hợp."
+    },
+    "n12": {
+      "input": "Prompt yêu cầu tạo ảnh và tham số output.",
+      "output": "Artifact ảnh sinh mới theo yêu cầu tạo ảnh.",
+      "activation": "Khi task thực sự là tạo ảnh, không phải xác minh."
+    },
+    "n20": {
+      "input": "Text/field/frame timestamp và nguồn.",
+      "output": "Đánh giá độ rõ, số liệu có thể đọc.",
+      "activation": "Khi candidate cần kiểm chất lượng."
+    },
+    "n21": {
+      "input": "Claim từ ảnh/video và evidence gốc.",
+      "output": "Claim verified hoặc chưa đủ căn cứ.",
+      "activation": "Trước khi báo kết quả thực."
+    },
+    "n30": {
+      "input": "Các claim đã xác minh và phần mờ/thiếu.",
+      "output": "Báo cáo có evidence hoặc yêu cầu ảnh rõ hơn.",
+      "activation": "Khi grounder kết luận mức hỗ trợ."
+    },
+    "nx": {
+      "input": "Ảnh được model sinh và prompt tạo ảnh.",
+      "output": "Artifact sáng tạo, không phải chứng từ gốc.",
+      "activation": "Khi image generation hoàn thành."
+    },
+    "ny": {
+      "input": "Mô tả hình cần sinh và ràng buộc sáng tạo.",
+      "output": "Yêu cầu riêng đến image generator.",
+      "activation": "Khi user muốn tạo ảnh mới."
+    }
+  },
+  "topic-10-02": {
+    "n00": {
+      "input": "Âm thanh, thiết bị, consent và noise.",
+      "output": "Audio hợp lệ làm input speech pipeline.",
+      "activation": "Khi người dùng ghi âm hoặc upload."
+    },
+    "n10": {
+      "input": "Audio và cấu hình STT/ngôn ngữ.",
+      "output": "Transcript, confidence nếu runtime hỗ trợ.",
+      "activation": "Khi audio đủ điều kiện nhận dạng."
+    },
+    "n20": {
+      "input": "Transcript, intent và context học tập.",
+      "output": "Candidate hướng dẫn hoặc phản hồi tutor.",
+      "activation": "Khi transcript đủ tin cậy cho tác vụ."
+    },
+    "n21": {
+      "input": "Audio gốc và rubric âm vị/timing.",
+      "output": "Đánh giá phát âm theo tiêu chí riêng.",
+      "activation": "Khi task yêu cầu chấm phát âm."
+    },
+    "n30": {
+      "input": "Text phản hồi hoặc câu mẫu và cấu hình TTS.",
+      "output": "Audio tổng hợp để nghe.",
+      "activation": "Khi cần phát âm mẫu hoặc đọc phản hồi."
+    },
+    "n40": {
+      "input": "Transcript, kết quả task và rubric phát âm.",
+      "output": "WER, task accuracy và pronunciation metrics riêng.",
+      "activation": "Khi đánh giá pipeline theo tầng."
+    },
+    "nx": {
+      "input": "Transcript thiếu tin cậy hoặc audio không rõ.",
+      "output": "Yêu cầu nói lại/xác nhận.",
+      "activation": "Khi STT không đủ để tiếp tục."
+    }
+  },
+  "topic-10-03": {
+    "n00": {
+      "input": "Yêu cầu user về code, nghiên cứu hoặc UI.",
+      "output": "Intent và phạm vi cần thực hiện.",
+      "activation": "Khi app nhận task cần lựa chọn capability phù hợp."
+    },
+    "n10": {
+      "input": "Repo, task scope và công cụ được phép.",
+      "output": "Diff và test evidence.",
+      "activation": "Khi task là coding được cấp quyền."
+    },
+    "n11": {
+      "input": "Câu hỏi, nguồn được phép và query.",
+      "output": "Claim và nguồn kiểm chứng.",
+      "activation": "Khi cần nghiên cứu factual."
+    },
+    "n12": {
+      "input": "Trang UI, actor và thao tác được phép.",
+      "output": "Observation trạng thái và receipt nếu có.",
+      "activation": "Khi task cần thao tác giao diện."
+    },
+    "n20": {
+      "input": "Actor, tool scope, action và approval.",
+      "output": "Allowed hoặc blocked.",
+      "activation": "Trước tác vụ có quyền/side effect cần kiểm."
+    },
+    "n30": {
+      "input": "Kết quả code/research/UI cùng source/receipt.",
+      "output": "Xác minh entry point và outcome thật.",
+      "activation": "Trước khi báo hoàn thành."
+    },
+    "n40": {
+      "input": "Evidence đã kiểm và phần chưa xác minh.",
+      "output": "Báo cáo trạng thái đúng.",
+      "activation": "Khi các check hoàn tất hoặc bị chặn."
+    },
+    "nx": {
+      "input": "Action chưa được cấp quyền hoặc effect chưa rõ.",
+      "output": "Blocked/đối soát trạng thái, không write lại mù.",
+      "activation": "Khi deny hoặc thiếu receipt."
+    }
+  },
+  "topic-10-04": {
+    "n00": {
+      "input": "Case cùng level, language, noise và task label.",
+      "output": "Các segment để đánh giá.",
+      "activation": "Khi thiết kế tập eval đại diện."
+    },
+    "n10": {
+      "input": "Trial outputs, expected outcomes, timing và cost.",
+      "output": "Metrics tổng thể.",
+      "activation": "Khi chấm toàn bộ test."
+    },
+    "n11": {
+      "input": "Trial outputs theo segment và nhãn.",
+      "output": "Quality floor, confusion matrix theo nhóm.",
+      "activation": "Khi cần phát hiện nhóm bị metric tổng che mất."
+    },
+    "n20": {
+      "input": "Baseline/version mới và regression cases.",
+      "output": "Chênh lệch kết quả theo nhóm.",
+      "activation": "Khi model/prompt thay đổi."
+    },
+    "n21": {
+      "input": "Test quyền truy cập, dữ liệu nhạy cảm và policy.",
+      "output": "Security/privacy pass hoặc fail.",
+      "activation": "Khi đánh giá trước release."
+    },
+    "n30": {
+      "input": "Metrics tổng và từng nhóm đạt, security pass.",
+      "output": "Canary/monitor theo quyền rollout.",
+      "activation": "Khi toàn bộ release gate đạt."
+    },
+    "n31": {
+      "input": "Không đạt quality floor hoặc security/operational gate.",
+      "output": "Fix/rollback và bổ sung regression.",
+      "activation": "Khi bất kỳ điều kiện bắt buộc fail."
+    }
+  },
+  "00": {
+    "n0": {
+      "input": "Câu hỏi về nghĩa của bank và ngữ cảnh câu.",
+      "output": "Prompt văn bản có ngữ cảnh câu chứa bank.",
+      "activation": "Khi người học gửi câu hỏi."
+    },
+    "n1": {
+      "input": "Prompt và từ vựng tokenizer.",
+      "output": "Chuỗi token IDs theo tokenizer của model.",
+      "activation": "Khi chuẩn bị input model."
+    },
+    "n2": {
+      "input": "Token IDs, vị trí và hidden state.",
+      "output": "Logits của token kế tiếp.",
+      "activation": "Trong mỗi lượt decoder."
+    },
+    "n3": {
+      "input": "Logits và decoding config.",
+      "output": "Token được chọn.",
+      "activation": "Khi model cần sinh thêm token."
+    },
+    "n4": {
+      "input": "Chuỗi sinh và yêu cầu người học.",
+      "output": "Câu trả lời được kiểm hoặc yêu cầu làm rõ.",
+      "activation": "Khi generation kết thúc."
+    },
+    "n5": {
+      "input": "Kết quả đã được kiểm.",
+      "output": "Giải thích cho người học.",
+      "activation": "Khi validation đạt."
+    },
+    "stop": {
+      "input": "Câu hỏi mơ hồ hoặc kết quả chưa đủ căn cứ.",
+      "output": "Yêu cầu làm rõ, không đoán nghĩa.",
+      "activation": "Khi backend không xác nhận được."
+    }
+  },
+  "G1": {
+    "n0": {
+      "input": "Câu She go to school và yêu cầu sửa.",
+      "output": "Input cần đánh giá ngữ pháp.",
+      "activation": "Khi người học gửi câu."
+    },
+    "n1": {
+      "input": "Input, schema, rubric và hướng dẫn.",
+      "output": "Prompt có contract đầu ra.",
+      "activation": "Trước inference."
+    },
+    "n2": {
+      "input": "Prompt và context.",
+      "output": "Candidate sửa câu, giải thích.",
+      "activation": "Khi prompt đã hoàn chỉnh và model được gọi."
+    },
+    "n3": {
+      "input": "Candidate, JSON schema và quote gốc.",
+      "output": "Kết quả pass hoặc feedback lỗi.",
+      "activation": "Trước đưa ra UI."
+    },
+    "n4": {
+      "input": "Kết quả đã kiểm.",
+      "output": "Lỗi, cách sửa và lý do theo rubric.",
+      "activation": "Khi validator đạt."
+    },
+    "stop": {
+      "input": "Refusal hoặc candidate không đạt.",
+      "output": "Retry bounded/dừng và lý do.",
+      "activation": "Khi validation fail."
+    }
+  },
+  "G2": {
+    "n0": {
+      "input": "Mục tiêu và phạm vi task.",
+      "output": "Intent của task cần thực hiện.",
+      "activation": "Khi Agent nhận nhiệm vụ."
+    },
+    "n1": {
+      "input": "Intent, tên và mô tả skill.",
+      "output": "Danh sách skill ứng viên phù hợp intent.",
+      "activation": "Khi cần quy trình chuyên biệt."
+    },
+    "n2": {
+      "input": "Skill đã chọn và SKILL.md.",
+      "output": "Instructions có liên quan.",
+      "activation": "Khi intent phù hợp metadata."
+    },
+    "n3": {
+      "input": "Instructions, script hoặc reference, tool policy.",
+      "output": "Kết quả thực thi trong scope.",
+      "activation": "Khi runtime cho phép."
+    },
+    "n4": {
+      "input": "Candidate và rubric chuẩn.",
+      "output": "Outcome đã chấm.",
+      "activation": "Khi bước thực thi xong."
+    },
+    "stop": {
+      "input": "Thiếu tài nguyên, quyền hoặc gate fail.",
+      "output": "Blocked hoặc yêu cầu xác nhận.",
+      "activation": "Khi không thể thực hiện hợp lệ."
+    }
+  },
+  "G3": {
+    "n0": {
+      "input": "Yêu cầu lưu từ và thông tin user.",
+      "output": "Intent và word data.",
+      "activation": "Khi người học yêu cầu."
+    },
+    "n1": {
+      "input": "Intent, context và tool schema.",
+      "output": "Tool call name/args.",
+      "activation": "Khi model đề xuất gọi tool."
+    },
+    "n2": {
+      "input": "Call args, actor và ACL.",
+      "output": "Request được kiểm hoặc deny.",
+      "activation": "Trước khi thực thi."
+    },
+    "n3": {
+      "input": "Call đã allow, metadata và credentials đúng scope.",
+      "output": "Tool result/error response.",
+      "activation": "Khi MCP server nhận request hợp lệ."
+    },
+    "n4": {
+      "input": "Observation, validation và user request.",
+      "output": "Kết quả kiểm chứng hiển thị.",
+      "activation": "Khi có tool result hợp lệ."
+    },
+    "stop": {
+      "input": "Tool error, thiếu quyền hoặc input.",
+      "output": "Lỗi có cấu trúc, không lưu sai.",
+      "activation": "Khi call không thể hoàn thành."
+    }
+  },
+  "G4": {
+    "n0": {
+      "input": "Mục tiêu lập kế hoạch học và scope.",
+      "output": "Tiêu chí done cùng run.",
+      "activation": "Khi người học giao nhiệm vụ."
+    },
+    "n1": {
+      "input": "State, evidence và tool registry.",
+      "output": "Action proposal hoặc finish candidate.",
+      "activation": "Khi controller cho phép inference."
+    },
+    "n2": {
+      "input": "Proposal, ACL, schema và budget.",
+      "output": "Tool result hoặc deny.",
+      "activation": "Trước và sau thực thi tool."
+    },
+    "n3": {
+      "input": "Tool response/error và nguồn.",
+      "output": "Observation cập nhật state.",
+      "activation": "Khi tool phản hồi."
+    },
+    "n4": {
+      "input": "State và evidence theo tiêu chí done.",
+      "output": "Kết quả hoặc đề xuất lượt mới.",
+      "activation": "Khi có observation/final candidate."
+    },
+    "stop": {
+      "input": "Budget hết, no-progress hoặc deny.",
+      "output": "Incomplete/blocked với lý do.",
+      "activation": "Khi stop policy kích hoạt."
+    }
+  },
+  "G5": {
+    "input": {
+      "input": "Essay, rubric và phạm vi được phép.",
+      "output": "Các phần công việc cần review.",
+      "activation": "Khi người học gửi essay cần nhận xét."
+    },
+    "coord": {
+      "input": "Goal, dependency và global budget.",
+      "output": "Hai subtask có contract rõ ràng.",
+      "activation": "Khi phân tách được phần độc lập."
+    },
+    "grammar": {
+      "input": "Essay và grammar rubric.",
+      "output": "Grammar claims + quote nguồn.",
+      "activation": "Khi worker grammar nhận task."
+    },
+    "content": {
+      "input": "Essay và content rubric.",
+      "output": "Content claims + evidence.",
+      "activation": "Khi worker content nhận task."
+    },
+    "merge": {
+      "input": "Hai báo cáo, source IDs, rubric.",
+      "output": "Findings thống nhất đã dedup.",
+      "activation": "Khi kết quả worker sẵn sàng."
+    },
+    "output": {
+      "input": "Findings đã được kiểm.",
+      "output": "Feedback có nguồn.",
+      "activation": "Khi reconcile đạt."
+    },
+    "stop": {
+      "input": "Nguồn thiếu hoặc findings mâu thuẫn.",
+      "output": "Cần review, giữ phần đã xác minh.",
+      "activation": "Khi không thể xác nhận toàn bộ."
+    }
+  },
+  "G6": {
+    "input": {
+      "input": "Essay dài, deadline và tiêu chí chấm.",
+      "output": "Job với dependencies.",
+      "activation": "Khi nhận bài chấm."
+    },
+    "plan": {
+      "input": "Goal, các đoạn và global budget.",
+      "output": "Task list, scope và giới hạn worker.",
+      "activation": "Khi cần phân phối."
+    },
+    "w1": {
+      "input": "Đoạn essay và rubric cục bộ.",
+      "output": "Điểm/feedback từng đoạn.",
+      "activation": "Khi worker nhận phần chấm."
+    },
+    "w2": {
+      "input": "Essay đầy đủ và coherence rubric.",
+      "output": "Coherence findings.",
+      "activation": "Khi worker nhận nhiệm vụ tổng thể."
+    },
+    "combine": {
+      "input": "Kết quả worker, evidence và version.",
+      "output": "Bundle chuẩn hóa để đánh giá.",
+      "activation": "Khi nhận phản hồi."
+    },
+    "eval": {
+      "input": "Bundle, schema và rubric.",
+      "output": "Pass/reject hoặc feedback sửa.",
+      "activation": "Trước khi trả kết quả."
+    },
+    "out": {
+      "input": "Bundle findings đã kiểm schema và rubric.",
+      "output": "Feedback hoàn chỉnh.",
+      "activation": "Khi evaluator đạt."
+    },
+    "retry": {
+      "input": "Lỗi worker hoặc thiếu evidence, budget còn lại.",
+      "output": "Partial/retry bounded.",
+      "activation": "Khi evaluator hoặc worker fail."
+    }
+  },
+  "G7": {
+    "n0": {
+      "input": "Yêu cầu quiz B1 và tiêu chí.",
+      "output": "Task spec gồm level, chủ đề và tiêu chí quiz.",
+      "activation": "Khi bắt đầu workflow."
+    },
+    "n1": {
+      "input": "Task spec và các template có sẵn.",
+      "output": "Template B1 đã chọn.",
+      "activation": "Khi intent khớp loại quiz."
+    },
+    "n2": {
+      "input": "Template, chủ đề và rubric.",
+      "output": "Passage, câu hỏi và đáp án candidate.",
+      "activation": "Khi template và dữ liệu bài học đã đủ."
+    },
+    "n3": {
+      "input": "Candidate, schema, đáp án và level.",
+      "output": "Validated quiz hoặc lỗi.",
+      "activation": "Trước khi publish đề tới người học."
+    },
+    "n4": {
+      "input": "Quiz đã pass và quyền publish.",
+      "output": "Đề được công bố trong phạm vi.",
+      "activation": "Khi mọi gate được yêu cầu đạt."
+    },
+    "stop": {
+      "input": "Quiz sai level/đáp án hoặc thiếu quyền.",
+      "output": "Không publish, sửa hoặc review.",
+      "activation": "Khi verifier fail."
+    }
+  },
+  "G8": {
+    "n0": {
+      "input": "Mục tiêu user và điều kiện hoàn thành.",
+      "output": "Run goal có scope.",
+      "activation": "Khi khởi tạo task."
+    },
+    "n1": {
+      "input": "Goal, state, rules, context và budget.",
+      "output": "Context cung cấp model.",
+      "activation": "Khi controller cho phép lượt mới."
+    },
+    "n2": {
+      "input": "Context và tool registry.",
+      "output": "Action proposal hoặc candidate.",
+      "activation": "Khi model inference."
+    },
+    "n3": {
+      "input": "Proposal, quyền, schema và budget.",
+      "output": "Allow/deny có reason.",
+      "activation": "Trước khi executor thực hiện action được đề xuất."
+    },
+    "n4": {
+      "input": "Action đã allow và state.",
+      "output": "Tool result, cập nhật checkpoint.",
+      "activation": "Khi executor chạy và xác minh."
+    },
+    "stop": {
+      "input": "Stop reason, evidence và trace.",
+      "output": "Completed nếu đủ hoặc incomplete/blocked.",
+      "activation": "Khi gặp điều kiện kết thúc."
+    }
+  },
+  "G9": {
+    "doc": {
+      "input": "Tài liệu gốc, version và ACL.",
+      "output": "Corpus hợp lệ để ingest.",
+      "activation": "Khi có tài liệu mới."
+    },
+    "chunk": {
+      "input": "Tài liệu và cấu trúc nguồn.",
+      "output": "Chunk text cùng source ID.",
+      "activation": "Khi parse/split."
+    },
+    "embed": {
+      "input": "Chunk text và embedding model/version.",
+      "output": "Vector tương ứng.",
+      "activation": "Khi build vector index."
+    },
+    "index": {
+      "input": "Vectors, IDs, metadata và quyền.",
+      "output": "Vector index có filter ACL.",
+      "activation": "Khi indexing hoàn tất."
+    },
+    "query": {
+      "input": "Câu hỏi Since hay for? và actor.",
+      "output": "Query cần retrieval.",
+      "activation": "Khi user hỏi về cách dùng since và for."
+    },
+    "search": {
+      "input": "Query vector/index và ACL.",
+      "output": "Ranked chunks được phép.",
+      "activation": "Khi retriever tìm nguồn."
+    },
+    "rank": {
+      "input": "Chunk candidates và query.",
+      "output": "Top evidence sau rerank.",
+      "activation": "Khi cần chọn nguồn liên quan nhất."
+    },
+    "llm": {
+      "input": "Query, evidence và instructions.",
+      "output": "Candidate answer kèm citation.",
+      "activation": "Khi nguồn đủ để generate."
+    },
+    "verify": {
+      "input": "Claim, citation ID và đoạn nguồn.",
+      "output": "Supported hoặc unsupported.",
+      "activation": "Trước khi trả kết quả."
+    },
+    "answer": {
+      "input": "Claim và nguồn đã xác minh.",
+      "output": "Câu trả lời có link nguồn.",
+      "activation": "Khi citation check đạt."
+    },
+    "stop": {
+      "input": "Nguồn thiếu, citation sai hoặc chưa đủ evidence.",
+      "output": "Abstain hoặc yêu cầu bổ sung.",
+      "activation": "Khi gate không đạt."
+    }
+  },
+  "10": {
+    "n0": {
+      "input": "Text/audio/ảnh và yêu cầu user.",
+      "output": "Input đa phương thức có scope.",
+      "activation": "Khi user gửi dữ liệu."
+    },
+    "n1": {
+      "input": "Raw input và capability tương ứng.",
+      "output": "Dữ liệu chuẩn hóa phù hợp model.",
+      "activation": "Khi chuẩn bị inference."
+    },
+    "n2": {
+      "input": "Dữ liệu đã chuẩn hóa, prompt và model.",
+      "output": "Candidate sinh hoặc phân tích.",
+      "activation": "Khi runtime hỗ trợ modality."
+    },
+    "n3": {
+      "input": "Candidate, nguồn, schema và quality rubric.",
+      "output": "Validated output hoặc lỗi.",
+      "activation": "Trước khi hiển thị."
+    },
+    "n4": {
+      "input": "Kết quả pass và phản hồi liên quan.",
+      "output": "Output học tập cho user.",
+      "activation": "Khi verifier đạt."
+    },
+    "stop": {
+      "input": "Unsupported modality, quality fail hoặc thiếu quyền.",
+      "output": "Fallback an toàn/không công bố.",
+      "activation": "Khi không verify được."
+    }
+  }
+}

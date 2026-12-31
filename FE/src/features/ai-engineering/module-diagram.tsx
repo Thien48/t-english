@@ -1,4 +1,5 @@
 import { ArrowDown, Maximize2 } from "lucide-react";
+import { withNodeContracts } from "./node-contracts";
 import { DiagramViewer } from "./diagram-viewer";
 import diagrams from "./diagrams.json";
 import specs from "./archify-specs.json";
@@ -15,7 +16,7 @@ export function ModuleDiagram({ id, expanded }: { id: keyof typeof diagrams; exp
   return <details className={styles.diagram} open={expanded}>
     <summary><span><strong>Sơ đồ toàn module</strong><span className={styles.diagramCaption}>Archify · Luồng chính và nhánh lỗi</span></span><span className={styles.diagramBadge}>SVG</span></summary>
     <figure className={styles.figure}>
-      <DiagramViewer key={id} id={id} diagram={diagram} nodes={hotspots[id]} />
+      <DiagramViewer key={id} id={id} diagram={diagram} nodes={withNodeContracts(id,hotspots[id])} />
       <div className={styles.mobileGraph} aria-label="Luồng đọc trên điện thoại">
         <ol className={styles.graphPath}>
           {spec.mainPath.map((nodeId, i) => {

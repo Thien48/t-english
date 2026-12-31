@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import guide from "@/features/ai-engineering/content.json";
 import beginner from "@/features/ai-engineering/beginner-content.json";
 import lessons from "@/features/ai-engineering/theory-lessons.json";
-import {groupLessonParts,lessonGroupDefinitions,lessonPartPurposes} from "@/features/ai-engineering/lesson-navigation";
+import {groupLessonParts,lessonGroupDefinitions,lessonPartPurposes,expandReadingPages,theoryReadingPages,canonicalReadingPage} from "@/features/ai-engineering/lesson-navigation";
 const entries:Record<string,{code:string;nature:string;mechanism:string[];example:string;misconceptions:{mistake:string;correction:string}[]}>=lessons;
 
 describe("four-part theory",()=>{
@@ -56,10 +56,22 @@ describe("four-part theory",()=>{
     const grouped=groupLessonParts([...all.reverse(),{id:"future-section"}]);
     expect(grouped.map(g=>g.id)).toEqual(["understand","apply","deep","evaluate"]);
     expect(grouped[0].parts.map(p=>p.id)).toEqual(["ai-scenario","ai-theory","ai-example"]);
-    expect(grouped[1].parts.map(p=>p.id)).toEqual(["ai-steps","ai-practice","ai-best-practice"]);
+    expect(grouped[1].parts.map(p=>p.id)).toEqual(["ai-practice","ai-best-practice"]);
     expect(grouped[3].parts.map(p=>p.id)).toContain("ai-module-sources");
     expect(Object.keys(lessonPartPurposes).sort()).toEqual(all.map(p=>p.id).sort());
     expect(grouped.flatMap(g=>g.parts).length).toBe(all.length+1);
     expect(grouped.find(g=>g.id==="deep")?.parts).toContainEqual({id:"future-section"});
+  });
+});
+
+describe("book reading pages",()=>{
+  it("expands theory into three ordered pages without duplicating section navigation",()=>{
+    const parts=[{id:"ai-scenario",label:"Bài toán"},{id:"ai-theory",label:"Lý thuyết & vận hành",pages:theoryReadingPages},{id:"ai-example",label:"Ví dụ thực tế"}];
+    const pages=expandReadingPages(parts);
+    expect(pages.map(p=>p.id)).toEqual(["ai-scenario","ai-theory","ai-theory-example","ai-theory-review","ai-example"]);
+    expect(pages.slice(1,4).map(p=>p.partId)).toEqual(["ai-theory","ai-theory","ai-theory"]);
+    expect(pages.slice(1,4).map(p=>p.position)).toEqual([1,2,3]);
+    expect(canonicalReadingPage("ai-steps")).toBe("ai-theory");
+    expect(canonicalReadingPage("ai-theory-example")).toBe("ai-theory-example");
   });
 });

@@ -1,6 +1,6 @@
 export const lessonGroupDefinitions = [
   { id:"understand", label:"Hiểu kiến thức", parts:["ai-scenario","ai-theory","ai-example"] },
-  { id:"apply", label:"Áp dụng", parts:["ai-steps","ai-practice","ai-best-practice"] },
+  { id:"apply", label:"Áp dụng", parts:["ai-practice","ai-best-practice"] },
   { id:"deep", label:"Đào sâu", parts:["ai-production","ai-stop-policy","ai-capitalization","ai-mcp-version","ai-deep-dive","ai-anthropic","ai-compare"] },
   { id:"evaluate", label:"Đánh giá và tổng kết", parts:["ai-check","ai-challenge","ai-source-freshness","ai-module-sources"] },
 ] as const;
@@ -19,9 +19,8 @@ export function groupLessonParts<T extends {id:string}>(parts:readonly T[]){
 
 export const lessonPartPurposes:Record<string,string> = {
   "ai-scenario":"Hiểu vấn đề thực tế và lý do cần kiến thức này.",
-  "ai-theory":"Nắm bản chất, đối chiếu cơ chế với sơ đồ, đọc ví dụ và những điều dễ hiểu sai.",
+  "ai-theory":"Đọc bản chất và cơ chế trước, sau đó lật sang ví dụ, điều dễ hiểu sai và thuật ngữ. Chạm từng node để hiểu cách vận hành.",
   "ai-example":"Đọc tình huống hoàn chỉnh, đầu vào, cách xử lý, kết quả, lý do và trường hợp sai.",
-  "ai-steps":"Theo dõi luồng xử lý từng bước và sơ đồ vận hành.",
   "ai-practice":"Tự áp dụng vào tình huống hoặc Python lab với tiêu chí kiểm thử.",
   "ai-best-practice":"Cải thiện cách thiết kế, xử lý lỗi và kiểm chứng kết quả.",
   "ai-production":"Hiểu những yêu cầu phải bổ sung khi xây hệ thống thực tế.",
@@ -36,3 +35,21 @@ export const lessonPartPurposes:Record<string,string> = {
   "ai-source-freshness":"Kiểm chứng nguồn và tránh dùng kiến thức đã lỗi thời.",
   "ai-module-sources":"Tổng kết tiêu chí và đọc các nguồn chính thức.",
 };
+
+
+// Pages are semantic slices within an existing section, not extra menu entries.
+export const theoryReadingPages = [
+  { id:"ai-theory", label:"Bản chất & cơ chế" },
+  { id:"ai-theory-example", label:"Ví dụ & điều dễ hiểu sai" },
+  { id:"ai-theory-review", label:"Thuật ngữ & kiến thức sâu" },
+] as const;
+
+export type ReadingPage = {id:string;label:string};
+export function expandReadingPages<T extends ReadingPage & {pages?:readonly ReadingPage[]}>(parts:readonly T[]) {
+  return parts.flatMap(part => (part.pages ?? [{id:part.id,label:part.label}]).map((page,position,all)=>({
+    ...page,partId:part.id,partLabel:part.label,position:position+1,total:all.length,
+  })));
+}
+export function canonicalReadingPage(hash:string) {
+  return hash==="ai-steps"?"ai-theory":hash;
+}

@@ -12,10 +12,12 @@ test("AI handbook is paginated, bookmarkable and readable", async ({ page }, tes
   await expect(page.getByRole("heading", { name: "Cẩm nang AI Engineering" })).toBeVisible();
   await page.getByRole("link", { name: /G1 Prompting/ }).click();
   await expect(page.getByRole("heading", { name: "Prompting", exact: true })).toBeVisible();
-  await openPart(page,"Lý thuyết");
-  await expect(page.getByRole("heading", { name: "Lý thuyết" })).toBeVisible();
-  await openPart(page,"Vận hành");
-  await expect(page.getByRole("heading", { name: "Cách vận hành" })).toBeVisible();
+  await openPart(page,"Lý thuyết & vận hành");
+  await expect(page.getByRole("heading", { name: "Lý thuyết & vận hành" })).toBeVisible();
+  await openPart(page,"Lý thuyết & vận hành");
+  await expect(page.getByRole("heading", { name: "Lý thuyết & vận hành" })).toBeVisible();
+  await page.getByText("Đọc thêm: Luồng kỹ thuật từng bước",{exact:true}).click();
+  await page.getByText("Sơ đồ toàn module",{exact:true}).click();
   await expect(page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first()).toBeVisible();
   await page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first().scrollIntoViewIfNeeded();
   await expect.poll(() => page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img").first().evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
@@ -55,7 +57,9 @@ test("signed-in guide uses the independent AI shell", async ({ page, context }) 
   await expect(page).toHaveURL(/module=10&topic=1(?:#lesson-top)?$/);
   await expect(page.getByRole("heading", { name: "Applications & production mindset" })).toBeVisible();
   await page.locator("html").evaluate(el => el.classList.add("dark"));
-  await openPart(page,"Vận hành");
+  await openPart(page,"Lý thuyết & vận hành");
+  await page.getByText("Đọc thêm: Luồng kỹ thuật từng bước",{exact:true}).click();
+  await page.getByText("Sơ đồ toàn module",{exact:true}).click();
   await expect(page.getByRole("region", { name: "Sơ đồ toàn module" }).getByRole("img")).toBeVisible();
   await page.screenshot({ path: "test-results/guide-dark-deep-"+page.viewportSize()?.width+".png", fullPage: true });
 });
@@ -64,7 +68,8 @@ test("all eleven Archify modules render and the worked example can be copied", a
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   for (const id of ["00", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "10"]) {
     await page.goto(`/ai-engineering?module=${id}&topic=1#ai-steps`);
-    if (id === "G4") await page.getByText("Sơ đồ toàn module", { exact: true }).click();
+    await page.getByText("Đọc thêm: Luồng kỹ thuật từng bước",{exact:true}).click();
+    await page.getByText("Sơ đồ toàn module",{exact:true}).click();
     const figure = page.getByRole("region", { name: "Sơ đồ toàn module" });
     await expect(figure.getByRole("img")).toBeVisible();
     await figure.getByRole("img").scrollIntoViewIfNeeded();
@@ -81,6 +86,8 @@ test("all eleven Archify modules render and the worked example can be copied", a
 test("diagram preview opens a readable in-app viewer without a new tab", async ({ page, context }, info) => {
   await page.goto("/ai-engineering?module=00&topic=1#ai-steps");
   const originalUrl = page.url();
+  await page.getByText("Đọc thêm: Luồng kỹ thuật từng bước",{exact:true}).click();
+  await page.getByText("Sơ đồ toàn module",{exact:true}).click();
   const preview = page.getByRole("button", { name: /Mở sơ đồ LLM:/ });
   await preview.getByText("Mở sơ đồ Archify",{exact:true}).click();
   const viewer = page.getByRole("dialog", { name: "LLM: từ câu đến token" });
@@ -121,15 +128,16 @@ test("beginner-first lesson preserves technical material and conceals challenge 
   const scenario = page.locator("#ai-scenario");
   await expect(scenario).toBeVisible();
   await expect(scenario).toContainText("chỉ 2 đoạn liên quan");
-  await openPart(page,"Lý thuyết");
+  await openPart(page,"Lý thuyết & vận hành");
   await expect(page.locator("#ai-theory")).toContainText("MRR");
+  await page.goto("/ai-engineering?module=G9&topic=6#ai-theory-review");
   const theory = page.getByText("Đọc thêm: Lý thuyết chuyên sâu", { exact: true });
   await expect(theory.locator("..")).not.toHaveAttribute("open", "");
   await theory.click();
   await expect(theory.locator("..")).toHaveAttribute("open", "");
-  await openPart(page,"Vận hành");
+  await openPart(page,"Lý thuyết & vận hành");
   await page.getByText("Đọc thêm: Luồng kỹ thuật từng bước", { exact: true }).click();
-  await expect(page.locator("#ai-steps ol").last()).toBeVisible();
+  await expect(page.locator("#ai-steps > ol")).toBeVisible();
   await openPart(page,"Thử thách");
   const challenge = page.locator("#ai-challenge");
   await expect(challenge.getByRole("heading", { name: "Câu hỏi nâng cao" })).toBeVisible();
@@ -295,7 +303,7 @@ test("MCP lessons teach the published 2026-07-28 revision and label legacy conce
   await expect(page.locator('figure[aria-labelledby="topic-diagram-title"]')).toContainText("Không còn initialize");
   await page.getByRole("link",{name:"Bài tiếp theo"}).click();
   await expect(page).toHaveURL(/module=G3&topic=4/);
-  await openPart(page,"Lý thuyết");
+  await openPart(page,"Lý thuyết & vận hành");
   await expect(page.locator("#ai-theory")).toContainText("Roots");
   await expect(page.locator("#ai-theory")).toContainText("Sampling");
   await expect(page.locator("#ai-theory")).toContainText("deprecated");
@@ -304,7 +312,7 @@ test("MCP lessons teach the published 2026-07-28 revision and label legacy conce
   await expect(page.locator("#ai-mcp-version")).toContainText("Elicitation · client · Active");
   await expect(page.locator("#ai-mcp-version")).toContainText("Roots · client · Deprecated");
   await expect(page.locator("#ai-mcp-version")).toContainText("Sampling · client · Deprecated");
-  await openPart(page,"Vận hành");
+  await openPart(page,"Lý thuyết & vận hành");
   const graph=page.locator('figure[aria-labelledby="topic-diagram-title"]');
   await expect(graph.locator("[data-mcp-compatibility-note]").getByText("Deprecated · không áp dụng mới",{exact:true})).toBeVisible();
   await graph.getByText("Đọc luồng vận hành bằng văn bản",{exact:true}).click();
@@ -317,7 +325,7 @@ test("MCP lessons teach the published 2026-07-28 revision and label legacy conce
   await page.locator("#ai-module-sources summary").click();
   await expect(page.getByRole("link",{name:/MCP · Deprecated features/})).toHaveAttribute("href","https://modelcontextprotocol.io/specification/2026-07-28/deprecated");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await openPart(page,"Vận hành");
+  await openPart(page,"Lý thuyết & vận hành");
   await graph.locator("[data-mcp-compatibility-note]").getByText("Deprecated · không áp dụng mới",{exact:true}).scrollIntoViewIfNeeded();
   await page.screenshot({path:info.outputPath("mcp-deprecations.png")});
   for (const [m,t] of [["G7",4],["G8",3],["G9",5]]) {
@@ -414,21 +422,30 @@ test("lesson menu shows one focused part, preserves deep links, keyboard, histor
   await expect(page.locator("#ai-scenario")).toBeVisible();
   await expect(page.locator("#ai-theory")).toBeHidden();
   await expect(page.locator("#ai-anthropic")).toBeHidden();
-  const theory=menu.getByRole("link",{name:"Lý thuyết",exact:true});
+  const theory=menu.getByRole("link",{name:"Lý thuyết & vận hành",exact:true});
   await theory.focus();
   await page.keyboard.press("Enter");
-  await expect(active).toHaveText("Lý thuyết");
+  await expect(active).toHaveText("Lý thuyết & vận hành");
   await expect(page).toHaveURL(/#ai-theory$/);
   await expect(page.locator("#ai-theory")).toBeVisible();
   await expect(page.locator("#ai-scenario")).toBeHidden();
   await expect(visibleParts).toHaveCount(1);
-  await page.getByRole("navigation",{name:"Phần trước và phần tiếp theo"}).getByRole("link",{name:/Phần tiếp theo Ví dụ/}).click();
+  const book=page.getByRole("navigation",{name:"Lật trang trong bài"});
+  await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+  await expect(page).toHaveURL(/#ai-theory-example$/);
+  await expect(active).toHaveText("Lý thuyết & vận hành");
+  await expect(page.locator('[data-reading-page="ai-theory-example"]')).toBeVisible();
+  await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+  await expect(page).toHaveURL(/#ai-theory-review$/);
+  await expect(active).toHaveText("Lý thuyết & vận hành");
+  await book.getByRole("link",{name:"Trang tiếp theo"}).click();
   await expect(active).toHaveText("Ví dụ thực tế");
   await expect(page.locator("#ai-example")).toBeVisible();
   await expect(page.locator("#ai-theory")).toBeHidden();
-  await expect(active).toBeFocused();
+  await expect(page.locator('[data-lesson-sections] [tabindex="-1"]').first()).toBeFocused();
   await page.goBack();
-  await expect(active).toHaveText("Lý thuyết");
+  await expect(active).toHaveText("Lý thuyết & vận hành");
+  await expect(page.locator('[data-reading-page="ai-theory-review"]')).toBeVisible();
   await page.goForward();
   await expect(active).toHaveText("Ví dụ thực tế");
   await page.reload();
@@ -441,7 +458,7 @@ test("lesson menu shows one focused part, preserves deep links, keyboard, histor
   await expect(active).toHaveText("Nguồn & checkpoint");
   await expect(page.locator("#ai-module-sources")).toBeVisible();
   await expect(visibleParts).toHaveCount(1);
-  await openPart(page,"Lý thuyết");
+  await openPart(page,"Lý thuyết & vận hành");
   await menu.scrollIntoViewIfNeeded();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const touch=await menu.locator("a").evaluateAll(els=>els.every(el=>el.getBoundingClientRect().height>=44));
@@ -460,7 +477,7 @@ test("lesson and comparison motion is subtle, interruptible and optional",async 
   await page.goto("/ai-engineering?module=G1&topic=1");
   const menu=page.getByRole("navigation",{name:"Trong bài học"});
   const activePart=page.locator("[data-lesson-part]:visible");
-  await openPart(page,"Lý thuyết");
+  await openPart(page,"Lý thuyết & vận hành");
   const motion=await activePart.evaluate(el=>({
     name:getComputedStyle(el).animationName,
     duration:parseFloat(getComputedStyle(el).animationDuration)
@@ -468,7 +485,7 @@ test("lesson and comparison motion is subtle, interruptible and optional",async 
   expect(motion.name).not.toBe("none");
   expect(motion.duration).toBeGreaterThan(0);
   expect(motion.duration).toBeLessThanOrEqual(.3);
-  await menu.getByRole("link",{name:"Vận hành",exact:true}).click();
+  await expect(menu.getByRole("link",{name:"Vận hành",exact:true})).toHaveCount(0);
   await menu.getByRole("link",{name:"So sánh 2 cách",exact:true}).click();
   await expect(activePart).toHaveCount(1);
   await expect(page.locator("#ai-compare")).toBeVisible();
@@ -479,7 +496,7 @@ test("lesson and comparison motion is subtle, interruptible and optional",async 
   const panel=compare.locator('[id^="ai-compare-panel-"]');
   expect(await panel.evaluate(el=>getComputedStyle(el).animationName)).not.toBe("none");
   await page.emulateMedia({reducedMotion:"reduce"});
-  await openPart(page,"Lý thuyết");
+  await openPart(page,"Lý thuyết & vận hành");
   expect(await activePart.evaluate(el=>getComputedStyle(el).animationName)).toBe("none");
   await openPart(page,"So sánh 2 cách");
   await compare.getByRole("button",{name:"Long-document-first",exact:true}).click();
@@ -489,7 +506,7 @@ test("lesson and comparison motion is subtle, interruptible and optional",async 
 });
 
 test("Attention note previews on hover and opens on tap or keyboard without covering the viewport", async ({ page }, info) => {
-  await page.goto("/ai-engineering?module=00&topic=1#ai-theory");
+  await page.goto("/ai-engineering?module=00&topic=1#ai-theory-review");
   await page.locator('#ai-theory [data-theory-part="terms"] > summary').click();
   const trigger = page.getByRole("button", { name: "Attention (cơ chế chú ý)" });
   const dialog = page.getByRole("dialog", { name: "Attention ≠ kiểm chứng sự thật" });
@@ -551,7 +568,7 @@ test("Attention note previews on hover and opens on tap or keyboard without cove
 });
 
 test("bank examples explain ambiguity and causal attention without claiming measured weights", async ({ page }, info) => {
-  await page.goto("/ai-engineering?module=00&topic=1#ai-theory");
+  await page.goto("/ai-engineering?module=00&topic=1#ai-theory-example");
   const examples = page.getByRole("region", { name: "Cùng từ bank, khác vị trí và ý nghĩa" });
   await expect(examples.getByText("I parked my car near the bank across from the bank.", { exact: true })).toBeVisible();
   await expect(examples.getByText("The bank was busy, so I waited on the bank.", { exact: true })).toBeVisible();
@@ -586,6 +603,8 @@ test("AI is a separate course with canonical URLs, old bookmarks, and no languag
   await page.screenshot({ path: info.outputPath("ai-independent-catalog.png"), fullPage: true });
   await page.goto("/guest/ai-engineering?module=00&topic=1#ai-theory");
   await expect(page).toHaveURL(/\/ai-engineering\?module=00&topic=1#ai-theory$/);
+  await page.getByRole("navigation",{name:"Lật trang trong bài"}).getByRole("link",{name:"Trang tiếp theo"}).click();
+  await page.getByRole("navigation",{name:"Lật trang trong bài"}).getByRole("link",{name:"Trang tiếp theo"}).click();
   await page.locator('#ai-theory [data-theory-part="terms"] > summary').click();
   await expect(page.getByRole("button", { name: "Attention (cơ chế chú ý)" })).toBeVisible();
   const header = page.locator("[data-ai-engineering-shell] header");
@@ -693,7 +712,7 @@ test("Agent topic diagrams favor Archify and preserve zoom, dark mode and text a
 test("theory glossary works across modules and Agent links to Harness stop policy", async ({page},info)=>{
   test.setTimeout(120_000);
   for(const params of ["00&topic=2","G1&topic=2","G2&topic=3","G3&topic=4","G4&topic=1","G5&topic=3","G6&topic=2","G7&topic=3","G8&topic=1","G9&topic=6","10&topic=2"]){
-    await page.goto("/ai-engineering?module="+params+"#ai-theory");
+    await page.goto("/ai-engineering?module="+params+"#ai-theory-review");
     const glossary=page.getByRole("region",{name:"Thuật ngữ trọng tâm"});
     await expect(glossary).toBeVisible();
     const first=glossary.getByRole("button").first();
@@ -782,7 +801,7 @@ test("Archify node tooltips align with SVG in both normal and zoomed views; mobi
 });
 
 test("technical prose follows shared Japanese reading rows and inline source-grounded error tooltips",async({page},info)=>{
-  await page.goto("/ai-engineering?module=G4&topic=2#ai-theory");
+  await page.goto("/ai-engineering?module=G4&topic=2#ai-theory-review");
   await page.locator('#ai-theory [data-theory-part="terms"] > summary').click();
   const passage=page.locator('#ai-theory [data-theory-part="terms"] [data-technical-passage]').first();
   await expect(passage.locator("[data-reading-row]")).toHaveCount(2);
@@ -822,7 +841,7 @@ test("best practice has practical gates and primary links across every topic",as
 });
 
 test("authored knowledge bullets remain separate on desktop and mobile in both themes", async ({page}, info) => {
-  await page.goto("/ai-engineering?module=10&topic=1#ai-theory");
+  await page.goto("/ai-engineering?module=10&topic=1#ai-theory-review");
   await page.locator('#ai-theory [data-theory-part="terms"] > summary').click();
   const passage=page.locator('#ai-theory [data-theory-part="terms"] [data-technical-passage]').first();
   await expect(passage).toBeVisible();
@@ -941,7 +960,7 @@ test("all theory lessons connect concepts to mechanisms, examples and misconcept
       expect(await blocks.evaluateAll(els=>els.map(el=>el.getAttribute("data-theory-part")))).toEqual(["nature","mechanism","example","misconceptions","terms"]);
       const theoryDiagram=panel.locator(`[data-theory-diagram="${module}/${topic}"]`);
       await expect(theoryDiagram).toBeVisible();
-      const image=theoryDiagram.getByRole("region",{name:"Sơ đồ Archify trong lý thuyết"}).getByRole("img");
+      const image=theoryDiagram.getByRole("region",{name:"Sơ đồ Archify chủ đề"}).getByRole("img");
       await expect(image).toBeVisible();
       const asset=module==="G4"?"A0"+topic:"topic-"+module+"-"+String(topic).padStart(2,"0");
       await expect(image).toHaveAttribute("src","/ai-engineering/diagrams/"+asset+"-light.svg");
@@ -949,7 +968,17 @@ test("all theory lessons connect concepts to mechanisms, examples and misconcept
       const practical=page.locator(`[data-practical-case="${module}/${topic}"]`);
       await expect(practical).toHaveCount(1);
       await expect(practical.locator("[data-case-part=processing] li")).toHaveCount(3);
-      for(const part of ["nature","mechanism","example","misconceptions"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
+      for(const part of ["nature","mechanism"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
+      for(const part of ["example","misconceptions","terms"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeHidden();
+      const book=page.getByRole("navigation",{name:"Lật trang trong bài"});
+      await expect(panel.locator("[data-reading-page]:visible")).toHaveCount(1);
+      await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+      await expect(panel.locator('[data-reading-page="ai-theory-example"]')).toBeVisible();
+      for(const part of ["example","misconceptions"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
+      await expect(panel.locator('[data-theory-part="mechanism"]')).toBeHidden();
+      await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+      await expect(panel.locator('[data-reading-page="ai-theory-review"]')).toBeVisible();
+      await expect(panel.locator('[data-theory-part="example"]')).toBeHidden();
       const terms=panel.locator('[data-theory-part="terms"]');
       await expect(terms).not.toHaveAttribute("open","");
       await expect(terms.locator("[data-reading-row]").first()).toBeHidden();
@@ -959,18 +988,20 @@ test("all theory lessons connect concepts to mechanisms, examples and misconcept
       expect(await panel.locator('[data-theory-part="mechanism"] ol > li').count()).toBeGreaterThanOrEqual(3);
       const menu=page.getByRole("navigation",{name:"Trong bài học"});
       await expect(menu.locator("[data-lesson-group]")).toHaveCount(4);
-      await expect(menu.getByRole("group",{name:"Hiểu kiến thức"}).getByRole("link",{name:"Lý thuyết",exact:true})).toHaveAttribute("aria-current","location");
+      await expect(menu.getByRole("group",{name:"Hiểu kiến thức"}).getByRole("link",{name:"Lý thuyết & vận hành",exact:true})).toHaveAttribute("aria-current","location");
       expect(await menu.locator("a").count()).toBe(await page.locator("[data-lesson-part]").count());
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
       if(module==="G4"&&topic===3){
         const example=panel.locator('[data-theory-part="example"]');
         for(const term of ["Trial","outcome","Grader","8 câu","fail"])await expect(example).toContainText(term);
-        await expect(menu.getByRole("group",{name:"Áp dụng"}).getByRole("link")).toHaveText(["Vận hành","Thực chiến","Best practice"]);
+        await expect(menu.getByRole("group",{name:"Áp dụng"}).getByRole("link")).toHaveText(["Thực chiến","Best practice"]);
         await expect(menu.locator("[data-lesson-purpose]")).toContainText("điều dễ hiểu sai");
         await menu.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath("theory-menu.png")});
-        await panel.locator('[data-theory-part="mechanism"] h4').scrollIntoViewIfNeeded();
+        await menu.getByRole("link",{name:"Lý thuyết & vận hành",exact:true}).click();
+        await panel.locator('[data-theory-part="mechanism"] > h4').scrollIntoViewIfNeeded();
         await page.screenshot({path:info.outputPath("eval-theory-light.png")});
         await page.evaluate(()=>document.documentElement.classList.add("dark"));
+        await book.getByRole("link",{name:"Trang tiếp theo"}).click();
         await panel.locator('[data-theory-part="misconceptions"] h4').scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath("eval-theory-dark.png")});
         await page.evaluate(()=>document.documentElement.classList.remove("dark"));
       }
@@ -1010,7 +1041,7 @@ test("practical examples teach the full case and preserve real lab navigation", 
 test("theory integrates the same interactive Archify diagram and practical workflow without leaving the lesson",async({page},info)=>{
   await page.goto("/ai-engineering?module=G4&topic=1#ai-theory");
   const theory=page.locator("#ai-theory");
-  const diagram=theory.getByRole("region",{name:"Sơ đồ Archify trong lý thuyết"});
+  const diagram=theory.getByRole("region",{name:"Sơ đồ Archify chủ đề"});
   await expect(diagram).toBeVisible();
   await expect(theory.getByRole("list",{name:"Các ý chính của cơ chế"})).toBeVisible();
   const preview=diagram.getByRole("button",{name:/Mở sơ đồ Agent loop/});
@@ -1031,14 +1062,14 @@ test("theory integrates the same interactive Archify diagram and practical workf
   const explanation=await theory.getByRole("list",{name:"Các ý chính của cơ chế"}).boundingBox();
   expect(layout).not.toBeNull();
   expect(explanation).not.toBeNull();
-  if(page.viewportSize()!.width>=1100)expect(explanation!.x).toBeGreaterThan(layout!.x);
-  else expect(explanation!.y).toBeGreaterThan(layout!.y);
+  expect(layout!.y).toBeGreaterThan(explanation!.y);
   await mechanism.scrollIntoViewIfNeeded();
   await page.screenshot({path:info.outputPath("theory-visual-light.png")});
   await page.locator("html").evaluate(el=>el.classList.add("dark"));
   await expect(diagram.getByRole("img")).toHaveAttribute("src","/ai-engineering/diagrams/A01-dark.svg");
   await page.screenshot({path:info.outputPath("theory-visual-dark.png")});
   await page.locator("html").evaluate(el=>el.classList.remove("dark"));
+  await page.getByRole("navigation",{name:"Lật trang trong bài"}).getByRole("link",{name:"Trang tiếp theo"}).click();
   const casePreview=theory.locator("[data-theory-case-preview]");
   await expect(casePreview).not.toHaveAttribute("open","");
   await casePreview.getByText("Theo dõi cách xử lý qua ví dụ thực tế",{exact:true}).click();
@@ -1050,8 +1081,88 @@ test("theory integrates the same interactive Archify diagram and practical workf
   expect(previewSteps).toEqual(fullSteps);
   await page.goBack();
   await expect(theory).toBeVisible();
-  await theory.getByRole("link",{name:"Xem luồng vận hành chi tiết"}).click();
+  await page.getByRole("navigation",{name:"Lật trang trong bài"}).getByRole("link",{name:"Trang trước"}).click();
+  await theory.getByText("Đọc thêm: Luồng kỹ thuật từng bước",{exact:true}).click();
+  await expect(theory.locator("#ai-steps > ol")).toBeVisible();
+  await expect(page).toHaveURL(/#ai-theory$/);
+  await expect(page.locator('figure[aria-labelledby="topic-diagram-title"]')).toHaveCount(1);
   await expect(page.locator('figure[aria-labelledby="topic-diagram-title"]')).toBeVisible();
   await expect(page.locator('figure[aria-labelledby="topic-diagram-title"]').getByRole("img")).toHaveAttribute("src","/ai-engineering/diagrams/A01-light.svg");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test("book controls stay reachable, change pages independently of lesson, and reveal node contracts", async ({ page }, info) => {
+  await page.goto("/ai-engineering?module=G4&topic=1#ai-steps");
+  const menu = page.getByRole("navigation", {name:"Trong bài học"});
+  const book = page.getByRole("navigation",{name:"Lật trang trong bài"});
+  await expect(menu.getByRole("link",{name:"Lý thuyết & vận hành",exact:true})).toHaveAttribute("aria-current","location");
+  await expect(menu.getByRole("link",{name:"Vận hành",exact:true})).toHaveCount(0);
+  await expect(page.locator('[data-theory-diagram="G4/1"]')).toBeVisible();
+  await expect(page.locator('figure[aria-labelledby="topic-diagram-title"]')).toHaveCount(1);
+  const preview = page.getByRole("region",{name:"Sơ đồ Archify chủ đề"}).getByRole("button",{name:/^Mở sơ đồ/});
+  await preview.getByText("Mở sơ đồ Archify",{exact:true}).click();
+  const viewer = page.getByRole("dialog",{name:"Agent loop: quan sát, quyết định, hành động"});
+  const trigger = viewer.getByRole("region",{name:"Sơ đồ phóng to có thể cuộn"}).getByRole("button",{name:"Giải thích node Controller",exact:true});
+  await trigger.scrollIntoViewIfNeeded(); if(info.project.name==="mobile") await trigger.tap(); else await trigger.click();
+  const note = viewer.getByRole("dialog",{name:"Controller",exact:true});
+  for(const field of ["Chức năng","Đầu vào (Input)","Đầu ra (Output)","Điều kiện kích hoạt / xử lý"]) await expect(note.getByRole("heading",{name:field,exact:true})).toBeVisible();
+  await expect(note).toContainText("còn budget");
+  await page.screenshot({path:info.outputPath("book-node-contract.png")});
+  const condition=note.getByRole("heading",{name:"Điều kiện kích hoạt / xử lý",exact:true});
+  await condition.scrollIntoViewIfNeeded(); await expect(condition).toBeInViewport();
+  await page.screenshot({path:info.outputPath("book-node-condition.png")});
+  await note.getByRole("button",{name:"Đóng giải thích node"}).click();
+  await viewer.getByRole("button",{name:"Quay lại bài học"}).click();
+  await page.locator('[data-theory-part="mechanism"]').scrollIntoViewIfNeeded();
+  await expect(book).toBeInViewport();
+  await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+  await expect(page).toHaveURL(/module=G4&topic=1#ai-theory-example$/);
+  await expect(page.locator('[data-theory-part="example"]')).toBeVisible();
+  await expect(page.locator('[data-theory-part="nature"]')).toBeHidden();
+  await expect(book).toBeInViewport();
+  await book.getByRole("link",{name:"Trang trước"}).click();
+  await expect(page).toHaveURL(/module=G4&topic=1#ai-theory$/);
+  await expect(book).toBeInViewport();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({path:info.outputPath("book-reader.png")});
+  await expect(book.getByRole("link",{name:"Bài tiếp theo"})).toHaveCount(0);
+  await page.getByRole("navigation",{name:"Bài trước và bài tiếp theo"}).getByRole("link",{name:"Bài tiếp theo"}).click();
+  await expect(page).toHaveURL(/module=G4&topic=2#lesson-top$/);
+});
+
+test("Planning and durable state reads as three small pages inside one section", async ({page},info)=>{
+  await page.goto("/ai-engineering?module=G4&topic=2#ai-theory");
+  const book=page.getByRole("navigation",{name:"Lật trang trong bài"});
+  const menu=page.getByRole("navigation",{name:"Trong bài học"});
+  const panel=page.locator('[data-theory-lesson="G4/2"]');
+  await expect(book).toContainText("Trang 1/3");
+  await expect(panel.locator('[data-theory-part="nature"]')).toBeVisible();
+  await expect(panel.locator('[data-theory-part="mechanism"]')).toBeVisible();
+  await expect(panel.locator('[data-theory-part="example"]')).toBeHidden();
+  await expect(panel.locator('[data-theory-part="terms"]')).toBeHidden();
+  await expect(book.getByRole("link")).toHaveCount(2);
+  await page.screenshot({path:info.outputPath("planning-page-1.png")});
+  await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+  await expect(page).toHaveURL(/module=G4&topic=2#ai-theory-example$/);
+  await expect(book).toContainText("Trang 2/3");
+  await expect(panel.locator('[data-theory-part="example"]')).toBeVisible();
+  await expect(panel.locator('[data-theory-part="misconceptions"]')).toBeVisible();
+  await expect(panel.locator('[data-theory-part="nature"]')).toBeHidden();
+  await expect(panel.locator('[data-theory-part="mechanism"]')).toBeHidden();
+  await expect(menu.getByRole("link",{name:"Lý thuyết & vận hành",exact:true})).toHaveAttribute("aria-current","location");
+  await page.screenshot({path:info.outputPath("planning-page-2.png")});
+  await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+  await expect(page).toHaveURL(/module=G4&topic=2#ai-theory-review$/);
+  await expect(book).toContainText("Trang 3/3");
+  await expect(panel.locator('[data-theory-part="terms"]')).toBeVisible();
+  await expect(panel.locator('[data-theory-part="example"]')).toBeHidden();
+  await panel.getByText("Tra cứu thuật ngữ chi tiết",{exact:true}).click();
+  await expect(panel.locator('[data-theory-part="terms"] [data-reading-row]').nth(1)).toBeVisible();
+  await page.screenshot({path:info.outputPath("planning-page-3.png")});
+  await page.reload();
+  await expect(book).toContainText("Trang 3/3");
+  await book.getByRole("link",{name:"Trang trước"}).click();
+  await expect(book).toContainText("Trang 2/3");
+  await expect(panel.locator("[data-reading-page]:visible")).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

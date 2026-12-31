@@ -5,7 +5,7 @@ import { GlossaryNote } from "./concept-note";
 import { InlineTerms, ReadingRows, type Match } from "./technical-render";
 import { DiagramViewer } from "./diagram-viewer";
 import diagram from "./harness-stop-diagram.json";
-import stopNodes from "./harness-stop-hotspots.json";
+import type { DiagramNode } from "./diagram-node-overlay";
 import { stopConcepts } from "./stop-concepts";
 import { scenarios, simulateStopPolicy, type ScenarioId } from "./stop-policy";
 import styles from "./stop-policy.module.css";
@@ -33,7 +33,7 @@ while state.turns < MAX_ITERATIONS:
         return incomplete("no_progress", state)
 return incomplete("max_iterations", state)`;
 
-export function StopPolicyLesson({terms = []}: {terms?: Match[]}) {
+export function StopPolicyLesson({terms = [], nodes}: {terms?: Match[]; nodes: DiagramNode[]}) {
   const [selected,setSelected]=useState<ScenarioId>("stuck");
   const [max,setMax]=useState(10);
   const [stall,setStall]=useState(3);
@@ -52,7 +52,7 @@ export function StopPolicyLesson({terms = []}: {terms?: Match[]}) {
     </div>
     <div className={styles.callout}><strong>Thứ tự điều khiển</strong><ReadingRows terms={terms} text={"Trước mỗi lượt: kiểm budget/deadline và số lượt còn lại. Sau observation hoặc finish candidate: kiểm quyền/lỗi, cập nhật evidence, kiểm final gate, rồi cập nhật số lượt không tiến triển. Chỉ quay lại model nếu còn ngân sách và chưa bị stop policy chặn."} /><ReadingRows terms={terms} text={"Ví dụ này ưu tiên completed đã kiểm chứng, permission denied luôn blocked; khi cả hai điều kiện dừng cùng chạm, ghi no_progress và các giới hạn cùng chạm trong trace. Đây là policy thiết kế, không phải hành vi chung của tất cả SDK."} /></div>
     <h4>Luồng kiểm tra của Harness</h4>
-    <DiagramViewer id="H01-stop" diagram={diagram} topic nodes={stopNodes} />
+    <DiagramViewer id="H01-stop" diagram={diagram} topic nodes={nodes} />
     <h4>Thử controller với dữ liệu giả lập</h4>
     <p className={styles.muted}>Chọn tình huống và thay đổi ngưỡng. Đây là mô phỏng xác định, không gọi LLM hay tool thật.</p>
     <div className={styles.options} aria-label="Tình huống mô phỏng">{(Object.keys(scenarios) as ScenarioId[]).map(id=><button key={id} type="button" aria-pressed={selected===id} onClick={()=>setSelected(id)}>{scenarios[id].label}</button>)}</div>
@@ -82,6 +82,6 @@ export function StopPolicyLesson({terms = []}: {terms?: Match[]}) {
       <li><a href="https://openai.github.io/openai-agents-python/running_agents/" target="_blank" rel="noreferrer">OpenAI Agents SDK · Run loop và max_turns <ExternalLink size={15} aria-hidden/></a></li>
       <li><a href="https://docs.langchain.com/oss/javascript/langgraph/errors/GRAPH_RECURSION_LIMIT" target="_blank" rel="noreferrer">LangGraph · Graph recursion limit <ExternalLink size={15} aria-hidden/></a></li>
     </ul>
-    <a className={styles.link} href="#ai-steps">Quay lại sơ đồ Harness <ArrowRight size={16} aria-hidden/></a>
+    <a className={styles.link} href="#ai-theory">Quay lại sơ đồ Harness <ArrowRight size={16} aria-hidden/></a>
   </section>;
 }

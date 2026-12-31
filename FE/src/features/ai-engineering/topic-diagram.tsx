@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, CircleAlert, Layers3, RotateCcw, ExternalLink } from "lucide-react";
 import styles from "./topic-diagram.module.css";
+import { withNodeContracts } from "./node-contracts";
 import { DiagramViewer } from "./diagram-viewer";
 import { DiagramStopNotes } from "./concept-glossary";
 import agentDiagrams from "./agent-topic-diagrams.json";
@@ -66,34 +67,19 @@ function getTopicVisual(data: DiagramData, moduleId: string, topic: number) {
   return agent ? {...agent,assetId:data.code} : allTopics[`${moduleId}/${topic}`];
 }
 
-// Reuse the exact same Archify asset and hotspot metadata as the detailed
-// operation panel. The theory view deliberately omits the long trace and gates.
-export function TheoryDiagramPreview({ data, moduleId, topic }: { data: DiagramData; moduleId: string; topic: number }) {
-  const archify = getTopicVisual(data,moduleId,topic);
-  const textProps = {moduleId,topic};
-  return <figure className={styles.theoryDiagram} data-theory-diagram={`${moduleId}/${topic}`}>
-    <figcaption className={styles.heading}>
-      <div className={styles.kicker}><Layers3 size={17} aria-hidden /><span>Archify · Hình dung cơ chế</span></div>
-      <strong>{data.title}</strong>
-      <TechnicalParagraphs text={data.caption} {...textProps}/>
-    </figcaption>
-    <div className={styles.archifyCanvas}><DiagramViewer id={archify.assetId} diagram={archify} topic nodes={hotspots[archify.assetId]} regionLabel="Sơ đồ Archify trong lý thuyết" /></div>
-  </figure>;
-}
-
-export function TopicDiagram({ data, moduleId, topic }: { data: DiagramData; moduleId: string; topic: number }) {
+export function TopicDiagram({ data, moduleId, topic, integrated = false }: { data: DiagramData; moduleId: string; topic: number; integrated?: boolean }) {
   const internal = moduleId === "00" && topic === 1;
   const compaction = moduleId === "00" && topic === 2;
   const archify = getTopicVisual(data,moduleId,topic);
   const textProps = {moduleId,topic};
   const isLoop = data.code === "F01" || data.code === "A01" || data.code === "H01" || data.code === "S06" || data.code === "O03";
-  return <figure className={styles.diagram} aria-labelledby="topic-diagram-title">
+  return <figure className={styles.diagram} aria-labelledby="topic-diagram-title" data-theory-diagram={integrated ? `${moduleId}/${topic}` : undefined}>
     <figcaption className={styles.heading}>
       <div className={styles.kicker}><Layers3 size={18} aria-hidden="true" /><span>Archify · Sơ đồ chi tiết · {data.code}</span></div>
       <h4 id="topic-diagram-title">{data.title}</h4>
       <TechnicalParagraphs text={data.caption} {...textProps}/>
     </figcaption>
-    <div className={styles.archifyCanvas}><DiagramViewer id={archify.assetId} diagram={archify} topic nodes={hotspots[archify.assetId]} /></div>
+    <div className={styles.archifyCanvas}><DiagramViewer id={archify.assetId} diagram={archify} topic nodes={withNodeContracts(archify.assetId,hotspots[archify.assetId])} /></div>
     <details className={styles.readingFlow}>
       <summary>Đọc luồng vận hành bằng văn bản</summary>
       <ol aria-label="Luồng vận hành của chủ đề">

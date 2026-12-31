@@ -25,7 +25,7 @@
 .listButton:hover,.listButton[aria-expanded="true"] {background:var(--soft);border-color:var(--accent);}
 .listButton:focus-visible,.close:focus-visible {outline:2px solid var(--focus-ring);outline-offset:2px;}
 .popup {
-  z-index:120; width:min(360px,calc(100vw - 24px)); max-height:min(480px,var(--radix-popover-content-available-height, 70dvh));
+  z-index:120; width:min(420px,calc(100vw - 24px)); max-height:min(480px,var(--radix-popover-content-available-height, 70dvh));
   min-width:0;display:flex;flex-direction:column;overflow:hidden;
   padding:14px;border-radius:var(--radius-panel);border:1px solid var(--line);background:var(--surface);color:var(--text);
   box-shadow:0 10px 35px rgb(0 0 0 / .18);font-size:var(--text-secondary);line-height:1.55;
@@ -49,3 +49,8 @@
 @media (max-width:760px),(pointer:coarse) {.previewOverlay {display:none;}}
 @media (prefers-reduced-motion:reduce) {.popup{animation:none;}.hotspot,.hotspotIcon{transition:none;}}
 @keyframes reveal {from{opacity:0;transform:scale(.98) translateY(3px);}to{opacity:1;transform:none;}}
+
+.contract { display:grid; gap:8px; min-width:0; }
+.contract > div { display:grid; gap:4px; padding:8px 10px; border:1px solid var(--line); border-radius:var(--radius-control); background:var(--detail); }
+.contract h5 { margin:0; font-size:var(--text-secondary); color:var(--accent); font-weight:var(--weight-strong); line-height:1.4; }
+.contract > div:last-child { border-inline-start:3px solid var(--accent); }
