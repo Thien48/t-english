@@ -19,7 +19,7 @@ export function groupLessonParts<T extends {id:string}>(parts:readonly T[]){
 
 export const lessonPartPurposes:Record<string,string> = {
   "ai-scenario":"Hiểu vấn đề thực tế và lý do cần kiến thức này.",
-  "ai-theory":"Đọc bản chất và cơ chế trước, sau đó lật sang ví dụ, điều dễ hiểu sai và thuật ngữ. Chạm từng node để hiểu cách vận hành.",
+  "ai-theory":"Đọc khái niệm, lý do và cơ chế trước. Lật trang để xem ví dụ, cách áp dụng, giới hạn, điều dễ hiểu sai và thuật ngữ. Chạm từng node để hiểu vận hành.",
   "ai-example":"Đọc tình huống hoàn chỉnh, đầu vào, cách xử lý, kết quả, lý do và trường hợp sai.",
   "ai-practice":"Tự áp dụng vào tình huống hoặc Python lab với tiêu chí kiểm thử.",
   "ai-best-practice":"Cải thiện cách thiết kế, xử lý lỗi và kiểm chứng kết quả.",
@@ -40,7 +40,7 @@ export const lessonPartPurposes:Record<string,string> = {
 // Pages are semantic slices within an existing section, not extra menu entries.
 export const theoryReadingPages = [
   { id:"ai-theory", label:"Bản chất & cơ chế" },
-  { id:"ai-theory-example", label:"Ví dụ & điều dễ hiểu sai" },
+  { id:"ai-theory-example", label:"Ví dụ, áp dụng & giới hạn" },
   { id:"ai-theory-review", label:"Thuật ngữ & kiến thức sâu" },
 ] as const;
 

@@ -488,3 +488,13 @@
 }
 @media (max-width:430px) { .topicControls .mobileModules { padding-inline:2px; } .topicControls a,.topicControls button { font-size:var(--text-secondary); min-height:44px; } }
 @media (prefers-reduced-motion:reduce) { .moduleMenuToggle svg { transition:none; } }
+
+
+/* Progressive theory: separate content roles, use one existing reading surface. */
+.theoryDecisionGrid { display:grid; gap:var(--space-3); grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+.theoryDecision { display:grid; gap:var(--space-2); min-width:0; align-content:start; padding:var(--space-3); background:var(--detail); border:1px solid var(--line); border-radius:var(--radius-control); }
+.theoryDecision h5 { margin:0; line-height:1.45; font-size:1rem; font-weight:var(--weight-strong); color:var(--accent); }
+.theoryDecision[data-theory-part="when-avoid"] h5 { color:var(--text); }
+.theoryCheck { display:flex; gap:var(--space-3); flex-wrap:wrap; align-items:center; border-top:1px solid var(--line); padding-top:var(--space-3); }
+.theoryCheck > div { flex:1 1 200px; min-width:0; }
+.theoryCheck a { min-height:44px; color:var(--accent); font-weight:var(--weight-strong); gap:6px; }

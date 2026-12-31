@@ -640,8 +640,8 @@
   "G4/7": [
     {
       "term": "Subagent",
-      "definition": "Agent con làm scope riêng, có context và nhiệm vụ riêng.",
-      "mechanism": "Parent đưa contract, tool scope, budget và kết quả cần.\nNhận evidence rồi reconcile.",
+      "definition": "Subagent là Agent con được Parent Agent giao một nhiệm vụ giới hạn. Subagent có thể tự quyết định cách giải quyết phần việc đó trong phạm vi công cụ và quyền được cấp.",
+      "mechanism": "Parent gửi brief có mục tiêu, dữ liệu cần, tiêu chí nghiệm thu và ngân sách. Subagent xử lý rồi trả artifact hoặc phát hiện kèm bằng chứng. Parent kiểm tra trước khi tích hợp.",
       "example": "Worker DB kiểm metrics, worker network kiểm logs. Không cho hai worker sửa cùng config.",
       "source": {
         "title": "Anthropic · Multi-agent research",
@@ -653,6 +653,36 @@
       "definition": "Chỉ truyền dữ liệu cần thiết cho task con.",
       "mechanism": "Tách private data, instruction và state.\nGắn source IDs để parent đối chiếu.",
       "example": "Worker network cần timestamp và service ID, không cần hồ sơ khách hàng.",
+      "source": {
+        "title": "Anthropic · Multi-agent research",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system"
+      }
+    },
+    {
+      "term": "Parent Agent",
+      "definition": "Agent chính chịu trách nhiệm phân chia và tổng hợp công việc trong mô hình Parent–Subagent. Không phải mọi hệ multi-agent đều có một Parent duy nhất.",
+      "mechanism": "Parent xác định contract, cấp quyền phù hợp, nhận kết quả và đối chiếu bằng chứng trước khi báo hoàn thành nhiệm vụ chính.",
+      "example": "Parent đề nghị hai Agent đọc code và test. Parent tự kiểm lại những lỗi quan trọng trước khi đề xuất bản sửa.",
+      "source": {
+        "title": "Anthropic · Multi-agent research",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system"
+      }
+    },
+    {
+      "term": "Delegation",
+      "definition": "Giao một phần nhiệm vụ cho Agent khác với mục tiêu, phạm vi và kết quả mong đợi rõ ràng. Việc giao nhiệm vụ không tự mở rộng quyền.",
+      "mechanism": "Parent gửi brief và giới hạn, Subagent trả trạng thái cùng evidence. Parent kiểm tra chất lượng và tích hợp trong phạm vi ban đầu.",
+      "example": "Parent giao đọc thư mục tài liệu. Quyền đọc này không cho phép Subagent đọc secrets hoặc tự ý sửa file.",
+      "source": {
+        "title": "Anthropic · Multi-agent research",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system"
+      }
+    },
+    {
+      "term": "Context",
+      "definition": "Thông tin model nhận được để xử lý một lượt, gồm chỉ dẫn, mục tiêu, dữ kiện và kết quả tool liên quan. Context riêng không đồng nghĩa quyền truy cập riêng đã được bảo đảm.",
+      "mechanism": "Harness chọn dữ liệu cần cho từng Agent và kiểm quyền tài nguyên độc lập. Parent nhận lại kết quả cô đọng kèm bằng chứng đủ để đối chiếu.",
+      "example": "Agent kiểm unit test chỉ nhận log test và contract. Nó không cần giữ toàn bộ lịch sử chat hoặc đọc thông tin khách hàng.",
       "source": {
         "title": "Anthropic · Multi-agent research",
         "url": "https://www.anthropic.com/research/multi-agent-research-system"

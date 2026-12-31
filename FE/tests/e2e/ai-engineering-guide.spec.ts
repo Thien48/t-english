@@ -984,7 +984,7 @@ test("worked challenges have separate scenario, request, ordered solution and va
   }
 });
 
-test("all theory lessons connect concepts to mechanisms, examples and misconceptions in four navigation groups",async({page},info)=>{
+test("all theory lessons connect concepts, reasons, mechanisms, examples and limits in four navigation groups",async({page},info)=>{
   test.setTimeout(180_000);
   const modules:[string,number][]=[["00",6],["G1",4],["G2",7],["G3",6],["G4",8],["G5",4],["G6",4],["G7",4],["G8",4],["G9",6],["10",4]];
   for(const [module,count] of modules){
@@ -994,7 +994,7 @@ test("all theory lessons connect concepts to mechanisms, examples and misconcept
       const panel=page.locator(`[data-theory-lesson="${module}/${topic}"]`);
       await expect(panel).toBeVisible();
       const blocks=panel.locator("[data-theory-part]");
-      expect(await blocks.evaluateAll(els=>els.map(el=>el.getAttribute("data-theory-part")))).toEqual(["nature","mechanism","example","misconceptions","terms"]);
+      expect(await blocks.evaluateAll(els=>els.map(el=>el.getAttribute("data-theory-part")))).toEqual(["nature","why","mechanism","example","application","when-use","when-avoid","limits","misconceptions","check","terms"]);
       const theoryDiagram=panel.locator(`[data-theory-diagram="${module}/${topic}"]`);
       await expect(theoryDiagram).toBeVisible();
       const image=theoryDiagram.getByRole("region",{name:"Sơ đồ Archify chủ đề"}).getByRole("img");
@@ -1005,14 +1005,14 @@ test("all theory lessons connect concepts to mechanisms, examples and misconcept
       const practical=page.locator(`[data-practical-case="${module}/${topic}"]`);
       await expect(practical).toHaveCount(1);
       await expect(practical.locator("[data-case-part=processing] li")).toHaveCount(3);
-      for(const part of ["nature","mechanism"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
-      for(const part of ["example","misconceptions","terms"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeHidden();
+      for(const part of ["nature","why","mechanism"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
+      for(const part of ["example","application","limits","misconceptions","check","terms"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeHidden();
       const book=page.getByRole("navigation",{name:"Lật trang trong mục"});
       await expect(panel.locator("[data-reading-page]:visible")).toHaveCount(1);
       await expect(book.getByRole("button",{name:"Trang trước"})).toBeDisabled();
       await book.getByRole("link",{name:"Trang tiếp theo"}).click();
       await expect(panel.locator('[data-reading-page="ai-theory-example"]')).toBeVisible();
-      for(const part of ["example","misconceptions"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
+      for(const part of ["example","application","when-use","when-avoid","limits","misconceptions","check"])await expect(panel.locator(`[data-theory-part="${part}"]`)).toBeVisible();
       await expect(panel.locator('[data-theory-part="mechanism"]')).toBeHidden();
       await book.getByRole("link",{name:"Trang tiếp theo"}).click();
       await expect(panel.locator('[data-reading-page="ai-theory-review"]')).toBeVisible();
@@ -1308,4 +1308,51 @@ test("module menu replaces the card grid and stays available while reading", asy
   await page.locator("html").evaluate(el=>el.classList.add("dark"));
   if(!desktop) await menu.getByRole("button",{name:"Chọn module"}).click();
   await page.screenshot({path:info.outputPath("module-menu-dark.png")});
+});
+
+test("Subagent theory explains roles, tradeoffs and scoped permission with real tooltips",async({page},info)=>{
+ await page.goto("/ai-engineering?module=G4&topic=7#ai-theory");
+ const panel=page.locator('[data-theory-lesson="G4/7"]');
+ const nature=panel.locator('[data-theory-part="nature"]');
+ await expect(nature).toContainText("Agent con");
+ const why=panel.locator('[data-theory-part="why"]');
+ await expect(why).toBeVisible();
+ await expect(why.locator("[data-reading-row]")).toHaveCount(3);
+ const parent=nature.locator('[data-inline-term="Parent Agent"]').first();
+ await expect(parent).toBeVisible();
+ await expect(panel.locator('[data-theory-part="nature"] [data-inline-term="Parent Agent"], [data-theory-part="why"] [data-inline-term="Parent Agent"], [aria-label="Các ý chính của cơ chế"] [data-inline-term="Parent Agent"]')).toHaveCount(1);
+ if(info.project.name==="mobile")await parent.tap();else await parent.click();
+ const note=page.getByRole("dialog",{name:"Parent Agent",exact:true});
+ await expect(note).toBeVisible();
+ await expect(note).toContainText("phân chia và tổng hợp");
+ await note.getByRole("button",{name:"Đóng giải thích Parent Agent"}).click();
+ await nature.scrollIntoViewIfNeeded();
+ await page.screenshot({path:info.outputPath("subagent-concept-light.png")});
+ const book=page.getByRole("navigation",{name:"Lật trang trong mục"});
+ await book.getByRole("link",{name:"Trang tiếp theo"}).click();
+ const app=panel.locator('[data-theory-part="application"]');
+ await expect(app).toBeVisible();
+ await expect(app.locator('[data-theory-part="when-avoid"]')).toContainText("phụ thuộc");
+ const limits=panel.locator('[data-theory-part="limits"]');
+ await expect(limits).toContainText("không tự mở rộng quyền");
+ await limits.scrollIntoViewIfNeeded();
+ await page.screenshot({path:info.outputPath("subagent-applied-light.png")});
+ await page.evaluate(()=>document.documentElement.classList.add("dark"));
+ await page.screenshot({path:info.outputPath("subagent-applied-dark.png")});
+ const delegation=limits.locator('[data-inline-term="Delegation"]').first();
+ await delegation.click();
+ await expect(page.getByRole("dialog",{name:"Delegation",exact:true})).toContainText("không tự mở rộng quyền");
+ await page.getByRole("button",{name:"Đóng giải thích Delegation"}).click();
+ await panel.getByRole("link",{name:"Mở Hỏi sâu"}).click();
+ const quiz=page.locator('[data-deep-quiz="G4/7"]');
+ await expect(quiz).toBeVisible();
+ await quiz.getByRole("radio").nth(quizBank["G4/7"][0].answer).check();
+ await quiz.getByRole("button",{name:"Kiểm tra đáp án"}).click();
+ await quiz.getByRole("button",{name:"Câu tiếp theo"}).click();
+ const answer=quiz.getByRole("radio",{name:/Từ chối bản sửa, kiểm bằng chứng/});
+ await expect(answer).toBeVisible();
+ await answer.check();
+ await quiz.getByRole("button",{name:"Kiểm tra đáp án"}).click();
+ await expect(quiz.locator("[data-quiz-feedback]")).toHaveAttribute("data-correct","true");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

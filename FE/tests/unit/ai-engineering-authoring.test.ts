@@ -25,7 +25,7 @@ const passages: string[] = [
   ...content.sections.flatMap(s => [s.desc, s.gate, ...s.cards.flatMap(c => c.slice(2))]),
   ...Object.values(deep).flatMap(xs => xs.flatMap(x => [x.concept, x.check, ...x.steps])),
   ...Object.values(beginner).flatMap(xs => xs.flatMap(x => [x.explanation, x.walkthrough, x.answer])),
-  ...Object.values(theoryLessons).flatMap(x => [x.nature, ...x.mechanism, x.example, ...x.misconceptions.flatMap(m => [m.mistake,m.correction])]),
+  ...Object.values(theoryLessons).flatMap(x => [x.nature, ...x.why, ...x.mechanism, x.example, x.whenUse, x.whenAvoid, x.limits, ...x.misconceptions.flatMap(m => [m.mistake,m.correction])]),
   ...Object.values(worked).flatMap(x => [x.scenario,x.question,x.hint,x.risk,...x.steps,x.check,x.advanced,x.transfer.question,x.transfer.answer]),
   ...Object.values(ladder).flatMap(xs => xs.flatMap(x => [x.scenario, ...x.questions.map(q => q.answer)])),
   ...best.cards.flatMap(x => [x.action, x.why, x.example, x.check]), ...best.sources.map(x => x.note),

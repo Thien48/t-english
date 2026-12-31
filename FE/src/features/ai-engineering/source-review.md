@@ -40,3 +40,8 @@ Các bài thực hành dùng SDK phiên bản cũ vẫn có giá trị để đ�
 
 ## A08 trace và regression (2026-12-31)
 Đối chiếu [OpenAI Agents SDK tracing](https://openai.github.io/openai-agents-python/tracing/), [Anthropic agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) và [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices). Cập nhật phạm vi A08: instrumentation theo run, trace đã lọc, fixture cố định, trial mới, grader độc lập và outcome thật. Hai gate là mô hình thiết kế giảng dạy; trạng thái Pass/Fail/Incomplete được định nghĩa cho ví dụ này, không tuyên bố đây là enum chung của các SDK. Case query:42 là tình huống minh họa, chưa chạy live model. Không đổi ngày audit của các phiên bản MCP hoặc nguồn khác.
+
+
+## Progressive theory authoring (2026-12-31)
+
+Tách 57 bài theo khái niệm → lý do → cơ chế → ví dụ → khi nên/không nên áp dụng → giới hạn. Dựa trên nội dung và nguồn đã review của từng bài, giữ nguyên sơ đồ/contract node và các bài tập, không thay đổi revision đã audit. A07 đối chiếu trực tiếp [Anthropic multi-agent research](https://www.anthropic.com/research/multi-agent-research-system) và [Building effective agents](https://www.anthropic.com/research/building-effective-agents); bổ sung giải thích Parent Agent, Delegation, Context và đánh đổi chi phí. Ví dụ là giả lập, không phải benchmark hoặc bằng chứng triển khai. Không tuyên bố audit mới toàn bộ tài liệu provider.

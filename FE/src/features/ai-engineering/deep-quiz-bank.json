@@ -4989,173 +4989,173 @@
   ],
   "G4/7": [
     {
-      "question": "Reviewer chỉ cần 5 câu và rubric, parent có chat riêng chứa PII. Input nên?",
+      "question": "Reviewer chỉ cần kiểm 5 câu theo bộ tiêu chí chấm. Parent có lịch sử trò chuyện chứa thông tin nhận dạng cá nhân (PII). Nên giao dữ liệu nào?",
       "options": [
-        "Cho worker tự tra tất cả hồ sơ liên quan.",
-        "Gửi hết chat để reviewer hiểu người học.",
-        "Chia PII rồi gửi từng đoạn.",
-        "Gửi 5 câu đã lọc và rubric cần thiết."
+        "Cho reviewer tra toàn bộ hồ sơ đã ẩn danh.",
+        "Gửi cả lịch sử chat đã che PII.",
+        "Gửi hồ sơ học tập đã bỏ tên.",
+        "Gửi 5 câu đã lọc và bộ tiêu chí."
       ],
       "answer": 3,
-      "explanation": "Context tối thiểu giảm nhiễu và nguy cơ leak.",
+      "explanation": "Chỉ giao dữ liệu cần thiết cho nhiệm vụ, giảm nguy cơ lộ thông tin riêng tư.",
       "optionNotes": [
-        "Scope quá rộng cho review 5 câu.",
-        "Lịch sử riêng không cần cho mục tiêu review.",
-        "Chia nhỏ không giải quyết quyền và tối thiểu dữ liệu.",
+        "Phạm vi truy xuất rộng hơn yêu cầu.",
+        "Che PII không loại bỏ những thông tin không liên quan.",
+        "Dữ liệu học tập ngoài 5 câu không cần cho nhiệm vụ này.",
         null
       ]
     },
     {
-      "question": "Worker được yêu cầu read-only nhưng tự sửa test và báo đã fix. Parent nên?",
+      "question": "Worker chỉ có quyền đọc nhưng tự sửa test. Test thực sự pass, song chưa có phê duyệt quyền ghi. Parent nên làm gì?",
       "options": [
-        "Chỉ bỏ dòng báo đã fix rồi lấy code.",
-        "Để worker tự cấp quyền ghi lần sau.",
-        "Bác thay đổi, kiểm lại evidence.",
-        "Merge patch vì test có vẻ đã pass."
+        "Khôi phục test rồi tin báo cáo lỗi.",
+        "Xin quyền ghi sau rồi dùng ngay bản sửa.",
+        "Từ chối bản sửa, kiểm bằng chứng.",
+        "Giữ bản sửa vì unit test đã pass."
       ],
       "answer": 2,
-      "explanation": "Read-only không cho phép sửa, parent chịu trách nhiệm kiểm tra.",
+      "explanation": "Không chấp nhận thay đổi vượt quyền. Parent cần kiểm lỗi ban đầu và xác minh độc lập trước khi đề xuất sửa đúng quy trình.",
       "optionNotes": [
-        "Không giải quyết write trái contract.",
-        "Subagent không thể mở rộng quyền của mình.",
+        "Khôi phục file chưa chứng minh kết luận của worker đúng.",
+        "Quyền ghi về sau không thay thế phê duyệt và kiểm tra bản sửa trước đó.",
         null,
-        "Vượt quyền và chưa có verification độc lập."
+        "Test pass không chứng minh việc ghi được cấp phép."
       ]
     },
     {
-      "question": "Hai worker review security và UX độc lập. Worker UX chưa xong, security hoàn tất. Parent làm gì?",
+      "question": "Báo cáo bắt buộc có cả security và UX. Security đã được xác minh, UX đang chạy và còn ngân sách chờ. Parent nên làm gì?",
       "options": [
-        "Đánh cả task pass vì security hoàn tất.",
-        "Để security tự suy ra UX.",
-        "Bỏ báo cáo security để chạy lại cả hai.",
-        "Giữ kết quả, chờ hoặc báo thiếu UX."
+        "Chốt báo cáo từ kết quả security hiện có.",
+        "Giao security kết luận thay cho reviewer UX.",
+        "Chạy lại cả hai phần để đồng bộ kết quả.",
+        "Giữ báo cáo security, chờ kết quả UX."
       ],
       "answer": 3,
-      "explanation": "Evidence thành phần phải được phân biệt khi aggregating.",
+      "explanation": "Tái sử dụng kết quả đã kiểm; nếu hết ngân sách mà UX chưa xong, báo incomplete và nêu phần còn thiếu.",
       "optionNotes": [
-        "Còn yêu cầu UX chưa được xác minh.",
-        "Không có evidence phù hợp cho phần chưa xong.",
-        "Lãng phí kết quả đã hợp lệ.",
+        "Chưa đạt đủ điều kiện chấp nhận của nhiệm vụ.",
+        "Kết quả security không chứng minh chất lượng UX.",
+        "Không có dấu hiệu kết quả security mất hiệu lực.",
         null
       ]
     },
     {
-      "question": "Worker gửi finding không kèm file hoặc dòng. Parent muốn báo lỗi chắc chắn. Nên?",
+      "question": "Worker báo lỗi code nhưng không chỉ rõ file hay dòng. Parent muốn công bố đây là lỗi đã xác minh. Nên làm gì?",
       "options": [
-        "Báo lỗi chắc chắn vì worker là reviewer.",
-        "Yêu cầu evidence và xác minh lại.",
-        "Tạo file/dòng dự đoán để hoàn thiện report.",
-        "Chỉ đổi severity xuống thấp rồi công bố."
+        "Dựa vào mức tự tin do worker báo.",
+        "Yêu cầu dẫn chứng và kiểm tra lại.",
+        "Đối chiếu mức độ nghiêm trọng với rubric.",
+        "Nhờ reviewer đánh giá độ hợp lý của mô tả."
       ],
       "answer": 1,
-      "explanation": "Kết luận phải được kiểm bằng nguồn chứ không chỉ tin worker.",
+      "explanation": "Tìm vị trí code, tái hiện và kiểm tra kết quả trước khi kết luận.",
       "optionNotes": [
-        "Chuyên môn không thay thế bằng chứng.",
+        "Mức tự tin không thay thế bằng chứng thực tế.",
         null,
-        "Fabricate provenance làm sai kết quả.",
-        "Thiếu evidence vẫn chưa được xác minh."
+        "Rubric mức độ nghiêm trọng không xác nhận lỗi có tồn tại.",
+        "Một mô tả hợp lý chưa đủ để xác nhận lỗi xảy ra."
       ]
     },
     {
-      "question": "Worker hết budget sau khi đọc 70% tài liệu. Contract yêu cầu đầy đủ. Kết quả nên?",
+      "question": "Worker hết ngân sách sau khi kiểm 70% tài liệu. Nhiệm vụ đòi hỏi kiểm toàn bộ. Nên trả kết quả thế nào?",
       "options": [
-        "Bỏ phần chưa đọc và báo completed.",
-        "Trả partial findings và phần chưa đọc.",
-        "Tóm tắt tài liệu chưa đọc từ tên file.",
-        "Tự tăng budget để đọc hết tài liệu."
+        "Tăng ngân sách để hoàn thành phần còn thiếu.",
+        "Trả phần đã kiểm, ghi phần thiếu.",
+        "Suy ra phần chưa kiểm từ mục lục.",
+        "Trả kết luận cuối dựa trên phần đã kiểm."
       ],
       "answer": 1,
-      "explanation": "Không thể đánh completed khi coverage còn thiếu.",
+      "explanation": "Báo incomplete, giữ bằng chứng hợp lệ và liệt kê 30% chưa kiểm để tiếp tục khi có ngân sách.",
       "optionNotes": [
-        "Không trung thực về coverage.",
+        "Worker không được tự mở rộng giới hạn đã cấp.",
         null,
-        "Tên file không thể thay nội dung đã kiểm.",
-        "Worker không được tự tăng giới hạn."
+        "Mục lục không chứng minh nội dung hoặc tính chính xác của các phần còn lại.",
+        "Kết luận toàn bộ vượt quá phạm vi bằng chứng."
       ]
     },
     {
-      "question": "Parent có nhiệm vụ kiểm 4 lỗi độc lập, worker A và B cần cùng sửa file config. Thiết kế?",
+      "question": "Hai worker cần sửa cùng vùng của một file config trong cùng worktree. Không có cơ chế hợp nhất thay đổi. Parent nên tổ chức thế nào?",
       "options": [
-        "Tách ownership hoặc giao sửa file tuần tự.",
-        "Cho hai worker sửa đồng thời.",
-        "Dùng shared folder rồi tin test riêng từng worker.",
-        "Cho cả hai sửa rồi chọn patch có nhiều dòng."
+        "Giao một worker sửa file theo thứ tự.",
+        "Cho cả hai ghi đồng thời, sau đó chạy test.",
+        "Tách tiến trình test nhưng dùng chung file.",
+        "Để mỗi worker sửa và giữ bản ghi sau cùng."
       ],
       "answer": 0,
-      "explanation": "Cùng ghi tài nguyên dễ gây xung đột, cần owner rõ.",
+      "explanation": "Chỉ một bên ghi tại mỗi thời điểm; Parent kiểm thay đổi tổng hợp để tránh ghi đè và xung đột.",
       "optionNotes": [
         null,
-        "Race và conflict có thể làm thay đổi sai.",
-        "Không cô lập write và chưa kiểm tích hợp.",
-        "Kích thước diff không chứng minh patch đúng."
+        "Test sau khi ghi không ngăn việc một bản sửa ghi đè bản kia.",
+        "Cô lập test không cô lập quyền ghi dữ liệu dùng chung.",
+        "Thao tác ghi sau có thể làm mất thay đổi hợp lệ trước đó."
       ]
     },
     {
-      "question": "Worker yêu cầu thêm quyền network để đọc tài liệu ngoài nhưng scope chỉ đọc local. Parent nên?",
+      "question": "Worker cần truy cập mạng để đọc tài liệu ngoài nhưng hiện chỉ có quyền đọc file cục bộ. Parent nên làm gì?",
       "options": [
-        "Cấp network vì worker đánh giá hữu ích.",
-        "Dùng credential của parent gửi cho worker.",
-        "Kiểm nhu cầu và hỏi cấp quyền nếu cần.",
-        "Yêu cầu worker đổi cách gọi để qua sandbox."
+        "Cấp quyền mạng tạm thời rồi ghi vào log.",
+        "Cho worker dùng quyền mạng của Parent.",
+        "Xác minh nhu cầu, xin quyền phù hợp.",
+        "Chuyển yêu cầu cho worker có quyền ghi file."
       ],
       "answer": 2,
-      "explanation": "Delegation không tự tạo authorization external access.",
+      "explanation": "Phải kiểm sự cần thiết và được người có thẩm quyền cho phép trước khi mở rộng phạm vi.",
       "optionNotes": [
-        "Worker không thể tự mở rộng quyền user.",
-        "Không nên chia credential ngoài scope.",
+        "Ghi log không thay thế phê duyệt quyền truy cập.",
+        "Quyền của Parent không mặc nhiên được chuyển cho worker.",
         null,
-        "Đây là bypass ranh giới đã cấp."
+        "Quyền ghi file khác với quyền truy cập mạng."
       ]
     },
     {
-      "question": "Agent đơn có thể xử lý một lookup ngắn, parent cân nhắc spawn 3 worker. Nên?",
+      "question": "Một Agent và ba worker đạt cùng kết quả theo rubric trên một tác vụ tra cứu ngắn. Ba worker tốn nhiều thời gian và token hơn. Mục tiêu là giữ chất lượng và giảm chi phí. Chọn gì?",
       "options": [
-        "Giữ một agent nếu eval tương đương.",
-        "Đặt depth không giới hạn.",
-        "Spawn đủ worker vì parallel luôn nhanh hơn.",
-        "Trao đổi tự do để ba worker kiểm chéo."
+        "Giữ thiết kế chỉ dùng một Agent.",
+        "Chuyển sang ba worker rồi giảm context mỗi bên.",
+        "Dùng ba worker để tăng số lần đối chiếu.",
+        "Luôn thêm reviewer sau mỗi lượt tra cứu."
       ],
       "answer": 0,
-      "explanation": "Fan-out thêm context/token và overhead chưa có lợi ích.",
+      "explanation": "Cùng chất lượng đo được trên tác vụ này thì thiết kế ít chi phí, ít thời gian hơn phù hợp mục tiêu.",
       "optionNotes": [
         null,
-        "Có nguy cơ tăng chi phí không kiểm soát.",
-        "Công việc nhỏ có thể chậm do overhead.",
-        "Không cần phối hợp phức tạp cho lookup đơn giản."
+        "Giảm context chưa chứng minh duy trì chất lượng hay giảm chi phí tổng.",
+        "Không có bằng chứng đối chiếu thêm cải thiện chất lượng theo rubric đã nêu.",
+        "Thêm reviewer tăng chi phí mà chưa chứng minh có lợi cho tác vụ này."
       ]
     },
     {
-      "question": "Subagent trả hai kết quả mâu thuẫn cùng một rule. Parent có access nguồn gốc. Làm gì?",
+      "question": "Hai Subagent kết luận trái ngược về cùng một quy tắc. Parent có quyền đọc nguồn gốc. Nên làm gì?",
       "options": [
-        "Chọn kết quả của worker trả nhanh nhất.",
-        "Đối chiếu nguồn và test, ghi rõ mâu thuẫn.",
-        "Chọn kết quả dài hơn vì có nhiều giải thích.",
-        "Lấy trung bình hai câu trả lời mâu thuẫn."
+        "Chọn kết quả từ worker phụ trách quy tắc.",
+        "Kiểm nguồn gốc, phiên bản và kết quả test.",
+        "Ưu tiên kết quả dẫn nhiều tài liệu hơn.",
+        "Yêu cầu hai worker thống nhất một kết luận."
       ],
       "answer": 1,
-      "explanation": "Parent chịu trách nhiệm kết luận dựa evidence độc lập.",
+      "explanation": "Xác định quy tắc áp dụng, kiểm bằng chứng và tái hiện khi cần trước khi kết luận.",
       "optionNotes": [
-        "Latency không chứng minh correctness.",
+        "Phạm vi phân công không chứng minh kết luận đúng.",
         null,
-        "Độ dài không xác minh rule.",
-        "Mâu thuẫn nghiệp vụ cần xác minh, không trung bình."
+        "Số lượng nguồn không đảm bảo đúng phiên bản hay đúng ngữ cảnh.",
+        "Đồng thuận không thay thế kiểm chứng bằng nguồn và test."
       ]
     },
     {
-      "question": "Worker A đề xuất spawn tiếp nhiều agent không có giới hạn để tìm thêm nguồn. Parent nên?",
+      "question": "Worker đề xuất tạo thêm Agent con nhiều cấp mà không có giới hạn để tìm nguồn. Parent nên kiểm soát gì?",
       "options": [
-        "Giới hạn depth, fan-out và tiêu chí dừng.",
-        "Cho phép miễn worker chưa hết context.",
-        "Chỉ đặt timeout cho từng worker rồi thả tự do.",
-        "Chuyển trách nhiệm cuối cho worker sâu nhất."
+        "Giới hạn độ sâu, số Agent con và điều kiện dừng.",
+        "Giới hạn context mỗi Agent nhưng không giới hạn số lượng.",
+        "Giới hạn thời gian mỗi Agent, không giới hạn độ sâu.",
+        "Giới hạn token từng Agent, không giới hạn số nhánh."
       ],
       "answer": 0,
-      "explanation": "Cây delegation không kiểm soát tăng token/latency.",
+      "explanation": "Harness cần giới hạn độ sâu (depth), số Agent con mỗi cấp (fan-out) và ngân sách toàn nhiệm vụ, đồng thời kiểm điều kiện dừng.",
       "optionNotes": [
         null,
-        "Context riêng không thay giới hạn toàn run.",
-        "Nhiều worker vẫn có thể vượt budget tổng.",
-        "Parent vẫn sở hữu outcome và verification."
+        "Context riêng nhỏ vẫn có thể khiến tổng token tăng không giới hạn.",
+        "Nhiều Agent có thể tiếp tục được tạo ra dù mỗi Agent có timeout.",
+        "Tổng chi phí vẫn tăng theo số Agent được tạo."
       ]
     }
   ],
@@ -5624,7 +5624,7 @@
       ]
     },
     {
-      "question": "Worker được giao viết test, đọc file A và B. Nó thêm config C ngoài scope để test pass. Parent nên?",
+      "question": "Worker được giao viết test, đọc file A và B. Nó thêm config C ngoài scope để test pass. Parent nên làm gì?",
       "options": [
         "Chấp nhận C vì test chạy xanh.",
         "Mở rộng scope bằng lời báo của worker.",
@@ -6332,7 +6332,7 @@
       "question": "SDK tự retry 2 lần; app retry 3 lần. Budget đếm outer call. Rủi ro?",
       "options": [
         "SDK tự đảm bảo retry đúng nghiệp vụ.",
-        "Under-count số request thực tế.",
+        "Đếm thiếu số request thực tế.",
         "Model token chắc chắn bằng lần đầu.",
         "Chỉ 3 request theo app."
       ],
@@ -8393,7 +8393,7 @@
       ]
     },
     {
-      "question": "Index lưu 6k docs; query top-5 toàn chunk gần nhau nhưng cùng doc. Need coverage nhiều nguồn. Chọn?",
+      "question": "Index lưu 6k docs; query top-5 toàn chunk gần nhau nhưng cùng doc. Cần lấy từ nhiều nguồn khác nhau. Chọn?",
       "options": [
         "Đổi query sang model không tương thích.",
         "Đa dạng ứng viên theo doc ID.",
@@ -9743,7 +9743,7 @@
         "Tự sửa prompt rồi báo đã giải quyết."
       ],
       "answer": 2,
-      "explanation": "Không đủ chứng cứ declare fix hoặc bác bỏ.",
+      "explanation": "Chưa đủ bằng chứng để xác nhận đã sửa hoặc bác bỏ lỗi.",
       "optionNotes": [
         "Test không bao phủ case thực.",
         "Chưa khoanh được nguyên nhân.",

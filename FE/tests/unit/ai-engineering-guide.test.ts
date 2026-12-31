@@ -248,13 +248,13 @@ import { scenarios,simulateStopPolicy } from "@/features/ai-engineering/stop-pol
 import stopSpec from "@/features/ai-engineering/harness-stop-spec.json";
 import stopDiagram from "@/features/ai-engineering/harness-stop-diagram.json";
 describe("concept explanations across theory and Harness stop policy",()=>{
-  it("maps two distinct sourced explanations to all 57 course topics",()=>{
+  it("maps at least two distinct sourced explanations to all 57 course topics",()=>{
     const map: Record<string, {term:string;definition:string;mechanism:string;example:string;source:{title:string;url:string}}[]> = glossary;
     const keys = content.sections.flatMap(s=>s.cards.map((_,i)=>s.n+"/"+(i+1)));
     expect(Object.keys(map).sort()).toEqual(keys.sort());
     for(const key of keys){
-      expect(map[key]).toHaveLength(2);
-      expect(new Set(map[key].map(n=>n.term)).size).toBe(2);
+      expect(map[key].length).toBeGreaterThanOrEqual(2);
+      expect(new Set(map[key].map(n=>n.term)).size).toBe(map[key].length);
       for(const n of map[key]){
         expect(n.definition.length).toBeGreaterThan(20);
         expect(n.mechanism.length).toBeGreaterThan(30);

@@ -115,11 +115,13 @@ const aliases: Record<string, string[]> = {
   "Word error rate (WER)": ["WER", "word error rate"],
   "Max iterations": ["max_iterations", "max_turns"],
   "No progress": ["no-progress", "no_progress"],
+  "Parent Agent": ["Parent"],
 };
 
 export function getLessonTerms(moduleId: string, topic: number, claude = false): Match[] {
   const specific = glossary[`${moduleId}/${topic}`] ?? [];
-  const linked = moduleId === "G4" && topic === 2 ? [plan, ...glossary["G8/1"].filter(concept => concept.term === "Durable state")] : [];
+  const linked = moduleId === "G4" && topic === 2 ? [plan, ...glossary["G8/1"].filter(concept => concept.term === "Durable state")] :
+    moduleId === "G5" ? glossary["G4/7"].filter(concept=>["Parent Agent","Subagent","Delegation","Context"].includes(concept.term)&&!specific.some(item=>item.term===concept.term)) : [];
   const includeStop = (moduleId === "G4" || moduleId === "G8") && topic === 1;
   return [
     ...[...specific, ...linked, ...(includeStop ? stopConcepts : [])].map(concept => ({
@@ -134,14 +136,14 @@ export function getLessonTerms(moduleId: string, topic: number, claude = false):
 }
 
 
-export function TechnicalText({ text, moduleId, topic, claude = false, attentionNote }: {
-  text: string; moduleId?: string; topic?: number; claude?: boolean; attentionNote?: string;
+export function TechnicalText({ text, moduleId, topic, claude = false, attentionNote, termMatches }: {
+  text: string; moduleId?: string; topic?: number; claude?: boolean; attentionNote?: string; termMatches?: Match[];
 }) {
-  return <InlineTerms text={text} terms={getLessonTerms(moduleId ?? "", topic ?? 0, claude)} attentionNote={attentionNote}/>;
+  return <InlineTerms text={text} terms={termMatches ?? getLessonTerms(moduleId ?? "", topic ?? 0, claude)} attentionNote={attentionNote}/>;
 }
 
-export function TechnicalParagraphs({ text, moduleId, topic, attentionNote, className, claude = false }: {
-  text: string; moduleId?: string; topic?: number; attentionNote?: string; className?: string; claude?: boolean;
+export function TechnicalParagraphs({ text, moduleId, topic, attentionNote, className, claude = false, termMatches }: {
+  text: string; moduleId?: string; topic?: number; attentionNote?: string; className?: string; claude?: boolean; termMatches?: Match[];
 }) {
-  return <ReadingRows text={text} terms={getLessonTerms(moduleId ?? "", topic ?? 0, claude)} attentionNote={attentionNote} className={className}/>;
+  return <ReadingRows text={text} terms={termMatches ?? getLessonTerms(moduleId ?? "", topic ?? 0, claude)} attentionNote={attentionNote} className={className}/>;
 }

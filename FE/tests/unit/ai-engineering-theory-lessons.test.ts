@@ -3,20 +3,30 @@ import guide from "@/features/ai-engineering/content.json";
 import beginner from "@/features/ai-engineering/beginner-content.json";
 import lessons from "@/features/ai-engineering/theory-lessons.json";
 import {groupLessonParts,lessonGroupDefinitions,lessonPartPurposes,expandReadingPages,theoryReadingPages,canonicalReadingPage,pageNeighborsInSection} from "@/features/ai-engineering/lesson-navigation";
-const entries:Record<string,{code:string;nature:string;mechanism:string[];example:string;misconceptions:{mistake:string;correction:string}[]}>=lessons;
+const entries:Record<string,{code:string;nature:string;why:string[];mechanism:string[];example:string;whenUse:string;whenAvoid:string;limits:string;misconceptions:{mistake:string;correction:string}[]}>=lessons;
 
-describe("four-part theory",()=>{
+describe("progressive theory teaching sequence",()=>{
   it("covers all 57 topics with concise, unique teaching examples and mechanisms",()=>{
     const keys=guide.sections.flatMap(s=>s.cards.map((c,i)=>({key:`${s.n}/${i+1}`,module:s.n,i,code:c[0]})));
     expect(Object.keys(entries).sort()).toEqual(keys.map(k=>k.key).sort());
     const examples=new Set<string>();
     const misconceptions=new Set<string>();
+    const reasons=new Set<string>();
     const words=(s:string)=>s.trim().split(/\s+/u).length;
     for(const {key,module,i,code} of keys){
       const x=entries[key], terms=beginner[module as keyof typeof beginner][i].explanation;
       expect(x.code,key).toBe(code);
       expect(x.mechanism.length,key).toBeGreaterThanOrEqual(3);
-      for(const block of [x.nature,terms,x.mechanism.join(" "),x.example]){
+      expect(x.why.length,key).toBeGreaterThanOrEqual(2);
+      expect(x.why.length,key).toBeLessThanOrEqual(3);
+      for(const reason of x.why){
+        expect(words(reason),key).toBeGreaterThan(12);
+        expect(words(reason),key).toBeLessThanOrEqual(55);
+        expect(reasons.has(reason),key).toBe(false);reasons.add(reason);
+      }
+      expect(x.whenUse,key).not.toBe(x.whenAvoid);
+      expect(x.limits,key).not.toBe(x.whenAvoid);
+      for(const block of [x.nature,terms,x.mechanism.join(" "),x.example,x.whenUse,x.whenAvoid,x.limits]){
         expect(words(block),key).toBeGreaterThan(12);
         expect(words(block),key).toBeLessThanOrEqual(150);
         expect(block,key).not.toMatch(/TODO|placeholder|\uFFFD/);
@@ -37,6 +47,16 @@ describe("four-part theory",()=>{
       expect(examples.has(x.example),key).toBe(false);
       examples.add(x.example);
     }
+  });
+  it("teaches Subagent purpose, delegation, independent work, verification and limits",()=>{
+    const x=lessons["G4/7"];
+    expect(x.nature).toContain("Parent Agent");
+    expect(x.nature).toContain("Agent con");
+    expect(x.why.join(" ")).toContain("độc lập");
+    expect(x.mechanism.at(-1)).toContain("bằng chứng");
+    expect(x.limits).toContain("không tự mở rộng quyền");
+    expect(x.limits).toContain("không đồng nghĩa giảm tổng chi phí");
+    expect(x.whenAvoid).toContain("phụ thuộc");
   });
   it("explains evaluation terms through one observable task and grades the actual outcome",()=>{
     const x=lessons["G4/3"];

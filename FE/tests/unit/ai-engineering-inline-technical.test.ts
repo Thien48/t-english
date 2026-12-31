@@ -31,6 +31,13 @@ describe("technical prose formatting", () => {
     expect(second.filter(x=>x.kind==="concept")).toEqual([]);
     expect(segmentTechnicalText("Refusal", getLessonTerms("G4",1)).some(x=>x.kind==="concept")).toBe(false);
   });
+  it("adds sourced first-use Subagent terms and reuses them in Multi-agent",()=>{
+    for(const [module,topic] of [["G4",7],["G5",1],["G5",2]] as const){
+      const terms=getLessonTerms(module,topic);
+      const segments=segmentTechnicalText("Parent Agent giao nhiệm vụ cho Subagent. Context và Delegation.",terms);
+      for(const term of ["Parent Agent","Subagent","Context","Delegation"])expect(segments.some(s=>s.kind==="concept"&&s.concept.term===term)).toBe(true);
+    }
+  });
   it("separates A02 Plan and Durable state but retains their explanatory sentence", () => {
     const rows = splitReadingPassage(beginner.G4[1].explanation);
     expect(rows).toHaveLength(2);
@@ -53,7 +60,7 @@ describe("technical prose formatting", () => {
     expect(splitReadingPassage("Skill dùng SKILL.md làm entry point. Nó giữ metadata.").join(" ")).toBe("Skill dùng SKILL.md làm entry point. Nó giữ metadata.");
   });
   it("does not drop or reorder any beginner or supplemental reading text across all modules", () => {
-    const passages = [...Object.values(beginner).flatMap(lessons=>lessons.flatMap(lesson=>[lesson.explanation,lesson.walkthrough,lesson.answer])), ...Object.values(theoryLessons).flatMap(x=>[x.nature,...x.mechanism,x.example,...x.misconceptions.flatMap(m=>[m.mistake,m.correction])]), ...Object.values(worked).flatMap(x=>[x.scenario,x.question,x.hint,x.risk,...x.steps,x.check,x.advanced,x.transfer.question,x.transfer.answer]), ...anthropic.cards.flatMap(card=>[card.what,card.example,card.answer,card.lab])];
+    const passages = [...Object.values(beginner).flatMap(lessons=>lessons.flatMap(lesson=>[lesson.explanation,lesson.walkthrough,lesson.answer])), ...Object.values(theoryLessons).flatMap(x=>[x.nature,...x.why,...x.mechanism,x.example,x.whenUse,x.whenAvoid,x.limits,...x.misconceptions.flatMap(m=>[m.mistake,m.correction])]), ...Object.values(worked).flatMap(x=>[x.scenario,x.question,x.hint,x.risk,...x.steps,x.check,x.advanced,x.transfer.question,x.transfer.answer]), ...anthropic.cards.flatMap(card=>[card.what,card.example,card.answer,card.lab])];
     const normalize=(text:string)=>text.replace(/\s+/g," ").trim();
     for(const passage of passages) expect(normalize(splitReadingPassage(passage).join(" "))).toBe(normalize(passage));
   });
