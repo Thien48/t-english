@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import {findLanguageIssues, semanticDimensions, semanticHash, verifySemanticReport} from "../src/features/ai-engineering/semantic-review.ts";
+import {findQuestionIssues, findLanguageIssues, semanticDimensions, semanticHash, verifySemanticReport} from "../src/features/ai-engineering/semantic-review.ts";
 const base=path.resolve("src/features/ai-engineering");
 const read=name=>JSON.parse(fs.readFileSync(path.join(base,name),"utf8"));
 const catalog=read("content.json"), theory=read("theory-lessons.json"), bank=read("deep-quiz-bank.json");
@@ -29,7 +29,10 @@ function strings(x,trail=""){
   if(x&&typeof x==="object")return Object.entries(x).filter(([k])=>!["code","source","sources","url"].includes(k)).flatMap(([k,v])=>strings(v,trail+"."+k));
   return [];
 }
-const issues=items.flatMap(item=>strings([item.candidate,...(item.gold?[item.gold]:[])]).flatMap(([field,text])=>findLanguageIssues(text).map(issue=>({id:item.id,field,...issue}))));
+const issues=items.flatMap(item=>[
+  ...strings([item.candidate,...(item.gold?[item.gold]:[])]).flatMap(([field,text])=>findLanguageIssues(text).map(issue=>({id:item.id,field,...issue}))),
+  ...(item.kind==="quiz"?findQuestionIssues(item.candidate.question).map(issue=>({id:item.id,field:"question",...issue})):[]),
+]);
 if(argv.includes("--packet")||argv.includes("--reveal")){
   // Reviewers solve blindly before seeing the gold key/notes. Hash includes
   // both the exact content and gold, so a later edit invalidates old receipts.

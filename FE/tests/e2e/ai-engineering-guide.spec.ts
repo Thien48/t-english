@@ -1356,3 +1356,16 @@ test("Subagent theory explains roles, tradeoffs and scoped permission with real 
  await expect(quiz.locator("[data-quiz-feedback]")).toHaveAttribute("data-correct","true");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("deep-dive trace question has a complete Vietnamese question rather than clipped shorthand",async({page})=>{
+  await page.goto("/ai-engineering?module=G4&topic=8#ai-deep-dive");
+  const quiz=page.locator('[data-deep-quiz="G4/8"]');
+  await quiz.getByRole("radio").first().check();
+  await quiz.getByRole("button",{name:"Kiểm tra đáp án"}).click();
+  await quiz.getByRole("button",{name:"Câu tiếp theo"}).click();
+  await expect(quiz.getByRole("heading").first()).toContainText("Theo tiêu chí hoàn thành tác vụ, nên đánh giá bản sửa như thế nào?");
+  await expect(quiz.getByRole("heading").first()).not.toContainText("Chấm?");
+  await expect(quiz.getByRole("radio")).toHaveCount(4);
+  await expect(quiz.locator("[data-quiz-feedback]")).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

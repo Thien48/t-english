@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
-import { findLanguageIssues, semanticHash, verifySemanticReport, type SemanticItem, type SemanticReport } from "@/features/ai-engineering/semantic-review";
+import { findQuestionIssues, findLanguageIssues, semanticHash, verifySemanticReport, type SemanticItem, type SemanticReport } from "@/features/ai-engineering/semantic-review";
 import bank from "@/features/ai-engineering/deep-quiz-bank.json";
 
 describe("Vietnamese semantic-review harness",()=>{
@@ -18,6 +18,16 @@ describe("Vietnamese semantic-review harness",()=>{
     expect(findLanguageIssues("Bác bỏ luận điểm không có bằng chứng.")).toEqual([]);
     expect(findLanguageIssues("Worker thắng thua khi chơi game.".replace("Worker","Người chơi"))).toEqual([]);
     expect(findLanguageIssues("Giữ nguyên `Worker thua` trong fixture lỗi.")).toEqual([]);
+  });
+  it("rejects clipped questions without banning a period before a complete question",()=>{
+    for(const stem of ["Tool báo thành công nhưng DB chưa ghi. Chấm?", "Provider lỗi 529. Nên?", "Tool timeout. Runtime nên?"]) {
+      expect(findQuestionIssues(stem).map(issue=>issue.rule)).toContain("clipped-question-ending");
+    }
+    for(const stem of ["Tool báo thành công nhưng DB chưa ghi. Nên đánh giá kết quả thế nào?", "Worker A chưa trả kết quả. Parent nên làm gì?", "Mô hình trả sai dữ liệu. Vì sao?"]) {
+      expect(findQuestionIssues(stem)).toEqual([]);
+    }
+    expect(bank["G4/8"][1].question).toContain("Theo tiêu chí hoàn thành tác vụ, nên đánh giá bản sửa như thế nào?");
+    expect(Object.values(bank).flat().flatMap(q=>findQuestionIssues(q.question))).toEqual([]);
   });
   it("binds receipts to content hash, all dimensions and a blind answer",()=>{
     const item:SemanticItem={id:"G4/7/q2",kind:"quiz",hash:semanticHash({stem:"question",key:2}),answer:2};

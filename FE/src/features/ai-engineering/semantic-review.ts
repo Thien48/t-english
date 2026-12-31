@@ -19,6 +19,19 @@ export function findLanguageIssues(text: string): LanguageIssue[] {
   });
 }
 
+/** Reject the shorthand question fragments previously found in authored quiz stems.
+ * A complete scenario sentence followed by a complete question is valid.
+ * This is a regression check, not a general-purpose Vietnamese grammar parser.
+ */
+export function findQuestionIssues(question: string): LanguageIssue[] {
+  const prose = question.normalize("NFC").trim();
+  const tail = /(?:[.!;]\s+|^)([^.!;?]+)\?$/u.exec(prose)?.[1]?.trim();
+  const shorthand = tail && (/^(?:nên|chấm|grade|chọn|xử lý|cải thiện|cần|quyết định|hành động|sửa|kết luận|bước đúng|bổ sung|harness|gate|thiết kế|bước tiếp|rủi ro|báo|dùng|giải pháp|vấn đề|tiêu chí|cải tiến|executor|evaluator|controller|loader|policy|trả|lỗi|trạng thái|pipeline|aggregation|môi trường|thêm|trách nhiệm)$/iu.test(tail)
+    || /\s(?:nên|cần|phải)$/iu.test(tail));
+  if (!shorthand) return [];
+  return [{rule:"clipped-question-ending",found:tail,suggestion:"Viết câu hỏi đầy đủ, nêu chủ thể và điều cần quyết định; không chỉ bỏ dấu chấm."}];
+}
+
 export const semanticDimensions = ["language","context","correctness","explanation","pedagogy"] as const;
 type Dimension = typeof semanticDimensions[number];
 type Status = "pass" | "fail" | "incomplete";

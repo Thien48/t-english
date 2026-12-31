@@ -15,6 +15,12 @@ Write for a Vietnamese developer learning a new concept. Teach the actual mechan
 4. Keep one independent idea per reading bullet. Preserve conditions, exceptions, negation, numbers, ownership, authority and degree of certainty. A shorter edit must not weaken a security guard or make a conditional claim absolute. Use punctuation and sentence boundaries, not mechanical semicolon splitting.
 5. Read the revised sentence as a Vietnamese reader, without relying on an implicit English phrase. Check the task, all answer choices, and each explanation together; a learner must be able to understand the options before revealing feedback. In a quiz, solve the printed question without seeing its answer key, then verify the unique key and why each distractor is wrong. Never shorten the correct choice by omitting a decisive condition.
 
+## Viết câu hỏi hoàn chỉnh
+
+- Không kết thúc tình huống bằng từ đơn hoặc cụm cụt ý như “Chấm?”, “Nên?”, “Chọn?”, “Gate?” hay “Runtime nên?”.
+- Tách tình huống và yêu cầu bằng câu hoàn chỉnh. Nếu cần hỏi đánh giá, nêu rõ đối tượng và tiêu chí đánh giá; nếu cần chọn hành động, nêu chủ thể và điều cần quyết định.
+- Không xóa dấu chấm một cách máy móc. Dấu chấm giữa một câu tình huống và một câu hỏi đầy đủ là hợp lệ. Giữ nguyên điều kiện kỹ thuật và kiểm lại rằng đáp án không thay đổi.
+
 ## Few-shot corrections
 
 | Awkward or misleading | Clearer in context |
@@ -25,6 +31,7 @@ Write for a Vietnamese developer learning a new concept. Teach the actual mechan
 | Cam kết các thay đổi vào Git. | Commit các thay đổi vào Git. |
 | Under-count số request thực tế. | Đếm thiếu số request thực tế. |
 | Parent nên? | Parent nên làm gì? |
+| Tool báo thành công nhưng DB chưa có dữ liệu bắt buộc. Chấm? | Tool báo thành công nhưng DB chưa có dữ liệu bắt buộc. Theo tiêu chí hoàn thành tác vụ, nên đánh giá kết quả như thế nào? |
 | Thiết kế đảm bảo không bao giờ lỗi. | Thiết kế giảm rủi ro trong các điều kiện đã kiểm. |
 
 Examples are fixes for the given contexts, not global substitutions. “Bác bỏ luận điểm” is a valid phrase; “thắng/thua” can be valid in a game. Preserve exact quoted learner input.
