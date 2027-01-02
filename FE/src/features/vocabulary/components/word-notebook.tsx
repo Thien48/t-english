@@ -1,4 +1,5 @@
 "use client";
+import { PageHeader } from "@/components/page-header";
 import { BusyIcon } from "@/components/busy-icon";
 import { AppCard } from "@/components/app-card";
 import { AppSelect } from "@/components/app-select";
@@ -8,7 +9,7 @@ import { WordQuiz } from "./word-quiz";
 import { wordQuizCopy } from "@/i18n/word-quiz";
 import { WordReview } from "./word-review";
 import { wordReviewCopy } from "@/i18n/word-review";
-import { BookOpen, Folders, Search, Trash2, Trophy, Volume2 } from "lucide-react";
+import { Folders, Search, Trash2, Trophy, Volume2 } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import { readingWordCopy } from "@/i18n/reading-words";
 import { useQuizSpeech } from "@/features/ipa/use-quiz-speech";
@@ -47,7 +48,7 @@ export function WordNotebook() {
     finally { pending.current = false; if (mounted.current) setBusy(undefined); }
   }
   return <section className={styles.panel} aria-labelledby="word-notebook-title" lang={locale}>
-    <header className={styles.heading}><div><h2 id="word-notebook-title"><BookOpen size={27} aria-hidden="true" />{copy.title}</h2><p>{copy.hint}</p></div></header>
+    <PageHeader id="word-notebook-title" title={copy.title} intro={copy.hint} />
     {/* Only after the notebook loaded: a failed notebook already shows one error and one retry. */}
     {status === "ready" && <DueReviewPanel onReviewed={() => { setPage(0); setAttempt(value => value + 1); }} />}
     {status === "ready" && <MissedReviewPanel />}

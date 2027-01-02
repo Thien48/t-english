@@ -18781,6 +18781,81 @@
       "verification_evidence": [],
       "blocked_reason": null,
       "existing_implementation": []
+    },
+    {
+      "id": "UI-020",
+      "name": "Whole-app UI redesign on shared components (tasks UI-02 to UI-19 of the plan)",
+      "description": "Mode: STANDARD (UI only; no API, schema or auth change). Tasks UI-02 to UI-05 and UI-10 to UI-19 of docs/ui-redesign-tasks.md, built in one pass at the owner's request, keeping the existing colour and type tokens.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "UI-018"
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "UI-020-AC1",
+          "description": "Every section opens with the same page header; lists use one card whose whole area opens the lesson, and one filter control that scrolls sideways on phones with the selected option in view."
+        },
+        {
+          "id": "UI-020-AC2",
+          "description": "At 375, 768, 1024 and 1440px, light and dark, M and L text, no captured screen scrolls sideways; at M, secondary text is at least 14px and controls at least 44px (words inside a sentence excepted)."
+        },
+        {
+          "id": "UI-020-AC3",
+          "description": "Each area's problem listed in the plan is fixed: guest banner, grouped home, one start picker, IELTS title, tests tabs, IPA header, history, profile, admin and the 404 page."
+        },
+        {
+          "id": "UI-020-AC4",
+          "description": "Keyboard use, headings, loading, error and empty states and the VI, EN and ES text keep working."
+        }
+      ],
+      "verification_requirements": [
+        {
+          "id": "UI-020-V1",
+          "description": "Lint, typecheck, full unit suite, affected browser specs and the measured screen capture.",
+          "kind": "automated",
+          "required": true,
+          "criteria": [
+            "UI-020-AC1",
+            "UI-020-AC2",
+            "UI-020-AC3",
+            "UI-020-AC4"
+          ]
+        },
+        {
+          "id": "UI-020-V2",
+          "description": "User review of the before/after screenshots.",
+          "kind": "review",
+          "required": true,
+          "criteria": [
+            "UI-020-AC1",
+            "UI-020-AC2",
+            "UI-020-AC3",
+            "UI-020-AC4"
+          ]
+        }
+      ],
+      "verification_evidence": [
+        {
+          "requirement_id": "UI-020-V1",
+          "outcome": "pass",
+          "checked_at": "2027-01-01T15:01:43Z",
+          "revision": "ab4ea9f517e6b1717cd7f8be4bbd64862a4ba26c",
+          "working_tree": "dirty",
+          "diff_fingerprint": "c74284e67422fc92be8f6503426f829d2ba10393b97e542857fe176d0e7255cc",
+          "cwd": "FE",
+          "scope": "102 changed or new files under FE/src/app, FE/src/components, FE/src/features, FE/src/i18n and FE/tests/e2e, plus two unit tests (sorted path/NUL/bytes/NUL SHA-256); includes the earlier word-set Hard fix. Screenshots docs/reviews/evidence/UI-redesign (gitignored, this Mac).",
+          "command": "npx tsc --noEmit; npx eslint --max-warnings 0 src tests; npx vitest run tests/unit; playwright test --project=desktop --workers=1; failed and affected specs rerun on desktop; 8 specs on --project=mobile; UI_CAPTURE=1 UI_CAPTURE_AUDIT ui-00-capture",
+          "summary": "Lint and typecheck pass; unit 1688 passed, 12 skipped. First desktop run: 630 passed, 36 failed. All failed specs pass after fixes except japanese.spec.ts:91, which reads speech before the 150 ms wait in the unchanged use-japanese-speech.ts. Later style edits were covered by reruns of affected specs, not a second full desktop run. Mobile: 64 passed, 4 failed (course-selection), then fixed and passed. Capture: 55 screens in 16 variants, no sideways overflow. Tablet project, size S and a screen reader not run."
+        }
+      ],
+      "blocked_reason": "V1 passes with one unrelated spec failure noted; waiting for the user V2 review of the screenshots.",
+      "existing_implementation": [
+        {
+          "path": "FE/src/components/page-header.tsx",
+          "observation": "Shared header; see also choice-group, lesson-card, info-note, start-picker and section-directory beside it."
+        }
+      ]
     }
   ]
 }

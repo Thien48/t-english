@@ -1,9 +1,14 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
+import { ChoiceGroup, FilterBar } from "@/components/choice-group";
+import { CardGrid, LessonCard } from "@/components/lesson-card";
+import { InfoNote } from "@/components/info-note";
+import { pageUiCopy } from "@/i18n/page-ui";
 import { FinishedBadge } from "@/components/finished-badge";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Delete, PenLine, Play, RotateCcw, Square, Turtle, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Delete, Play, RotateCcw, Square, Turtle, X } from "lucide-react";
 import { AppCard } from "@/components/app-card";
 import { LessonActionBar } from "@/components/lesson-action-bar";
 import { LessonBackBar } from "@/components/lesson-back-bar";
@@ -55,40 +60,25 @@ export function WritingPractice() {
     : contentQuery.isError ? <p role="alert" className={styles.empty}>{locale === "vi" ? "Không thể tải bài viết. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar los ejercicios. Recarga la página." : "Writing lessons could not be loaded. Please reload the page."}</p> : null;
 
   return <section className={styles.panel} aria-labelledby="writing-title" lang={locale}>
-    <header className={styles.heading}>
-      <h1 id="writing-title" ref={heading} tabIndex={-1}>{t.title}</h1>
-      <p>{t.description}</p>
-    </header>
-    <fieldset className={styles.filters}><legend>{e.collection}</legend>
-      {(["guided", "exam"] as const).map(value => <label key={value}><input type="radio" name="writing-collection" checked={collection === value} onChange={() => setCollection(value)} />{value === "guided" ? e.guided : e.exam}</label>)}
-    </fieldset>
+    <PageHeader id="writing-title" title={t.title} titleRef={heading} intro={t.description} />
+    <FilterBar>
+      <ChoiceGroup legend={e.collection} name="writing-collection" value={collection} onChange={setCollection} options={(["guided", "exam"] as const).map(value => ({ value, label: value === "guided" ? e.guided : e.exam }))} />
+      {collection === "exam"
+        ? <ChoiceGroup legend={t.level} name="writing-exam-level" value={examLevel} onChange={setExamLevel} options={(["all", "A2", "B1", "B2"] as const).map(value => ({ value, label: value === "all" ? t.all : value }))} />
+        : <ChoiceGroup legend={t.level} name="writing-level" value={level} onChange={setLevel} options={(["all", ...levels] as const).map(value => ({ value, label: value === "all" ? t.all : value }))} />}
+    </FilterBar>
     {collection === "exam" ? <>
-      <fieldset className={styles.filters}><legend>{t.level}</legend>
-        {(["all", "A2", "B1", "B2"] as const).map(value => <label key={value}><input type="radio" name="writing-exam-level" checked={examLevel === value} onChange={() => setExamLevel(value)} />{value === "all" ? t.all : value}</label>)}
-      </fieldset>
       {loadState}
-      {contentQuery.isSuccess && (examTasks.length === 0 ? <p role="status" className={styles.empty}>{e.empty}</p> : <div className={styles.cards}>{shownExam.map(item => <AppCard className={styles.card} key={item.id}>
-        <PenLine size={24} aria-hidden="true" /><span className={styles.level}>{item.level}</span><FinishedBadge section="writing" id={item.id} />
-        <p className={styles.meta}>{e.kinds[item.kind]}{item.format.exam !== "general" ? ` · ${e.format(item.format)}` : ""}</p>
-        <h2 lang="en">{item.title}</h2>
-        <p lang={content}>{localizedText(item.brief, content)}</p>
-        <p className={styles.meta}>{item.phase === 1 ? e.phase1 : e.phase2} · {e.suggested(item.minutes)}</p>
-        <button data-card-link type="button" className={styles.primary} aria-label={`${e.open}: ${item.title}`} onClick={() => setExamTask(item)}>{e.open}<ArrowRight size={17} aria-hidden="true" /></button>
-      </AppCard>)}</div>)}
-      <details className={styles.notice}><summary>ⓘ {e.examTitle}</summary><p>{e.examNotice}</p></details>
+      {contentQuery.isSuccess && (examTasks.length === 0 ? <p role="status" className={styles.empty}>{e.empty}</p> : <CardGrid>{shownExam.map(item => <LessonCard key={item.id} tag={`${e.kinds[item.kind]}${item.format.exam !== "general" ? ` · ${e.format(item.format)}` : ""}`} level={item.level} badge={<FinishedBadge section="writing" id={item.id} />}
+        title={item.title} titleLang="en" description={localizedText(item.brief, content)} descriptionLang={content} meta={`${item.phase === 1 ? e.phase1 : e.phase2} · ${e.suggested(item.minutes)}`}
+        action={{ label: e.open, name: `${e.open}: ${item.title}`, onClick: () => setExamTask(item) }} />)}</CardGrid>)}
+      <InfoNote title={e.examTitle}><p>{e.examNotice}</p></InfoNote>
     </> : <>
-    <fieldset className={styles.filters}><legend>{t.level}</legend>
-      {(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="writing-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}
-    </fieldset>
     {loadState ?? (writingLessons.length === 0 ? <p role="status" className={styles.empty}>{locale === "vi" ? "Chưa có bài viết nào được xuất bản." : locale === "es" ? "Todavía no hay ejercicios publicados." : "No writing lessons have been published yet."}</p> : null)}
-    {contentQuery.isSuccess && shown.length ? <div className={styles.cards}>{shown.map(item => <AppCard className={styles.card} key={item.id}>
-      <PenLine size={24} aria-hidden="true" /><span className={styles.level}>{item.level}</span><FinishedBadge section="writing" id={item.id} />
-      <h2>{localizedText(item.title, content)}</h2>
-      <p>{localizedText(item.focus, content)}</p>
-      <p className={styles.meta}>{t.tasks(item.tasks.length)} · {[...new Set(item.tasks.map(task => t.kinds[task.kind]))].join(" · ")}</p>
-      <button data-card-link type="button" className={styles.primary} aria-label={`${t.start}: ${localizedText(item.title, content)}`} onClick={() => setLesson(item)}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
-    </AppCard>)}</div> : contentQuery.isSuccess ? <p className={styles.empty} role="status">{t.emptyLevel}</p> : null}
-  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
+    {contentQuery.isSuccess && shown.length ? <CardGrid>{shown.map(item => <LessonCard key={item.id} tag={t.tasks(item.tasks.length)} level={item.level} badge={<FinishedBadge section="writing" id={item.id} />}
+      title={localizedText(item.title, content)} description={localizedText(item.focus, content)} meta={[...new Set(item.tasks.map(task => t.kinds[task.kind]))].join(" · ")}
+      action={{ label: t.start, name: `${t.start}: ${localizedText(item.title, content)}`, onClick: () => setLesson(item) }} />)}</CardGrid> : contentQuery.isSuccess ? <p className={styles.empty} role="status">{t.emptyLevel}</p> : null}
+  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<InfoNote title={pageUiCopy[locale].about}><p>{t.notice}</p></InfoNote>
     </>}
   </section>;
 }

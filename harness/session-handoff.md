@@ -1,5 +1,10 @@
 # Session handoff
 
+## UI-020 (2027-01-01)
+
+- UI redesign plan finished in code, committed on `wip/ui-020` (branched from `wip/ai-019`, so it includes the AI-019 commits). Waiting for the owner's review: `docs/reviews/evidence/UI-redesign/{before,after}` (this Mac only).
+- `japanese.spec.ts:91` (timing, unrelated to the redesign): fixed 2027-01-02 in the spec: it now waits for each playback; 5/5 repeats pass on desktop. Full tablet and mobile projects not run.
+
 ## AI-016 (2026-12-26)
 
 - Completed on `wip/ai-016`, committed and pushed at the owner's request. Docs: `docs/plans/agent-g4/`, `docs/ai-agent-checklist.md`.
@@ -37,7 +42,7 @@
 
 - 2026-12-18, REVIEW-001 (missed-question spaced review) implemented, uncommitted, blocked on V4 user review. Open: rerun `node harness/server-tests.mjs --allow-test-migrations` once the IPA-003 `owner-pronunciation` test is fixed (fresh-database stage unrun); two low UI items; apply V25 (`flyway migrate`) before using it in a real database. Checkpoint per AGENTS.md: ask to commit on `wip/review-001` before another feature.
 - 2026-12-17, CONTENT-018 committed and pushed to main (6a54b77), implemented (Japanese, and English with Vietnamese notes), blocked on V2 user review. The tree stays dirty with IPA-003 and workflow-doc edits. Open: `en`/`es` notes for English banks; the authorized content import (`import-lessons --apply`) before reading/listening screens show the notes. Keep IPA-003 files out of any commit.
-- japanese.spec.ts:91 (speak exact kana) fails on clean HEAD too.
+- japanese.spec.ts:91 (speak exact kana) failed on clean HEAD too; fixed 2027-01-02, see above.
 
 - 2026-12-17, main at 882f8e2, dirty working tree. Latest authorized task is JPN-019 sentence translations for Minna N5/N4 and Riki N5.
 - Implemented shared reader, explicit aligned data for 73 passages, VI/EN/ES/JA controls, independent reveals and lesson reset. Source and tests are uncommitted. Scope and evidence are in [JPN-019 review](../docs/reviews/jpn-019-sentence-translation.md).

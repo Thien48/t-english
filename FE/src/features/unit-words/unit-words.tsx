@@ -1,5 +1,9 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
+import { ChoiceGroup, FilterBar } from "@/components/choice-group";
+import { CardGrid, LessonCard } from "@/components/lesson-card";
+import { pageUiCopy } from "@/i18n/page-ui";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookmarkCheck, BookmarkPlus, Check, Layers, ListChecks, RotateCcw, RotateCw, Volume2, X } from "lucide-react";
@@ -63,31 +67,22 @@ export function UnitWords({ initialPath = "units" }: { initialPath?: WordPath } 
 
   const shown = units.filter(unit => path !== "units" || level === "all" || unit.cefr === level);
   const summary = current && current !== "failed" ? current.summary : null;
+  // The IELTS menu entry opens this page on its own path, so the heading names what is shown.
+  const ui = pageUiCopy[locale]; const ielts = path === "ielts";
   return <section className={styles.panel} aria-labelledby="unit-words-title" lang={locale}>
-    <header className={styles.heading}>
-      <p className="eyebrow">{t.eyebrow}</p>
-      <h1 id="unit-words-title" ref={heading} tabIndex={-1}>{t.title}</h1>
-      <p>{t.description}</p>
-    </header>
-    <fieldset className={styles.filters}><legend>{t.path}</legend>
-      {wordPaths.map(value => <label key={value}><input type="radio" name="unit-words-path" checked={path === value} onChange={() => { setPath(value); setReturnedFrom(null); }} />{t.paths[value]}</label>)}
-    </fieldset>
+    <PageHeader id="unit-words-title" title={ielts ? ui.ieltsWordsTitle : t.title} titleRef={heading} intro={ielts ? ui.ieltsWordsIntro : t.description} />
+    <FilterBar>
+      <ChoiceGroup legend={t.path} name="unit-words-path" value={path} onChange={value => { setPath(value); setReturnedFrom(null); }} options={wordPaths.map(value => ({ value, label: t.paths[value] }))} />
+      {summary && path === "units" && <ChoiceGroup legend={t.level} name="unit-words-level" value={level} onChange={setLevel} options={(["all", "A1", "A2"] as const).map(value => ({ value, label: value === "all" ? t.all : value }))} />}
+    </FilterBar>
     {!current && <p role="status" className={styles.muted}>{t.loading}</p>}
     {current === "failed" && <p role="alert" className={styles.muted}>{t.loadFailed}</p>}
     {summary && current !== "failed" && <>
-      {path === "units" && <fieldset className={styles.filters}><legend>{t.level}</legend>
-        {(["all", "A1", "A2"] as const).map(value => <label key={value}><input type="radio" name="unit-words-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}
-      </fieldset>}
       <p className={styles.muted} aria-live="polite">{path === "units" ? t.summary(summary.units, summary.words, summary.byLevel.A1, summary.byLevel.A2) : t.trackSummary(summary.units, summary.words, summary.byLevel.B1 ?? 0, summary.byLevel.B2 ?? 0)}</p>
-      <ol className={styles.cards}>{shown.map(unit => <li key={unit.key}>
-        <AppCard className={styles.card}>
-          <p className={styles.cardMeta}><Layers size={18} aria-hidden="true" /><span>{t.unit(unit.unit)}</span><span className={styles.level}>{unit.cefr}</span></p>
-          <h2>{titleIn(unit.title, content)}</h2>
-          <p lang="en" className={styles.muted}>{unit.words.slice(0, 5).map(word => word.word).join(" · ")}</p>
-          <p className={styles.muted}>{t.words(unit.words.length)}</p>
-          <button data-card-link type="button" id={`unit-words-open-${unit.key}`} className={styles.primary} aria-label={`${t.open}: ${t.unit(unit.unit)} – ${titleIn(unit.title, content)}`} onClick={() => setOpenKey(unit.key)}>{t.open}<ArrowRight size={17} aria-hidden="true" /></button>
-        </AppCard>
-      </li>)}</ol>
+      <CardGrid ordered>{shown.map(unit => <li key={unit.key}>
+        <LessonCard tag={t.unit(unit.unit)} level={unit.cefr} title={titleIn(unit.title, content)} description={unit.words.slice(0, 5).map(word => word.word).join(" · ")} descriptionLang="en" meta={t.words(unit.words.length)}
+          action={{ id: `unit-words-open-${unit.key}`, label: t.open, name: `${t.open}: ${t.unit(unit.unit)} – ${titleIn(unit.title, content)}`, onClick: () => setOpenKey(unit.key) }} />
+      </li>)}</CardGrid>
     </>}
     <p className={styles.attribution}>{path === "toeic" ? t.attributionToeic : t.attribution} <a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener noreferrer">{path === "toeic" ? "TSL" : "NGSL"}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
   </section>;

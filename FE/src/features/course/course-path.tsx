@@ -1,4 +1,6 @@
 "use client";
+import { PageHeader } from "@/components/page-header";
+import { StartPicker } from "@/components/start-picker";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, BookText, Check, ClipboardCheck, Headphones, Layers, Mic2, PenLine, Radio, type LucideIcon } from "lucide-react";
@@ -44,28 +46,20 @@ export function CoursePath() {
   const moveFocus = useRef(false);
   useEffect(() => { if (moveFocus.current) { moveFocus.current = false; unitHeading.current?.focus(); } });
 
-  const header = <header className={styles.header}><h1 id="course-path-title">{t.title}</h1></header>;
+  const header = <PageHeader id="course-path-title" title={t.title} />;
   if (!store.ready) return <section className={styles.page} aria-labelledby="course-path-title">{header}<p role="status" className={styles.muted}>{t.loading}</p></section>;
 
   const level = levelCheck.record?.status === "done" ? levelCheck.record.level : null;
   if (!store.start || picking) return <section className={styles.page} aria-labelledby="course-path-title">
-    <header className={styles.header}><h1 id="course-path-title">{t.title}</h1><p className={styles.muted}>{t.intro}</p></header>
-    <AppCard as="section" className={styles.card} aria-labelledby="course-start-title">
-      <h2 id="course-start-title">{t.startTitle}</h2>
-      <p className={styles.muted}>{level === "B1" ? t.aboveRange(level) : level ? t.suggested(level) : t.startIntro}</p>
-      <ul className={styles.startOptions}>{t.startOptions.map(option => {
-        const suggested = option.level === level;
-        return <li key={option.level}><button type="button" className={styles.startOption} data-suggested={suggested ? "" : undefined} aria-pressed={store.start === startUnitForLevel[option.level]}
-          onClick={() => { store.setStart(startUnitForLevel[option.level]); setPicking(false); setViewUnit(null); moveFocus.current = true; }}>
-          <span className={styles.levelCode}>{option.level}</span><span><strong>{option.label}</strong><span>{option.description}</span></span><ArrowRight size={18} aria-hidden="true" />
-        </button></li>;
-      })}</ul>
-      <div className={styles.row}>
+    <PageHeader id="course-path-title" title={t.title} intro={t.intro} />
+    <StartPicker id="course-start-title" title={t.startTitle} hint={level === "B1" ? t.aboveRange(level) : level ? t.suggested(level) : t.startIntro} options={t.startOptions}
+      suggested={level} suggestedLabel={toeicPathCopy[locale].suggestedBadge} isCurrent={option => store.start === startUnitForLevel[option]}
+      onPick={option => { store.setStart(startUnitForLevel[option]); setPicking(false); setViewUnit(null); moveFocus.current = true; }}
+      links={<>
         {!level && <Link className={styles.textLink} href={`${base}/english`}>{t.takeCheck}</Link>}
         {level === "B1" && <Link className={styles.textLink} href={`${base}/toeic-path`}>{t.examPaths}</Link>}
-        {picking && <button type="button" className={styles.button} onClick={() => setPicking(false)}>{t.cancel}</button>}
-      </div>
-    </AppCard>
+      </>}
+      footer={picking && <button type="button" className={styles.button} onClick={() => setPicking(false)}>{t.cancel}</button>} />
   </section>;
 
   const sources: ProgressSources = { finished, recorded, wordProgress: words.progress, marks: store.marks };

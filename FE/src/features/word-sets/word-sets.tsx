@@ -1,5 +1,7 @@
 "use client";
 
+import { InfoNote } from "@/components/info-note";
+import { PageHeader } from "@/components/page-header";
 import { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { AppCard } from '@/components/app-card';
@@ -87,18 +89,14 @@ export function WordSets() {
   }
 
   return <section className={styles.page} aria-labelledby="word-sets-title">
-    <h1 id="word-sets-title">{t.title}</h1>
-    <p className={styles.intro}>{t.intro}</p>
+    <PageHeader id="word-sets-title" title={t.title} intro={t.intro} />
     <div className={styles.levels} role="group" aria-label={t.levels}>
       {levelSummaries.map(item => <button key={item.id} type="button" aria-pressed={item.id === levelId} className={styles.level} onClick={() => chooseLevel(item.id)}>
         <strong>{t.levelNames[item.id]}</strong><span>{t.words(item.words)}</span>
       </button>)}
     </div>
     <p className={styles.muted}>{t.summary(summary.words, summary.topics, summary.sets)} · {t.levelBasis(summary.list)}</p>
-    <details className={styles.how}>
-      <summary>{t.howTitle}</summary>
-      <ol>{t.how.map(step => <li key={step}>{step}</li>)}</ol>
-    </details>
+    <InfoNote title={t.howTitle}><ol>{t.how.map(step => <li key={step}>{step}</li>)}</ol></InfoNote>
     {failed && <p role="alert" className={styles.error}>{t.loadError} <button type="button" className={styles.button} onClick={() => { setLoaded(null); setReload(value => value + 1); }}>{t.retry}</button></p>}
     {!level && !failed && <p role="status">{t.loading}</p>}
     {level && <div className={styles.topics}>{level.topics.map(topic => <AppCard as="section" key={topic.id} className={styles.topic} aria-labelledby={`topic-${level.id}-${topic.id}`}>

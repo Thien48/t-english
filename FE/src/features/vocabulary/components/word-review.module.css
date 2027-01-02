@@ -80,14 +80,14 @@
 .session {
   margin: 0 0 14px;
   color: var(--muted);
-  font-size: calc(12px + var(--font-size-offset, 0px));
+  font-size: calc(14px + var(--font-size-offset, 0px));
   line-height: 1.5;
 }
 
 .progress {
   margin: 0 0 8px;
   color: var(--muted);
-  font-size: calc(13px + var(--font-size-offset, 0px));
+  font-size: calc(14px + var(--font-size-offset, 0px));
   font-variant-numeric: tabular-nums;
 }
 
@@ -177,12 +177,12 @@
   border-radius: 999px;
   background: var(--surface);
   color: var(--accent);
-  font-size: calc(12px + var(--font-size-offset, 0px));
+  font-size: calc(14px + var(--font-size-offset, 0px));
   font-weight: 650;
 }
 .partLookup { align-self: center; margin-bottom: 8px; }
-.dialog .partLookup button { min-height: 36px; padding: 5px 12px; font-size: calc(12px + var(--font-size-offset,0px)); border-radius: 999px; }
-.dialog .partLookup p { max-width: 280px; font-size: calc(12px + var(--font-size-offset,0px)); }
+.dialog .partLookup button { min-height:44px; padding: 5px 12px; font-size: calc(14px + var(--font-size-offset,0px)); border-radius: 999px; }
+.dialog .partLookup p { max-width: 280px; font-size: calc(14px + var(--font-size-offset,0px)); }
 .back .partLookup { align-self: flex-start; }
 
 .ipa {
@@ -256,7 +256,7 @@
 
 .definition > span {
   color: var(--muted);
-  font-size: calc(12px + var(--font-size-offset, 0px));
+  font-size: calc(14px + var(--font-size-offset, 0px));
   font-weight: 600;
 }
 
@@ -285,7 +285,7 @@
 .fallback {
   margin: 10px 0 0;
   color: var(--muted);
-  font-size: calc(12px + var(--font-size-offset, 0px));
+  font-size: calc(14px + var(--font-size-offset, 0px));
 }
 
 .footer {
@@ -325,7 +325,7 @@
 .voiceNote {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: calc(11px + var(--font-size-offset, 0px));
+  font-size: calc(14px + var(--font-size-offset, 0px));
   line-height: 1.4;
   text-align: center;
 }
@@ -366,7 +366,7 @@
 .dialog .answer .definition p, .dialog .answer .example { font-size: calc(14px + var(--font-size-offset, 0px)); line-height: 1.55; }
 .definition { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
 .exampleGroup { margin-top: 14px; }
-.exampleGroup > span { color: var(--muted); font-size: calc(12px + var(--font-size-offset, 0px)); font-weight: 600; }
+.exampleGroup > span { color: var(--muted); font-size: calc(14px + var(--font-size-offset, 0px)); font-weight: 600; }
 .dialog .example { margin-top: 6px; font-style: italic; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
 .footer { padding-top: 8px; padding-bottom: 4px; }
 .dialog .footer { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 560px; max-width: 100%; }
@@ -450,7 +450,7 @@
   .actions button {
     min-width: 0;
     padding: 10px 8px;
-    font-size: calc(13px + var(--font-size-offset, 0px));
+    font-size: calc(14px + var(--font-size-offset, 0px));
   }
 
   .footer {
@@ -472,7 +472,7 @@
   }
 
   .voiceNote {
-    font-size: calc(10px + var(--font-size-offset, 0px));
+    font-size: calc(14px + var(--font-size-offset, 0px));
   }
 
 }

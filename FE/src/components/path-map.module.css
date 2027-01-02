@@ -2,7 +2,7 @@
    can be drawn in CSS whatever height a card grows to (long titles, text size L, open notes). Tokens only. */
 .map { --node: 56px; --link: 28px; --bend: 14px; --rest: color-mix(in srgb, var(--muted) 75%, var(--surface));
   --small: max(14px, calc(var(--text-sm) + var(--font-size-offset, 0px))); --glide: cubic-bezier(.22, .8, .3, 1);
-  display: grid; margin: 0; padding: 10px var(--bend) 0; list-style: none; }
+  display: grid; width: 100%; max-width: 820px; margin: 0 auto; padding: 10px var(--bend) 0; list-style: none; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .row { position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); column-gap: var(--link); align-items: start; padding-bottom: 28px; }

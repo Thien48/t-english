@@ -257,8 +257,7 @@
 
 .text {
   margin: 0 0 16px;
-  padding: 12px 14px;
-  border-left: 3px solid var(--accent);
+  padding: 12px 14px; border: 1px solid var(--line);
   border-radius: var(--radius-control);
   background: var(--soft);
 }
@@ -362,6 +361,18 @@
   .result {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+}
+
+/* The sidebar leaves a narrow column on tablets too, so the buttons drop below the text there. */
+@media (max-width: 960px) {
+  .offer {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .offerActions {
+    grid-column: 1 / -1;
   }
 }
 

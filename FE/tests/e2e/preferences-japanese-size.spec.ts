@@ -11,7 +11,7 @@ test("Japanese locale and S/M/L text size persist in guest and account preferenc
 
   await chooseLocale(header, "ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-  await expect(page.getByRole("heading", { name: "リスニング" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: /^リスニング/ })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-text-size", "M");
   const mobileTextSize = header.locator("[data-mobile-text-size-select]:visible");
   const textSize = header.locator("[data-text-size-control]:visible").first();

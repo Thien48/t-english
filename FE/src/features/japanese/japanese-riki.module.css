@@ -1,5 +1,5 @@
 /* JPN-018 Riki N5 course: only what the shared Minna and reading styles do not cover. */
-.lessonTitle { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 8px 0 12px; font-size: calc(1.2rem + var(--font-size-offset, 0px)); line-height: 1.4; }
+.lessonTitle { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 16px 0 12px; font-size: calc(1.2rem + var(--font-size-offset, 0px)); line-height: 1.4; }
 .lessonTitle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .lessonTitle > span:first-child { color: var(--accent); font-weight: 700; }
 .grammar { display: grid; gap: 0; padding: 12px 16px; }
@@ -11,7 +11,7 @@
 .grammar h3 strong, .example { line-height: 2; }
 .example { white-space: pre-line; }
 .grammar rt { font-size: max(.55em, 10px); font-weight: 400; color: var(--muted); }
-.instruction { display: grid; gap: 2px; margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: var(--radius-control); background: var(--detail); line-height: 1.9; }
+.instruction { display: grid; gap: 2px; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--detail); line-height: 1.9; }
 .instruction p { margin: 0; }
 .instruction rt, .transcript rt { font-size: max(.55em, 10px); color: var(--muted); }
 .listen { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; font-weight: 600; }

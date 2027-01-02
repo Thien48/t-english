@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { EnglishHome } from "@/features/home/components/english-home";
 import { LocaleProvider } from "@/i18n/locale-provider";
@@ -15,10 +15,11 @@ describe("English learning home", () => {
       await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: courseCopy[locale].englishTitle })).toBeVisible());
       expect(screen.getByRole("heading", { level: 2, name: courseCopy[locale].englishHome.courseTitle })).toBeVisible();
       expect(screen.getByRole("link", { name: new RegExp(courseCopy[locale].englishHome.openCourse) })).toHaveAttribute("href", "/home/ipa");
-      // Today first; the skill list is not repeated here (it lives in the sidebar).
+      // Today first, then every section grouped as in the sidebar (UI-10).
       expect(screen.getByRole("heading", { level: 2, name: courseCopy[locale].englishHome.pathLabel })).toBeVisible();
       expect(screen.getByRole("link", { name: new RegExp(toeicPathCopy[locale].startTitle) })).toHaveAttribute("href", "/home/toeic-path");
-      expect(screen.queryByRole("link", { name: new RegExp(messages[locale].learningReadingLabel) })).toBeNull();
+      const skills = screen.getByRole("region", { name: messages[locale].learningSkills });
+      expect(within(skills).getAllByRole("link").map(link => link.getAttribute("href"))).toContain("/home/reading");
       // LOCALE-001: unavailable sections (course, songs) are not advertised.
       expect(screen.queryByText(courseCopy[locale].englishHome.comingSoonTitle)).toBeNull();
       expect(screen.queryByRole("link", { name: new RegExp(messages[locale].learningSongsLabel) })).toBeNull();

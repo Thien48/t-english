@@ -27,7 +27,8 @@ for (const theme of ["light", "dark"]) test(`reading compact study flow ${theme}
     const start = page.getByRole("button", { name: "Bắt đầu đọc: A morning at the café", exact: true });
     await expect(start).toBeVisible(); // PERF-001: the section chunk loads after hydration
     // The entire card, including its title, activates the single semantic button.
-    const title = await start.locator("..").getByRole("heading").boundingBox();
+    await start.scrollIntoViewIfNeeded();
+    const title = await start.locator("xpath=ancestor::*[.//h2][1]").getByRole("heading").boundingBox();
     await page.mouse.click(title!.x + 12, title!.y + 12);
     const passage = page.locator("[data-reading-passage]");
     await expect(passage.getByRole("button", { name: "arrives", exact: true })).toHaveCount(1);

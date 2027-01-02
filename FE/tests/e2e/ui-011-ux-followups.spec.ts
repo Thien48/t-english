@@ -64,8 +64,8 @@ test.describe('UI-011 UX review follow-ups', () => {
     await expect(main.getByRole('heading', { level: 2, name: 'Lộ trình TOEIC 650' })).toBeVisible();
     await expect(main.getByRole('link', { name: /^Tiếp tục: Tuần 1/ })).toBeVisible();
     await expect(main.getByRole('list', { name: /việc/i }).getByRole('link')).not.toHaveCount(0);
-    // No skill list repeating the sidebar.
-    for (const slug of ['listening', 'reading', 'writing', 'speaking']) await expect(main.locator(`a[href="/home/${slug}"]`)).toHaveCount(0);
+    // No skill list repeating the sidebar (phones have no sidebar and show it: UI-10).
+    for (const slug of ['listening', 'reading', 'writing', 'speaking']) await expect(main.locator(`a[href="/home/${slug}"]:visible`)).toHaveCount(0);
     const sidebar = page.locator('.learning-sidebar');
     const vi = messages.vi;
     await expect(sidebar.locator('.learning-nav-group')).toHaveText([vi.learningPathGroup, vi.learningSkills, vi.learningVocabularyGroup, vi.learningTools]);
@@ -107,7 +107,7 @@ test.describe('UI-011 UX review follow-ups', () => {
         const box = (await firstTitle.boundingBox())!;
         if (size === 'M') expect(box.y + box.height, `${section}: first lesson title on the first screen`).toBeLessThanOrEqual(667);
         // Explanations stay available below the lessons.
-        if (section !== 'speaking') await expect(page.locator('main details summary', { hasText: 'ⓘ' })).toHaveCount(1);
+        await expect(page.locator('main [data-info-note]')).toHaveCount(1);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await page.screenshot({ path: info.outputPath(`${section}-375-${size}.png`) });
       }

@@ -29,7 +29,7 @@ async function installMedia(page: Page) {
 const media = (page: Page) => page.evaluate(() => (window as typeof window & { __media: { opened: number; stopped: number; recorders: number } }).__media);
 async function openTask(page: Page, title: string, path = "/home/speaking") {
   await page.goto(path); await page.getByRole("radio", { name: e.exam, exact: true }).check();
-  await expect(page.getByRole("heading", { name: e.examTitle })).toBeVisible();
+  await expect(page.locator("summary", { hasText: e.examTitle })).toBeVisible();
   await page.getByRole("button", { name: `${t.open}: ${title}`, exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
 }

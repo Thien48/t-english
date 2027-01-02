@@ -1,6 +1,6 @@
 .panel,
 .session {
-  width: min(1100px, 100%);
+  width: min(1120px, 100%);
   margin-inline: auto;
 }
 
@@ -50,63 +50,6 @@
   margin: 0;
 }
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 20px;
-  padding: 0;
-  border: 0;
-}
-
-.filters legend {
-  width: 100%;
-  margin-bottom: 6px;
-  color: var(--muted);
-  font-size: calc(14px + var(--font-size-offset, 0px));
-  font-weight: 600;
-}
-
-.filters label {
-  /* Anchors the visually hidden radio inside its own pill, so a click on the radio never lands on a neighbour. */
-  position: relative;
-  display: inline-flex;
-  min-width: 48px;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: calc(14px + var(--font-size-offset, 0px));
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.filters label:has(input:checked) {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
-  color: var(--accent);
-}
-
-.filters label:has(input:focus-visible) {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.filters input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 16px;
-}
-
 .card {
   display: flex;
   flex-direction: column;
@@ -141,7 +84,7 @@
   padding: 2px 8px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size: calc(13px + var(--font-size-offset, 0px));
+  font-size: calc(14px + var(--font-size-offset, 0px));
   font-weight: 650;
 }
 
@@ -243,8 +186,7 @@
   display: grid;
   gap: 2px;
   margin: 0;
-  padding: 10px 14px;
-  border-left: 3px solid var(--accent);
+  padding: 10px 14px; border: 1px solid var(--line);
   border-radius: var(--radius-control);
   background: var(--soft);
 }
@@ -286,6 +228,8 @@
 }
 
 .tile {
+  justify-content: center;
+  min-width: 44px;
   min-height: 48px;
   padding: 0 14px;
   font-size: calc(16px + var(--font-size-offset, 0px));
@@ -340,16 +284,17 @@
   margin-top: 16px;
   padding: 14px 16px;
   border: 1px solid var(--line);
-  border-left-width: 4px;
   border-radius: var(--radius-control);
 }
 
 .feedback[data-result="correct"] {
-  border-left-color: var(--accent);
+  border-color: var(--accent);
+  background: var(--soft);
 }
 
 .feedback[data-result="incorrect"] {
-  border-left-color: var(--danger);
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 5%, var(--surface));
 }
 
 .feedback h2 {
@@ -760,7 +705,3 @@
   padding-top: 4px;
 }
 /* UI-13: one swipeable row per filter on phones, so the first lesson is on the first screen. */
-@media (max-width: 560px) {
-  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 4px; padding-inline: 4px; margin-inline: -4px; min-width: 0; }
-  .filters label { flex: none; }
-}

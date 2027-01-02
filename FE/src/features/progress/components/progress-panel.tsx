@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
 import { BusyIcon } from "@/components/busy-icon";
 import { apiGet, apiWrite, ApiError } from "@/lib/api-client";
 import { AppCard } from "@/components/app-card";
@@ -106,16 +107,11 @@ export function ProgressPanel() {
   }
 
   return <section className={styles.panel} aria-labelledby="progress-title" aria-busy={!result}>
-    <header className={styles.heading}>
-      <p className="eyebrow">{t.progressEyebrow}</p>
-      <h1 id="progress-title">{t.progressTitle}</h1>
-      <p>{t.progressDescription}</p>
-    </header>
+    <PageHeader id="progress-title" title={t.progressTitle} intro={t.progressDescription} />
 
     {result?.status !== "unauthenticated" && <section className={styles.streakCard}
       aria-labelledby="streak-title" aria-busy={!streakResult || streakResult.status === "loading"}>
       <div>
-        <p className="eyebrow">{t.streakEyebrow}</p>
         <h2 id="streak-title">{t.streakTitle}</h2>
         {!streakResult || streakResult.status === "loading"
           ? <p className={styles.streakMessage} role="status">{t.streakLoading}</p>
@@ -158,7 +154,7 @@ export function ProgressPanel() {
         const checkpointId = `resume-position-${item.id}`;
         return <AppCard className={styles.card} key={item.id}>
           <div className={styles.cardHeader}>
-            <div><p className="eyebrow">{item.contentKey}</p><h2>{item.title}</h2></div>
+            <h2>{item.title}</h2>
             <span className={`${styles.status} ${styles[item.status]}`}>{statusLabel}</span>
           </div>
           <div className={styles.meter}>

@@ -11,7 +11,8 @@ import { normalizeAnswer, shuffle, type PracticeMode, type Question, type Questi
  *  2. one option that looks like the answer (quite / quiet) or means the opposite;
  *  3. several of those, or another form of the word inside a sentence (safe / safely).
  * A trick never makes a question unfair: words that mean the same (shared gloss sense, synonyms, same word family) are
- * kept out, and a sentence always comes with its translation or the meaning of the missing word.
+ * kept out, and a sentence always comes with its translation or the meaning of the missing word (Hard shows only the
+ * English definition until the answer is given).
  */
 export const QUESTION_COUNT: Record<PracticeMode, number> = { easy: 20, hard: 30 };
 const PLAN: Record<PracticeMode, Partial<Record<QuestionKind, number>>> = {
@@ -23,6 +24,14 @@ const TRICKS: Record<PracticeMode, Record<1 | 2 | 3, number>> = { easy: { 1: 3, 
 
 const key = (word: SetWord) => word.word.toLocaleLowerCase('en');
 export const wordPattern = /[\p{L}]+(?:['’-][\p{L}]+)*/gu;
+
+/** A definition used as a clue must not spell out the answer ("campus: … a university campus"). */
+export function maskWord({ word, definition }: SetWord) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Endings only from three letters on: "I" + "s" is not a form of "I".
+  const ending = word.length > 2 ? '(?:s|es|d|ed|r|ing|ly)?' : '';
+  return definition.replace(new RegExp(`(?<![\\p{L}])${escaped}${ending}(?![\\p{L}])`, 'giu'), '___');
+}
 
 /** The example with the word taken out, when the word stands in it exactly once and in this very form. */
 export function gapOf(word: SetWord): { before: string; after: string } | null {

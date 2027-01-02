@@ -7,6 +7,27 @@ Lập ngày 2026-12-23 theo ui-ux-pro-max và `.agents/skills/tenglish-ui-rules`
 
 **Nguyên tắc:** giữ bảng màu và thang chữ hiện có (`design-tokens.css`, `card-surfaces.css`). Công cụ gợi ý phong cách claymorphism, màu indigo và font Baloo; không dùng, vì dự án cấm tạo bảng màu song song và kiểu đó không hợp app học cho người lớn.
 
+## Trạng thái (2027-01-01)
+
+Mã task ở đây khác mã feature trong harness: UI-00 là UI-018, UI-01 là UI-019, UI-02 đến UI-19 gộp vào UI-020. Tất cả đã làm xong phần code và **chờ bạn duyệt ảnh** ở `docs/reviews/evidence/UI-redesign` (`before`, `after`; chỉ có trên máy Mac này).
+
+| Task | Kết quả |
+|---|---|
+| UI-02 | `PageHeader` dùng cho mọi trang danh sách. Hồ sơ giữ thẻ có ảnh đại diện. |
+| UI-03 | `ChoiceGroup`, `ChoiceButtons`, `FilterBar`: cuộn ngang trên điện thoại, lựa chọn đang chọn luôn hiện, dính dưới thanh đầu trang khi cuộn. Tiếng Nhật giữ thanh đoạn riêng, cùng kiểu chọn. |
+| UI-04 | `LessonCard`: bấm được cả thẻ, có e2e kiểm tra 8 danh sách. |
+| UI-05 | Băng khách một dòng; link thoát nằm trong phần mở ra của băng. |
+| UI-10 | Nhóm Lộ trình / Kỹ năng / Từ vựng / Công cụ. Khi đã đăng nhập, nhóm này chỉ hiện trên điện thoại vì thanh bên đã có (UI-011). |
+| UI-11 | `StartPicker` dùng chung cho khóa học và TOEIC. |
+| UI-12 | Khung chung cho danh sách; phản hồi đúng/sai dùng viền đủ bốn cạnh. |
+| UI-13 | Bộ lọc gọn, thẻ đầu tiên nằm trong màn đầu; ghi chú dài chuyển vào "Thông tin về phần này". |
+| UI-14 | Nút đầu trang xếp gọn; quiz hiện lại icon nghe và hướng dẫn, màu đúng ở nền tối. |
+| UI-15 | IELTS có tiêu đề riêng; sổ từ có tiêu đề theo ngôn ngữ. |
+| UI-16 | Tab một hàng cuộn ngang; trang kết quả có dấu đúng/sai cùng dòng. |
+| UI-17 | 9 mục dùng khung chung. |
+| UI-18 | Lịch sử bỏ mã nội bộ; hồ sơ và quản trị bớt nút đặc. |
+| UI-19 | Trang 404 theo ngôn ngữ, có lối về (đã có sẵn trong code). |
+
 ## Đợt 1: nền tảng chung (làm trước, mọi màn hưởng theo)
 
 | ID | Việc | Vấn đề thấy được | Xong khi |
@@ -42,4 +63,4 @@ Lập ngày 2026-12-23 theo ui-ux-pro-max và `.agents/skills/tenglish-ui-rules`
 
 ## Thứ tự
 
-UI-00, rồi UI-01 đến UI-05, rồi UI-12 làm mẫu để bạn duyệt, sau đó mới làm các màn còn lại. Theo `AGENTS.md`, mỗi lúc chỉ một feature đang làm; chưa ghi gì vào `harness/feature_list.json`.
+UI-00, rồi UI-01 đến UI-05, rồi UI-12 làm mẫu để bạn duyệt, sau đó mới làm các màn còn lại. Theo `AGENTS.md`, mỗi lúc chỉ một feature đang làm; các task UI-02 đến UI-19 ghi chung trong `harness/feature_list.json` là UI-020.

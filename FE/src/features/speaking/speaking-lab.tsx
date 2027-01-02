@@ -1,4 +1,10 @@
 "use client";
+import { writingExamCopy } from "@/i18n/writing-exam";
+import { PageHeader } from "@/components/page-header";
+import { ChoiceGroup, FilterBar } from "@/components/choice-group";
+import { CardGrid, LessonCard } from "@/components/lesson-card";
+import { InfoNote } from "@/components/info-note";
+import { pageUiCopy } from "@/i18n/page-ui";
 import { AppCard } from "@/components/app-card";
 import { FinishedBadge } from "@/components/finished-badge";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
@@ -34,18 +40,19 @@ export function SpeakingLab() {
   if (task) return <ExamSpeakingSession key={task.id} task={task} onBack={() => { setTask(undefined); setReturned(true); }} />;
   if (topic) return <SpeakingSession key={topic.id} topic={topic} onBack={() => { setTopic(undefined); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="speaking-title" lang={locale}>
-    <header><h1 ref={heading} id="speaking-title" tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
+    <PageHeader id="speaking-title" title={t.title} titleRef={heading} intro={t.description} />
+    <FilterBar>
+      <ChoiceGroup legend={writingExamCopy[locale].collection} name="speaking-collection" value={collection} onChange={value => { setCollection(value); setLevel("all"); }} options={(["guided", "exam"] as const).map(value => ({ value, label: value === "guided" ? e.guided : e.exam }))} />
+      {collection === "exam" && <ChoiceGroup legend={listeningCopy[locale].level} name="speaking-level" value={level} onChange={setLevel} options={(["all", "A2", "B1", "B2"] as const).map(value => ({ value, label: value === "all" ? listeningCopy[locale].all : value }))} />}
+    </FilterBar>
     {content.isPending ? <p role="status" className={styles.notice}>{locale === "vi" ? "Đang tải bài nói…" : locale === "es" ? "Cargando temas…" : "Loading speaking topics…"}</p> : content.isError ? <p role="alert" className={styles.notice}>{locale === "vi" ? "Không thể tải chủ đề nói. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar los temas. Recarga la página." : "Speaking topics could not be loaded. Please reload the page."}</p> : topics.length === 0 ? <p role="status" className={styles.notice}>{locale === "vi" ? "Chưa có chủ đề nói nào được xuất bản." : locale === "es" ? "Todavía no hay temas publicados." : "No speaking topics have been published yet."}</p> : null}
-    <div className={styles.stickyFilters}>
-      <fieldset className={styles.filters}><legend>{e.guided} / {e.exam}</legend>{(["guided", "exam"] as const).map(value => <label key={value}><input type="radio" name="speaking-collection" checked={collection === value} onChange={() => { setCollection(value); setLevel("all"); }} />{value === "guided" ? e.guided : e.exam}</label>)}</fieldset>
-      {collection === "exam" && <fieldset className={styles.filters}><legend>{listeningCopy[locale].level}</legend>{(["all", "A2", "B1", "B2"] as const).map(value => <label key={value}><input type="radio" name="speaking-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? listeningCopy[locale].all : value}</label>)}</fieldset>}
-    </div>
-    {collection === "exam" && <>
-      <section className={styles.examIntro} aria-labelledby="speaking-exam-title"><h2 id="speaking-exam-title">{e.examTitle}</h2><p>{e.examNotice}</p></section>
-      <div key={`exam:${level}`} className={styles.cards}>{content.isSuccess && tasks.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}><span className={styles.level}>{item.level}</span><FinishedBadge section="speaking" id={item.id} /><p className={styles.kindTag}>{e.kinds[item.kind]}</p><h2 lang="en">{item.title}</h2><p>{item.phase === 1 ? e.phase1 : e.phase2}</p><button data-card-link className={styles.primary} type="button" aria-label={`${t.open}: ${item.title}`} onClick={() => setTask(item)}>{t.open}</button></AppCard>)}</div>
-    </>}
-    <div className={styles.cards} hidden={collection === "exam"}>{content.isSuccess && topics.map(item => <AppCard className={styles.card} key={item.id}><span className={styles.level}>{item.level}</span><FinishedBadge section="speaking" id={item.id} /><h2 lang="en">{item.title}</h2><p lang="en">{item.prompt}</p><button data-card-link className={styles.primary} type="button" aria-label={`${t.open}: ${item.title}`} onClick={() => setTopic(item)}>{t.open}</button></AppCard>)}</div>
-  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<p className={styles.notice}>{t.notice}</p>
+    {collection === "exam" ? <>
+      <CardGrid key={`exam:${level}`}>{content.isSuccess && tasks.filter(item => level === "all" || item.level === level).map(item => <LessonCard key={item.id} tag={e.kinds[item.kind]} level={item.level} badge={<FinishedBadge section="speaking" id={item.id} />}
+        title={item.title} titleLang="en" meta={item.phase === 1 ? e.phase1 : e.phase2} action={{ label: t.open, name: `${t.open}: ${item.title}`, onClick: () => setTask(item) }} />)}</CardGrid>
+      <InfoNote title={e.examTitle}><p>{e.examNotice}</p></InfoNote>
+    </> : <CardGrid>{content.isSuccess && topics.map(item => <LessonCard key={item.id} level={item.level} badge={<FinishedBadge section="speaking" id={item.id} />}
+      title={item.title} titleLang="en" description={item.prompt} descriptionLang="en" action={{ label: t.open, name: `${t.open}: ${item.title}`, onClick: () => setTopic(item) }} />)}</CardGrid>}
+  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<InfoNote title={pageUiCopy[locale].about}><p>{t.notice}</p></InfoNote>
   </section>;
 }
 

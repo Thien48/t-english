@@ -35,7 +35,7 @@ for (const theme of ["light", "dark"] as const) test(`UI-013 shell capture ${the
     await shot("chooser", width);
 
     await page.goto("/home/english");
-    await expect(page.locator("#learning-main a[href='/home/ipa']").last()).toBeVisible();
+    await expect(page.locator("#learning-main a[href='/home/ipa']").first()).toBeVisible();
     await shot("english-home", width);
     expect((await new AxeBuilder({ page }).include(".learning-header").include(".learning-sidebar").withTags(["wcag2a", "wcag2aa"]).analyze()).violations, `shell axe ${width}`).toEqual([]);
     for (const target of await page.locator(".learning-header a:visible, .learning-header button:visible").all()) {

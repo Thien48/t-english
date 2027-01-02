@@ -1,4 +1,5 @@
 "use client";
+import { PageHeader } from "@/components/page-header";
 import { AppSelect } from "@/components/app-select";
 import { useState } from "react";
 import { Pause, Play, RotateCcw, ScrollText } from "lucide-react";
@@ -24,7 +25,7 @@ export function Teleprompter() {
   const message = empty ? t.empty : !canScroll ? t.fits : t[status];
 
   return <section className={styles.panel} aria-labelledby="teleprompter-title" lang={locale}>
-    <header className={styles.heading}><p className="eyebrow">{t.eyebrow}</p><h1 id="teleprompter-title">{t.title}</h1><p>{t.intro}</p></header>
+    <PageHeader id="teleprompter-title" title={t.title} intro={t.intro} />
     <p className={styles.notice}>{t.notice}</p>
     <div className={styles.layout}>
       <section className={styles.settings} aria-labelledby="teleprompter-settings">

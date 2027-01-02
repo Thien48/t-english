@@ -1,5 +1,8 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
+import { ChoiceButtons, ChoiceGroup } from "@/components/choice-group";
+import { CardGrid, LessonCard } from "@/components/lesson-card";
 import { localizedText } from "@/features/lesson-content";
 import Link from "next/link";
 import { OptionFeedbackText } from "@/components/option-feedback";
@@ -88,41 +91,26 @@ export function TestsPractice() {
   if (outcome) return <TestResults session={outcome.session} answers={outcome.answers} timedOut={outcome.timedOut} log={log} setLog={setLog} onAgain={() => start(outcome.session.config)} onBack={back} />;
 
   return <section className={styles.panel} aria-labelledby="tests-title" lang={locale}>
-    <header className={styles.heading}>
-      <p className="eyebrow">{t.eyebrow}</p>
-      <h1 id="tests-title" ref={heading} tabIndex={-1}>{t.title}</h1>
-      <p>{t.description}</p>
-    </header>
-    <div className={styles.tabs} role="group" aria-label={t.tabsLabel}>
-      {(["checkpoints", "mock", "full", "log"] as const).map(value => <button key={value} type="button" aria-pressed={tab === value} onClick={() => setTab(value)}>{t.tabs[value]}{value === "log" && log.length > 0 ? ` (${log.length})` : ""}</button>)}
-    </div>
+    <PageHeader id="tests-title" title={t.title} titleRef={heading} intro={t.description} />
+    <ChoiceButtons label={t.tabsLabel} value={tab} onChange={setTab} options={(["checkpoints", "mock", "full", "log"] as const).map(value => ({ value, label: `${t.tabs[value]}${value === "log" && log.length > 0 ? ` (${log.length})` : ""}` }))} />
     {state === "loading" && <p role="status" className={styles.muted}>{t.loading}</p>}
     {state === "failed" && <p role="alert" className={styles.muted}>{t.loadFailed}</p>}
 
     {tab === "checkpoints" && <>
       <p className={styles.muted}>{t.checkpoints.intro}</p>
-      <ol className={styles.cards}>{checkpointUnits.map(unit => { const [from, to] = checkpointRange(unit); return <li key={unit}>
-        <AppCard className={styles.card}>
-          <h2>{t.checkpoints.unit(unit)}</h2>
-          <p className={styles.muted}>{t.checkpoints.covers(from, to)} · {t.checkpoints.composition(CHECKPOINT.grammar, CHECKPOINT.vocabulary)} · {t.checkpoints.untimed}</p>
-          <button data-card-link type="button" className={styles.primary} disabled={state === "loading"} aria-label={`${t.checkpoints.start}: ${t.checkpoints.unit(unit)}`} onClick={() => start({ kind: "checkpoint", unit })}>{t.checkpoints.start}<ArrowRight size={17} aria-hidden="true" /></button>
-        </AppCard>
-      </li>; })}</ol>
+      <CardGrid ordered>{checkpointUnits.map(unit => { const [from, to] = checkpointRange(unit); return <li key={unit}>
+        <LessonCard title={t.checkpoints.unit(unit)} description={`${t.checkpoints.covers(from, to)} · ${t.checkpoints.composition(CHECKPOINT.grammar, CHECKPOINT.vocabulary)}`} meta={t.checkpoints.untimed}
+          action={{ label: t.checkpoints.start, name: `${t.checkpoints.start}: ${t.checkpoints.unit(unit)}`, disabled: state === "loading", onClick: () => start({ kind: "checkpoint", unit }) }} />
+      </li>; })}</CardGrid>
     </>}
 
     {tab === "mock" && <AppCard as="section" className={styles.block} aria-labelledby="mock-title">
       <h2 id="mock-title">{t.tabs.mock}</h2>
       <p className={styles.muted}>{t.mock.intro}</p>
-      <fieldset className={styles.filters}><legend>{t.mock.format}</legend>
-        {(["toeic", "ielts"] as const).map(value => <label key={value}><input type="radio" name="mock-format" checked={format === value} onChange={() => setFormat(value)} />{t.mock.formats[value]}</label>)}
-      </fieldset>
-      <fieldset className={styles.filters}><legend>{t.mock.mode}</legend>
-        {(["practice", "exam"] as const).map(value => <label key={value}><input type="radio" name="mock-mode" checked={mode === value} onChange={() => setMode(value)} />{t.mock.modes[value]}</label>)}
-      </fieldset>
+      <ChoiceGroup legend={t.mock.format} name="mock-format" value={format} onChange={setFormat} options={(["toeic", "ielts"] as const).map(value => ({ value, label: t.mock.formats[value] }))} />
+      <ChoiceGroup legend={t.mock.mode} name="mock-mode" value={mode} onChange={setMode} options={(["practice", "exam"] as const).map(value => ({ value, label: t.mock.modes[value] }))} />
       <p className={styles.muted}>{t.mock.modeHelp[mode]}</p>
-      <fieldset className={styles.filters}><legend>{t.mock.section}</legend>
-        {(["both", "listening", "reading"] as const).map(value => <label key={value}><input type="radio" name="mock-section" checked={sections === value} onChange={() => setSections(value)} />{t.mock.sections[value]}</label>)}
-      </fieldset>
+      <ChoiceGroup legend={t.mock.section} name="mock-section" value={sections} onChange={setSections} options={(["both", "listening", "reading"] as const).map(value => ({ value, label: t.mock.sections[value] }))} />
       <p className={styles.muted}>{mockSections[format].filter(item => sections === "both" || item.id === sections).map(item => `${t.result.skills[item.id]}: ${t.mock.minutes(item.minutes)}`).join(" · ")}. {t.mock.shortForm}</p>
       <p className={styles.muted}>{t.mock.thresholds(Math.round(READINESS.approachingFrom * 100), Math.round(READINESS.readyFrom * 100))}</p>
       <p className={styles.muted}>{t.mock.noPrediction}</p>
@@ -133,20 +121,12 @@ export function TestsPractice() {
 
     {tab === "full" && <AppCard as="section" className={styles.block} aria-labelledby="full-title">
       <h2 id="full-title">{t.tabs.full}</h2>
-      <fieldset className={styles.filters}><legend>{t.full.exam}</legend>
-        {(["ielts", "toeic"] as const).map(value => <label key={value}><input type="radio" name="full-exam" checked={fullExam === value} onChange={() => setFullExam(value)} />{t.mock.formats[value]}</label>)}
-      </fieldset>
+      <ChoiceGroup legend={t.full.exam} name="full-exam" value={fullExam} onChange={setFullExam} options={(["ielts", "toeic"] as const).map(value => ({ value, label: t.mock.formats[value] }))} />
       <p className={styles.muted}>{fullExam === "toeic" ? t.full.toeic.intro : t.full.intro}</p>
-      {fullExam === "ielts" && <fieldset className={styles.filters}><legend>{t.full.variant}</legend>
-        {fullVariants.map(value => <label key={value}><input type="radio" name="full-variant" checked={variant === value} onChange={() => setVariant(value)} />{t.full.variants[value]}</label>)}
-      </fieldset>}
-      <fieldset className={styles.filters}><legend>{t.mock.mode}</legend>
-        {(["practice", "exam"] as const).map(value => <label key={value}><input type="radio" name="full-mode" checked={mode === value} onChange={() => setMode(value)} />{t.mock.modes[value]}</label>)}
-      </fieldset>
+      {fullExam === "ielts" && <ChoiceGroup legend={t.full.variant} name="full-variant" value={variant} onChange={setVariant} options={fullVariants.map(value => ({ value, label: t.full.variants[value] }))} />}
+      <ChoiceGroup legend={t.mock.mode} name="full-mode" value={mode} onChange={setMode} options={(["practice", "exam"] as const).map(value => ({ value, label: t.mock.modes[value] }))} />
       <p className={styles.muted}>{t.mock.modeHelp[mode]}</p>
-      <fieldset className={styles.filters}><legend>{t.mock.section}</legend>
-        {(["both", "listening", "reading"] as const).map(value => <label key={value}><input type="radio" name="full-section" checked={sections === value} onChange={() => setSections(value)} />{t.mock.sections[value]}</label>)}
-      </fieldset>
+      <ChoiceGroup legend={t.mock.section} name="full-section" value={sections} onChange={setSections} options={(["both", "listening", "reading"] as const).map(value => ({ value, label: t.mock.sections[value] }))} />
       <p className={styles.muted}>{fullExam === "toeic" ? `${t.full.toeic.timing(TOEIC_FULL_MINUTES.listening, TOEIC_FULL_MINUTES.reading)} ${t.full.toeic.composition}` : `${t.full.timing(FULL_MINUTES.listening, FULL_MINUTES.reading)} ${t.full.composition}`}</p>
       {fullExam !== "toeic" && <p className={styles.muted}>{t.full.shortReading}</p>}
       <p className={styles.muted}>{t.full.audioNote}</p>
@@ -378,9 +358,7 @@ function ErrorLog({ log, setLog }: { log: LogEntry[]; setLog: (next: LogEntry[])
     <h2 id="log-title">{t.log.title}</h2>
     <p className={styles.muted}>{t.log.intro} {t.log.sessionOnly}</p>
     {log.length === 0 ? <p role="status">{t.log.empty}</p> : <>
-      <fieldset className={styles.filters}><legend>{t.log.groupBy}</legend>
-        {(["type", "point"] as const).map(value => <label key={value}><input type="radio" name="log-group" checked={by === value} onChange={() => setBy(value)} />{value === "type" ? t.log.byType : t.log.byPoint}</label>)}
-      </fieldset>
+      <ChoiceGroup legend={t.log.groupBy} name="log-group" value={by} onChange={setBy} options={(["type", "point"] as const).map(value => ({ value, label: value === "type" ? t.log.byType : t.log.byPoint }))} />
       {groups.map(group => <section key={group.key} aria-label={group.label[content]}>
         <h3>{group.label[content]} · {t.log.count(group.entries.length)}</h3>
         <ul className={styles.stack}>{group.entries.map(entry => <QuestionLogRow key={entry.question.id} entry={entry} onRemove={() => setLog(log.filter(item => item.question.id !== entry.question.id))} />)}</ul>

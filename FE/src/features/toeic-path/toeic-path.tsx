@@ -1,5 +1,7 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
+import { StartPicker } from "@/components/start-picker";
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { ArrowRight, BookOpen, BookText, Check, ExternalLink, Headphones, Layers, Lightbulb, Mic2, PenLine, Radio, Timer, type LucideIcon } from 'lucide-react';
@@ -45,34 +47,16 @@ export function ToeicPath() {
   const cardHeading = useRef<HTMLHeadingElement>(null);
   const weeks = buildSchedule();
 
-  const title = <h1 id="toeic-path-title">{t.title}</h1>;
-  if (!store.ready) return <section className={styles.page} aria-labelledby="toeic-path-title"><header className={styles.header}>{title}</header></section>;
+  if (!store.ready) return <section className={styles.page} aria-labelledby="toeic-path-title"><PageHeader id="toeic-path-title" title={t.title} /></section>;
 
   const suggested = levelCheck.record?.status === 'done' ? levelCheck.record.level : null;
   if (!store.start || picking) return <section className={styles.page} aria-labelledby="toeic-path-title">
-    <header className={styles.header}>{title}<p className={styles.subtitle}>{t.intro}</p></header>
-    <AppCard as="section" className={styles.start} aria-labelledby="toeic-start-title">
-      <div className={styles.startLead}>
-        <h2 id="toeic-start-title">{t.startTitle}</h2>
-        <p className={styles.muted}>{suggested ? t.suggested(suggested) : t.startIntro}</p>
-        <dl className={styles.facts}>{t.facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
-        {!suggested && <Link className={styles.textLink} href={`${base}/english`}>{t.takeCheck}</Link>}
-      </div>
-      <div className={styles.startPick}>
-        <ul className={styles.startOptions}>
-          {t.startOptions.map(option => <li key={option.level}><button type="button" className={`${styles.startOption} ${option.level === suggested ? styles.suggested : ''}`} aria-pressed={store.start === startWeekForLevel[option.level]}
-            onClick={() => { store.setStart(startWeekForLevel[option.level]); setPicking(false); setViewWeek(null); setStagePick(null); }}>
-            <span className={styles.levelCode}>{option.level}</span>
-            <span className={styles.optionText}>
-              <strong>{option.label}{option.level === suggested && <span className={styles.badge}>{t.suggestedBadge}</span>}</strong>
-              <span>{option.description}</span>
-            </span>
-            <ArrowRight className={styles.optionArrow} size={18} aria-hidden="true" />
-          </button></li>)}
-        </ul>
-        {picking && <button type="button" className={styles.button} onClick={() => setPicking(false)}>{t.cancel}</button>}
-      </div>
-    </AppCard>
+    <PageHeader id="toeic-path-title" title={t.title} intro={t.intro} />
+    <StartPicker id="toeic-start-title" title={t.startTitle} hint={suggested ? t.suggested(suggested) : t.startIntro} facts={t.facts} options={t.startOptions}
+      suggested={suggested} suggestedLabel={t.suggestedBadge} isCurrent={level => store.start === startWeekForLevel[level]}
+      onPick={level => { store.setStart(startWeekForLevel[level]); setPicking(false); setViewWeek(null); setStagePick(null); }}
+      links={!suggested && <Link className={styles.textLink} href={`${base}/english`}>{t.takeCheck}</Link>}
+      footer={picking && <button type="button" className={styles.button} onClick={() => setPicking(false)}>{t.cancel}</button>} />
     <p className={styles.note}>{t.estimate}</p>
   </section>;
 
@@ -107,7 +91,7 @@ export function ToeicPath() {
   const nextHref = next ? hrefOf(next) : null;
 
   return <section className={styles.page} aria-labelledby="toeic-path-title">
-    <header className={styles.header}>{title}<p className={styles.subtitle}>{t.overall(percent, TOTAL_WEEKS - current + 1)}</p></header>
+    <PageHeader id="toeic-path-title" title={t.title} intro={t.overall(percent, TOTAL_WEEKS - current + 1)} />
 
     <div className={styles.layout}>
       <div className={styles.column}>

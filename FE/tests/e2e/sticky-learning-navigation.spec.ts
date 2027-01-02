@@ -11,7 +11,7 @@ mkdirSync(evidence, { recursive: true });
 async function pinned(page: Page) {
   await page.evaluate(() => window.scrollTo({ top: 650, behavior: "instant" }));
   // UI-010 desktop lesson sessions fit the viewport (their panes scroll), so only scrollable pages must move.
-  if (await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 1)) await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(80);
+  if (await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 1)) await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(40); // A guest session scrolls only by the height of its one-line banner.
   await expect.poll(async () => (await page.locator(".learning-header").boundingBox())!.y).toBeCloseTo(0, 0);
   const header = (await page.locator(".learning-header").boundingBox())!;
   const bar = (await page.locator("[data-lesson-back-bar]").boundingBox())!;

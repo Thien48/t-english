@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
 import { BusyIcon } from "@/components/busy-icon";
 import { AppCard } from "@/components/app-card";
 import { useGuest } from "@/features/guest/guest-context";
@@ -144,12 +145,10 @@ export function IpaLab() {
   // Vietnamese learners see Vietnamese names first; the English term stays beside them for reference (UI-011).
   const vi = locale === "vi";
   return <section className={`ipa-course ${styles.lab}`} lang={locale} aria-labelledby="ipa-course-title" data-completion-saving={savingKey !== null}>
-    <header className="ipa-course-header">
-      <div><p className="eyebrow">{text("PHÁT ÂM TIẾNG ANH")}</p><h1 id="ipa-course-title">{vi ? "Luyện phát âm IPA" : "IPA Pronunciation Lab"}</h1><p>{text("Học và luyện tập 44 âm tiếng Anh theo từng nhóm.")}</p></div>
-      <div className="ipa-header-actions"><button className="ipa-secondary-action" type="button" aria-haspopup="dialog" onClick={() => { stopAudio(); setIntroOpen(true); }}><CircleHelp size={18} aria-hidden="true" />{text("IPA là gì? Cách học")}</button>
+    <PageHeader id="ipa-course-title" title={vi ? "Luyện phát âm IPA" : "IPA Pronunciation Lab"} intro={text("Học và luyện tập 44 âm tiếng Anh theo từng nhóm.")}
+      actions={<div className="ipa-header-actions"><button className="ipa-secondary-action" type="button" aria-haspopup="dialog" onClick={() => { stopAudio(); setIntroOpen(true); }}><CircleHelp size={18} aria-hidden="true" />{text("IPA là gì? Cách học")}</button>
         <button className="ipa-primary-action" type="button" onClick={() => startQuiz("all")}><Brain size={18} />{text("Làm bài quiz")}</button>
-        <button ref={prosodyButton} className="ipa-secondary-action" type="button" onClick={() => setProsodyOpen(true)}><AudioLines size={18} aria-hidden="true" />{prosodyCopy[locale].open}</button></div>
-    </header>
+        <button ref={prosodyButton} className="ipa-secondary-action" type="button" onClick={() => setProsodyOpen(true)}><AudioLines size={18} aria-hidden="true" />{prosodyCopy[locale].open}</button></div>} />
     <div className="ipa-completion-status">
       {completionStatus === "loading" && <p role="status">{t.ipaCompletionLoading}</p>}
       {completionStatus === "error" && <p role="alert">{t.ipaCompletionLoadError} <button type="button" onClick={reload}>{t.ipaCompletionReload}</button></p>}

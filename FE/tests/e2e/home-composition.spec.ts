@@ -17,7 +17,7 @@ for (const theme of ["light", "dark"]) test(`login and home composition ${theme}
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath(`guest-course-chooser-${width}.png`) });
     await page.goto("/home/english");
-    const ipaCourse = page.locator("#learning-main a[href='/home/ipa']").last();
+    const ipaCourse = page.locator("#learning-main a[href='/home/ipa']").first();
     await expect(ipaCourse).toContainText("IPA Foundation");
     await expect(ipaCourse).toBeVisible();
     if (width === 375) {

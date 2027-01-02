@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { appendFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import type { BrowserContext, Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
@@ -11,7 +11,13 @@ import { writingLessons } from "@/features/writing/lessons";
 import { wordQuizCopy } from "@/i18n/word-quiz";
 
 test.skip(!process.env.UI_CAPTURE, "Baseline capture is opt in");
-const out = resolve(__dirname, "../../../docs/reviews/evidence/UI-00");
+// UI_CAPTURE_OUT names the evidence folder; UI_CAPTURE_QUICK=1 takes only light, size M.
+const out = resolve(__dirname, "../../../docs/reviews/evidence", process.env.UI_CAPTURE_OUT ?? "UI-00");
+const themes = process.env.UI_CAPTURE_QUICK ? ["light"] as const : ["light", "dark"] as const;
+const sizes = process.env.UI_CAPTURE_QUICK ? ["M"] as const : ["M", "L"] as const;
+const widths = (process.env.UI_CAPTURE_WIDTHS ?? "375,1440").split(",").map(Number);
+// UI_CAPTURE_LOCALE checks another language on screens that open without clicking Vietnamese labels.
+const locale = process.env.UI_CAPTURE_LOCALE ?? "vi";
 type Screen = { name: string; path: string; admin?: boolean; before?: (page: Page, context: BrowserContext) => Promise<void>; open?: (page: Page) => Promise<void> };
 const screens: Screen[] = [
   { name: "home", path: "/home" },
@@ -63,29 +69,74 @@ const screens: Screen[] = [
   { name: "japanese-exercise", path: "/home/japanese-reading", open: async page => {
     await page.getByRole("heading", { level: 3 }).first().locator("..").getByRole("button").first().click();
   } },
+  { name: "grammar-lesson", path: "/home/grammar", open: async page => { await page.getByRole("button", { name: /^Mở:/ }).first().click(); } },
+  { name: "course-path", path: "/home/course", open: async page => { await page.getByRole("main").getByRole("button", { name: /Unit 9/ }).first().click(); } },
+  { name: "toeic-week", path: "/home/toeic-path", open: async page => { await page.getByRole("main").getByRole("button", { name: /Tuần 9/ }).first().click(); } },
+  { name: "list-reading-ielts", path: "/home/reading", open: async page => { await page.getByRole("radio", { name: "Kiểu IELTS" }).check(); } },
+  { name: "list-listening-ielts", path: "/home/listening", open: async page => { await page.getByRole("radio", { name: "Kiểu IELTS" }).check(); } },
+  { name: "list-writing-exam", path: "/home/writing", open: async page => { await page.getByRole("radio", { name: "Đề thi" }).check(); } },
+  { name: "list-speaking-exam", path: "/home/speaking", open: async page => { await page.getByRole("radio", { name: "Luyện theo dạng thi" }).check(); } },
+  { name: "tests-mock", path: "/home/tests", open: async page => { await page.getByRole("button", { name: "Thi thử", exact: true }).click(); } },
+  { name: "tests-result", path: "/home/tests", open: async page => {
+    await page.getByRole("button", { name: /^Làm checkpoint:/ }).first().click();
+    await page.getByRole("button", { name: "Nộp bài" }).click();
+    await page.getByRole("button", { name: "Có, nộp bài" }).click();
+  } },
+  { name: "unit-words-detail", path: "/home/unit-words", open: async page => { await page.getByRole("button", { name: /^Mở:/ }).first().click(); } },
+  { name: "word-set-detail", path: "/home/word-sets", before: async (_page, context) => {
+    await context.route("**/api/v1/me/word-sets/learned**", route => route.fulfill({ status: 200, headers: { "Cache-Control": "no-store" }, json: new URL(route.request().url()).searchParams.has("set") ? { setId: new URL(route.request().url()).searchParams.get("set"), words: [] } : { level: "a1", counts: {} } }));
+  }, open: async page => { await page.locator("[data-word-set]").first().click(); } },
+  { name: "guest-home", path: "/guest" },
+  { name: "guest-english", path: "/guest/english" },
+  { name: "guest-vocabulary", path: "/guest/vocabulary" },
+  { name: "login", path: "/login" },
   { name: "404", path: "/guest/profile" },
 ];
 
 for (const screen of screens) test("UI-00 capture " + screen.name, async ({ page, context }, info) => {
   test.skip(info.project.name !== "desktop", "Viewport matrix runs only in desktop project");
+  test.skip(locale !== "vi" && Boolean(screen.open), "This screen is opened by its Vietnamese labels");
   test.setTimeout(300_000);
   mkdirSync(out, { recursive: true });
   await context.addCookies([{ name: "e2e_admin", value: screen.admin ? "1" : "2", url: "http://127.0.0.1:3100" }]);
   if (screen.before) await screen.before(page, context);
-  for (const width of [375, 1440]) for (const theme of ["light", "dark"] as const) for (const size of ["M", "L"] as const) {
-    await page.setViewportSize({ width, height: width === 375 ? 812 : 900 });
-    await page.addInitScript(({ theme, size }) => {
+  for (const width of widths) for (const theme of themes) for (const size of sizes) {
+    await page.setViewportSize({ width, height: width < 768 ? 812 : 900 });
+    await page.addInitScript(({ theme, size, locale }) => {
       localStorage.clear(); // A saved answer from the previous variant would lock the exercise.
       localStorage.setItem("theme", theme);
-      localStorage.setItem("tenglish-locale", "vi");
+      localStorage.setItem("tenglish-locale", locale);
       localStorage.setItem("tenglish-text-size", size);
-    }, { theme, size });
+    }, { theme, size, locale });
     await page.goto(screen.path);
     if (screen.open) await screen.open(page);
     if (screen.name === "404") await expect(page.getByText("404", { exact: true })).toBeVisible();
     else await expect(page.locator("main").first()).toBeVisible();
+    await expect(page.getByText(/^(Đang tải|Loading|Cargando)/)).toHaveCount(0, { timeout: 15_000 });
     await expect(page.locator("html")).toHaveAttribute("data-text-size", size);
     await expect(page.locator("html")).toHaveClass(new RegExp(theme));
+    // UI_CAPTURE_AUDIT names a file for measured problems: sideways overflow, small text, small targets.
+    if (process.env.UI_CAPTURE_AUDIT) {
+      const found = await page.evaluate(() => {
+        const bad: string[] = [], root = document.documentElement;
+        if (root.scrollWidth > root.clientWidth) bad.push("overflow-x " + root.scrollWidth);
+        const label = (el: Element) => el.tagName.toLowerCase() + "." + String(el.getAttribute("class") ?? "").split(" ")[0] + " " + (el.getAttribute("aria-label") ?? el.textContent ?? "").trim().slice(0, 30);
+        const shown = (el: Element) => { const r = el.getBoundingClientRect(); return r.width > 2 && r.height > 2 && getComputedStyle(el).visibility !== "hidden" && getComputedStyle(el).opacity !== "0"; };
+        for (const el of document.querySelectorAll("main *")) {
+          if (!shown(el)) continue;
+          const own = [...el.childNodes].some(node => node.nodeType === 3 && node.textContent?.trim());
+          if (own && !el.closest("rt,svg,sup") && parseFloat(getComputedStyle(el).fontSize) < 14) bad.push("text " + getComputedStyle(el).fontSize + " " + label(el));
+          if (el.matches("button, summary, select, [role=combobox], a[href]")) {
+            const r = el.getBoundingClientRect();
+            const inline = el.matches("a[href]") && getComputedStyle(el).display === "inline";
+            if (!inline && (r.height < 43.5 || r.width < 43.5) && !el.hasAttribute("data-card-link")) bad.push("target " + Math.round(r.width) + "x" + Math.round(r.height) + " " + label(el));
+            if (r.right > root.clientWidth + 1 && !el.closest("[role=group],fieldset,nav,ul,ol")) bad.push("cut " + label(el));
+          }
+        }
+        return [...new Set(bad)];
+      });
+      for (const item of found) appendFileSync(process.env.UI_CAPTURE_AUDIT, `${screen.name} ${width} ${theme} ${size}\t${item}\n`);
+    }
     await page.screenshot({ path: resolve(out, screen.name + "-" + width + "-" + theme + "-" + size + ".png"), fullPage: true });
   }
 });

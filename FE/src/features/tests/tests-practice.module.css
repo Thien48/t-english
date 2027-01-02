@@ -1,7 +1,7 @@
 /* TEST-001. Same tokens and control sizes as grammar-practice and unit-words; no new palette or type scale. */
 .panel,
 .session {
-  width: min(1100px, 100%);
+  width: min(1120px, 100%);
   margin-inline: auto;
 }
 
@@ -104,8 +104,7 @@
 
 .tabs button:focus-visible,
 .primary:focus-visible,
-.secondary:focus-visible,
-.cards a:focus-visible {
+.secondary:focus-visible{
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
@@ -164,19 +163,6 @@
   position: absolute;
   opacity: 0;
   pointer-events: none;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 16px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cards > li {
-  display: flex;
 }
 
 .card,
@@ -369,6 +355,13 @@
   line-height: 1.5;
 }
 
+.wrong svg,
+.right svg {
+  display: inline-block;
+  margin: -2px 2px 0 0;
+  vertical-align: middle;
+}
+
 .wrong {
   color: var(--danger);
 }
@@ -394,11 +387,9 @@
 
 .transcript {
   margin: 0;
-  padding: 10px 12px;
-  border-left: 3px solid var(--accent);
+  padding: 10px 12px; border: 1px solid var(--line);
   background: var(--soft);
-  line-height: 1.5;
-}
+  line-height: 1.5; border-radius: var(--radius-control); }
 
 .transcript span {
   display: block;

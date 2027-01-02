@@ -31,8 +31,8 @@ for (const locale of ["vi", "en", "es", "ja"] as const) for (const guest of [tru
     await page.screenshot({ path: info.outputPath("japanese-course.png") });
     expect((await new AxeBuilder({ page }).include(".learning-header").withTags(["wcag2a", "wcag2aa"]).analyze()).violations).toEqual([]);
     await selector.click(); await page.locator('[role="option"][data-select-value="english"]').click(); await expect(page).toHaveURL(new RegExp(`${base}/english$`));
-    await expect(page.locator(`main a[href="${base}/ipa"]`)).toBeVisible(); await expect(page.locator(`.learning-sidebar a[href="${base}/japanese"]`)).toHaveCount(0);
-    await page.locator(`main a[href="${base}/ipa"]`).click(); await expect(selector).toContainText(t.english);
+    await expect(page.locator(`main a[href="${base}/ipa"]:visible`).first()).toBeVisible(); await expect(page.locator(`.learning-sidebar a[href="${base}/japanese"]`)).toHaveCount(0);
+    await page.locator(`main a[href="${base}/ipa"]:visible`).first().click(); await expect(selector).toContainText(t.english);
     await selector.click(); await page.locator('[role="option"][data-select-value="japanese"]').click(); await expect(page.locator("[data-kanji-select]")).toHaveCount(14);
     await page.goBack(); await expect(selector).toContainText(t.english); await expect(page.locator(".learning-app")).toHaveAttribute("aria-busy", "false");
     await page.locator(".learning-logo").click(); await expect(page.getByRole("heading", { name: t.title })).toBeVisible();

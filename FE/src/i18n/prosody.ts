@@ -12,7 +12,7 @@ type Copy = {
 
 export const prosodyCopy: Record<Locale, Copy> = {
   vi: {
-    open: "Trọng âm & nối âm", eyebrow: "PHÁT ÂM · NGỮ ĐIỆU", title: "Trọng âm và nối âm", description: "Luyện trọng âm từ, trọng âm câu, dạng yếu và cách nối từ. Nghe, chọn đáp án rồi tự ghi âm để so sánh.",
+    open: "Trọng âm & nối âm", eyebrow: "Phát âm · ngữ điệu", title: "Trọng âm và nối âm", description: "Luyện trọng âm từ, trọng âm câu, dạng yếu và cách nối từ. Nghe, chọn đáp án rồi tự ghi âm để so sánh.",
     back: "Quay lại Phát âm IPA", voice: "Âm thanh dùng giọng đọc tiếng Anh-Anh có sẵn trên trình duyệt, không phải giọng người thật; giọng có thể khác nhau giữa các thiết bị.",
     voiceLimited: "Giọng trình duyệt thường không nhấn để đối chiếu. Hãy chọn theo ý nghĩa của câu trả lời, rồi tự đọc có nhấn.",
     sections: { word: "Trọng âm từ", sentence: "Trọng âm câu và dạng yếu", linking: "Nối âm" }, items: count => `${count} câu`, start: "Bắt đầu luyện",
@@ -23,7 +23,7 @@ export const prosodyCopy: Record<Locale, Copy> = {
     result: (score, total) => `Kết quả: ${score}/${total} đúng`, retry: "Luyện lại", session: "Kết quả chỉ giữ trong lần luyện này, không lưu lại.", choose: "Chọn một đáp án",
   },
   en: {
-    open: "Stress & linking", eyebrow: "PRONUNCIATION · RHYTHM", title: "Stress and linking", description: "Practise word stress, sentence stress, weak forms and linking. Listen, choose, then record yourself to compare.",
+    open: "Stress & linking", eyebrow: "Pronunciation · rhythm", title: "Stress and linking", description: "Practise word stress, sentence stress, weak forms and linking. Listen, choose, then record yourself to compare.",
     back: "Back to IPA", voice: "Audio uses your browser's built-in British English voice, not a human recording; it can differ between devices.",
     voiceLimited: "Browser voices rarely stress for contrast. Choose from the meaning of the reply, then say it yourself with the stress.",
     sections: { word: "Word stress", sentence: "Sentence stress and weak forms", linking: "Linking" }, items: count => `${count} items`, start: "Start drill",
@@ -34,7 +34,7 @@ export const prosodyCopy: Record<Locale, Copy> = {
     result: (score, total) => `Result: ${score}/${total} correct`, retry: "Practise again", session: "Results are kept for this session only and are not saved.", choose: "Choose one answer",
   },
   es: {
-    open: "Acento y enlace", eyebrow: "PRONUNCIACIÓN · RITMO", title: "Acento y enlace", description: "Practica el acento de palabra y de frase, las formas débiles y el enlace. Escucha, elige y grábate para comparar.",
+    open: "Acento y enlace", eyebrow: "Pronunciación · ritmo", title: "Acento y enlace", description: "Practica el acento de palabra y de frase, las formas débiles y el enlace. Escucha, elige y grábate para comparar.",
     back: "Volver a IPA", voice: "El audio usa la voz de inglés británico integrada en tu navegador, no una grabación humana; puede variar entre dispositivos.",
     voiceLimited: "Las voces del navegador casi nunca marcan el contraste. Elige según el significado de la respuesta y luego dila tú con el acento.",
     sections: { word: "Acento de palabra", sentence: "Acento de frase y formas débiles", linking: "Enlace" }, items: count => `${count} ítems`, start: "Empezar",

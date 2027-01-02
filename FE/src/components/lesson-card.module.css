@@ -1,0 +1,30 @@
+/* UI-04: shared list card. The card-wide click area comes from the [data-card-link] rules in globals.css. */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+p + .grid { margin-top: 12px; }
+.grid > li { display: flex; min-width: 0; }
+.card { position: relative; display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; padding: 16px 18px 8px; overflow-wrap: anywhere; transition: border-color var(--duration-fast) ease-out; }
+.top { display: flex; align-items: flex-start; gap: 6px 10px; min-height: 26px; }
+.tag { min-width: 0; line-height: 1.6; color: var(--muted); font-size: calc(14px + var(--font-size-offset, 0px)); font-weight: 600; }
+.level { flex: none; margin-left: auto; padding: 1px 9px; border: 1px solid var(--line); border-radius: var(--radius-full); color: var(--text); font-size: calc(14px + var(--font-size-offset, 0px)); font-weight: 650; white-space: nowrap; }
+.card .title.title { margin: 0; color: var(--text); font-size: calc(18px + var(--font-size-offset, 0px)); font-weight: 650; line-height: 1.3; }
+.card .description.description, .card .meta.meta { margin: 0; color: var(--muted); font-size: calc(14px + var(--font-size-offset, 0px)); line-height: 1.5; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: auto; }
+.card .meta.meta { min-width: 0; padding-block: 8px; }
+.card .action.action { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 44px; margin: 0 0 0 auto; border: 0; font: inherit; font-size: calc(15px + var(--font-size-offset, 0px)); font-weight: 650; white-space: nowrap; cursor: pointer; }
+.action svg { transition: transform var(--duration-fast) ease-out; }
+.card:hover .action svg { transform: translateX(3px); }
+.card .action.action:disabled { color: var(--muted); cursor: not-allowed; }
+.more { margin: 0 -18px -8px; padding: 2px 18px; border-top: 1px solid var(--line); }
+
+/* The action sits inside .foot, so the card itself (not the row) must be the click area and carry the focus ring. */
+.card .foot.foot { position: static; outline: 0; }
+.card:hover { border-color: var(--accent); }
+.card:has([data-card-link]:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.more { position: relative; z-index: 1; }
+
+@media (max-width: 599px) {
+  .grid { gap: 10px; }
+  .card { gap: 3px; padding: 12px 14px 4px; }
+  .card .title.title { font-size: calc(17px + var(--font-size-offset, 0px)); }
+  .more { margin: 0 -14px -4px; padding-inline: 14px; }
+}

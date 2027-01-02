@@ -41,7 +41,7 @@ const vi = {
   "learningProfileMenu": "Mở menu tài khoản",
   "learningLearner": "Người học",
   "learningProfile": "Hồ sơ",
-  "adminAccountsMenu": "Quản lý tài khoản", "adminAccountsEyebrow": "QUẢN TRỊ", "adminAccountsTitle": "Quản lý tài khoản", "adminAccountsDescription": "Tìm tài khoản đã xác minh và quản lý quyền quản trị bổ sung.", "adminAccountsBack": "Về trang học", "adminAccountsSearch": "Tìm theo tên hoặc email", "adminAccountsSearchButton": "Tìm", "adminAccountsEmpty": "Không có tài khoản phù hợp.", "adminAccountsGrant": "Cấp quyền ADMIN", "adminAccountsRevoke": "Thu hồi ADMIN", "adminAccountsSaving": "Đang lưu…", "adminAccountsSaved": "Đã cập nhật quyền. Tài khoản cần đăng nhập lại.", "adminAccountsLoadError": "Không tải được danh sách tài khoản.", "adminAccountsSaveError": "Không cập nhật được quyền.", "adminAccountsUnauthorized": "Phiên đăng nhập đã hết hạn.", "adminAccountsForbidden": "Bạn không có quyền quản trị tài khoản.", "adminAccountsLastAdmin": "Phải giữ lại ít nhất một quản trị viên đang hoạt động.", "adminAccountsPagination": "Phân trang tài khoản", "adminAccountsPrevious": "Trước", "adminAccountsNext": "Sau",
+  "adminAccountsMenu": "Quản lý tài khoản", "adminAccountsEyebrow": "Quản trị", "adminAccountsTitle": "Quản lý tài khoản", "adminAccountsDescription": "Tìm tài khoản đã xác minh và quản lý quyền quản trị bổ sung.", "adminAccountsBack": "Về trang học", "adminAccountsSearch": "Tìm theo tên hoặc email", "adminAccountsSearchButton": "Tìm", "adminAccountsEmpty": "Không có tài khoản phù hợp.", "adminAccountsGrant": "Cấp quyền ADMIN", "adminAccountsRevoke": "Thu hồi ADMIN", "adminAccountsSaving": "Đang lưu…", "adminAccountsSaved": "Đã cập nhật quyền. Tài khoản cần đăng nhập lại.", "adminAccountsLoadError": "Không tải được danh sách tài khoản.", "adminAccountsSaveError": "Không cập nhật được quyền.", "adminAccountsUnauthorized": "Phiên đăng nhập đã hết hạn.", "adminAccountsForbidden": "Bạn không có quyền quản trị tài khoản.", "adminAccountsLastAdmin": "Phải giữ lại ít nhất một quản trị viên đang hoạt động.", "adminAccountsPagination": "Phân trang tài khoản", "adminAccountsPrevious": "Trước", "adminAccountsNext": "Sau",
 
   "ipaCompletionPendingCount": "Đang tải",
   "ipaCompletionUnavailableCount": "Chưa tải được",
@@ -58,7 +58,7 @@ const vi = {
   "ipaCompletionReload": "Tải lại trạng thái",
   "ipaCompletionLogin": "Đăng nhập lại",
 
-  "readingEyebrow": "LUYỆN ĐỌC HIỂU",
+  "readingEyebrow": "Luyện đọc hiểu",
   "readingTitle": "Đọc một chút, hiểu nhiều hơn",
   "readingDescription": "Chọn bài đọc A1–B2, tra từ mới và trả lời câu hỏi để hiểu nội dung.",
   "readingLocalNotice": "Bài luyện mẫu: kết quả chỉ có trong lượt này. Tải lại hoặc rời bài sẽ xóa câu trả lời; lượt luyện chưa được lưu vào tiến độ hay chuỗi ngày học.",
@@ -105,7 +105,7 @@ const vi = {
   "writingBody": "Viết theo gợi ý và xem lại bài viết.",
   "speakingBody": "Từ âm đơn đến hội thoại hàng ngày.",
   "planned": "Sắp phát triển",
-  "labEyebrow": "PHÒNG LUYỆN PHÁT ÂM",
+  "labEyebrow": "Phòng luyện phát âm",
   "labTitle": "Làm quen với các âm IPA",
   "labBody": "Chọn một âm để xem từ ví dụ và hướng dẫn đặt lưỡi, môi.",
   "all": "Tất cả",
@@ -131,10 +131,10 @@ const vi = {
   "progress": "Lịch sử & chuỗi ngày học",
   "progressBody": "Lưu buổi học và theo dõi sự đều đặn của bạn.",
   "progressNav": "Tiến độ",
-  "progressEyebrow": "TIẾN ĐỘ HỌC TẬP",
+  "progressEyebrow": "Tiến độ học tập",
   "progressTitle": "Tiến độ học tập",
   "progressDescription": "Xem lại các bài học đang học và tiếp tục từ điểm đã lưu.",
-  "streakEyebrow": "CHUỖI NGÀY HỌC",
+  "streakEyebrow": "Chuỗi ngày học",
   "streakTitle": "Chuỗi ngày học của bạn",
   "streakCurrent": "Hiện tại",
   "streakLongest": "Dài nhất",
@@ -166,10 +166,10 @@ const vi = {
   "preferences": "Cài đặt hiển thị",
   "language": "Ngôn ngữ",
   "textSize": "Kích thước chữ", "textSizeSmall": "Nhỏ", "textSizeMedium": "Tiêu chuẩn", "textSizeLarge": "Lớn",
-  "theme": "Đổi giao diện sáng/tối", "login": "Đăng nhập", "authEyebrow": "KHÔNG GIAN HỌC TẬP", "authTitle": "Chào mừng bạn quay lại", "authBody": "Đăng nhập bằng Google để tiếp tục hành trình học tiếng Anh của bạn.",
+  "theme": "Đổi giao diện sáng/tối", "login": "Đăng nhập", "authEyebrow": "Không gian học tập", "authTitle": "Chào mừng bạn quay lại", "authBody": "Đăng nhập bằng Google để tiếp tục hành trình học tiếng Anh của bạn.",
   "signInGoogle": "Tiếp tục với Google", "authPrivacy": "Tiny Steps không lưu mật khẩu hay token Google của bạn.", "authUnauthorized": "Tài khoản Google này chưa được cấp quyền quản trị.", "authUnavailable": "Tài khoản hiện không khả dụng. Vui lòng thử lại sau.",
   "authConfiguration": "Đăng nhập Google chưa được cấu hình trên máy chủ. Hãy bổ sung Google Client ID và Client Secret rồi khởi động lại backend.", "authFailed": "Không thể hoàn tất đăng nhập. Vui lòng thử lại.", "authCanceled": "Bạn đã hủy đăng nhập Google. Bạn có thể thử lại khi sẵn sàng.", "authPersistence": "Không thể tạo phiên đăng nhập an toàn. Vui lòng thử lại sau.", "signOut": "Đăng xuất", "signingOut": "Đang đăng xuất…", "logoutFailed": "Đăng xuất thất bại. Vui lòng thử lại."
-  , "profileEyebrow": "TÀI KHOẢN", "profileTitle": "Hồ sơ của bạn", "profileDescription": "Thông tin tài khoản đã xác minh và tùy chọn học tập của bạn.", "profileName": "Tên hiển thị", "profileEmail": "Email liên hệ", "profileAvatar": "Ảnh hồ sơ", "profileUnavailable": "Chưa có", "profileLanguage": "Ngôn ngữ ưu tiên", "profileTimezone": "Múi giờ", "profileTimezoneHint": "Dùng tên múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.", "profileSave": "Lưu tùy chọn", "profileSaving": "Đang lưu…", "profileSaved": "Đã lưu tùy chọn hồ sơ.", "profileSaveFailed": "Không thể lưu. Kiểm tra múi giờ rồi thử lại.", "profileReadOnly": "Hồ sơ quản trị chỉ đọc.", "profileDeletionTitle": "Xóa tài khoản", "profileDeletionDescription": "Tài khoản sẽ bị khóa ngay và dữ liệu cá nhân sẽ được xóa sau 30 ngày. Không thể hủy yêu cầu sau khi xác nhận. Nội dung học tập dùng chung sẽ được giữ lại.", "profileDeletionStart": "Tiếp tục xác minh để xóa", "profileDeletionReauthDone": "Đã xác minh tài khoản. Xem lại nội dung bên dưới và xác nhận lần cuối.", "profileDeletionAgreement": "Tôi hiểu tài khoản sẽ bị khóa ngay, không thể khôi phục trong 30 ngày chờ xóa và sau đó dữ liệu cá nhân sẽ bị xóa.", "profileDeletionConfirm": "Xóa tài khoản của tôi", "profileDeletionWorking": "Đang gửi yêu cầu…", "profileDeletionError": "Không thể gửi yêu cầu xóa. Hãy đăng nhập lại và thử lại.", "profileDeletionComplete": "Yêu cầu xóa đã được ghi nhận. Bạn đã đăng xuất; tài khoản sẽ bị xóa sau 30 ngày.", "profileDeletionDoneTitle": "Yêu cầu xóa tài khoản đã hoàn tất"
+  , "profileEyebrow": "Tài khoản", "profileTitle": "Hồ sơ của bạn", "profileDescription": "Thông tin tài khoản đã xác minh và tùy chọn học tập của bạn.", "profileName": "Tên hiển thị", "profileEmail": "Email liên hệ", "profileAvatar": "Ảnh hồ sơ", "profileUnavailable": "Chưa có", "profileLanguage": "Ngôn ngữ ưu tiên", "profileTimezone": "Múi giờ", "profileTimezoneHint": "Dùng tên múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.", "profileSave": "Lưu tùy chọn", "profileSaving": "Đang lưu…", "profileSaved": "Đã lưu tùy chọn hồ sơ.", "profileSaveFailed": "Không thể lưu. Kiểm tra múi giờ rồi thử lại.", "profileReadOnly": "Hồ sơ quản trị chỉ đọc.", "profileDeletionTitle": "Xóa tài khoản", "profileDeletionDescription": "Tài khoản sẽ bị khóa ngay và dữ liệu cá nhân sẽ được xóa sau 30 ngày. Không thể hủy yêu cầu sau khi xác nhận. Nội dung học tập dùng chung sẽ được giữ lại.", "profileDeletionStart": "Tiếp tục xác minh để xóa", "profileDeletionReauthDone": "Đã xác minh tài khoản. Xem lại nội dung bên dưới và xác nhận lần cuối.", "profileDeletionAgreement": "Tôi hiểu tài khoản sẽ bị khóa ngay, không thể khôi phục trong 30 ngày chờ xóa và sau đó dữ liệu cá nhân sẽ bị xóa.", "profileDeletionConfirm": "Xóa tài khoản của tôi", "profileDeletionWorking": "Đang gửi yêu cầu…", "profileDeletionError": "Không thể gửi yêu cầu xóa. Hãy đăng nhập lại và thử lại.", "profileDeletionComplete": "Yêu cầu xóa đã được ghi nhận. Bạn đã đăng xuất; tài khoản sẽ bị xóa sau 30 ngày.", "profileDeletionDoneTitle": "Yêu cầu xóa tài khoản đã hoàn tất"
 };
 type Messages = { [Key in keyof typeof vi]: string };
 const en: Messages = {
@@ -211,7 +211,7 @@ const en: Messages = {
   "learningProfileMenu": "Open account menu",
   "learningLearner": "Learner",
   "learningProfile": "Profile",
-  "adminAccountsMenu": "Account management", "adminAccountsEyebrow": "ADMINISTRATION", "adminAccountsTitle": "Account management", "adminAccountsDescription": "Find verified accounts and manage additive administrator access.", "adminAccountsBack": "Back to learning", "adminAccountsSearch": "Search by name or email", "adminAccountsSearchButton": "Search", "adminAccountsEmpty": "No matching accounts.", "adminAccountsGrant": "Grant ADMIN", "adminAccountsRevoke": "Revoke ADMIN", "adminAccountsSaving": "Saving…", "adminAccountsSaved": "Role updated. The account must sign in again.", "adminAccountsLoadError": "Accounts could not be loaded.", "adminAccountsSaveError": "The role could not be updated.", "adminAccountsUnauthorized": "Your session has expired.", "adminAccountsForbidden": "You cannot administer accounts.", "adminAccountsLastAdmin": "At least one active administrator must remain.", "adminAccountsPagination": "Account pages", "adminAccountsPrevious": "Previous", "adminAccountsNext": "Next",
+  "adminAccountsMenu": "Account management", "adminAccountsEyebrow": "Administration", "adminAccountsTitle": "Account management", "adminAccountsDescription": "Find verified accounts and manage additive administrator access.", "adminAccountsBack": "Back to learning", "adminAccountsSearch": "Search by name or email", "adminAccountsSearchButton": "Search", "adminAccountsEmpty": "No matching accounts.", "adminAccountsGrant": "Grant ADMIN", "adminAccountsRevoke": "Revoke ADMIN", "adminAccountsSaving": "Saving…", "adminAccountsSaved": "Role updated. The account must sign in again.", "adminAccountsLoadError": "Accounts could not be loaded.", "adminAccountsSaveError": "The role could not be updated.", "adminAccountsUnauthorized": "Your session has expired.", "adminAccountsForbidden": "You cannot administer accounts.", "adminAccountsLastAdmin": "At least one active administrator must remain.", "adminAccountsPagination": "Account pages", "adminAccountsPrevious": "Previous", "adminAccountsNext": "Next",
 
   "ipaCompletionPendingCount": "Loading",
   "ipaCompletionUnavailableCount": "Unavailable",
@@ -228,7 +228,7 @@ const en: Messages = {
   "ipaCompletionReload": "Reload status",
   "ipaCompletionLogin": "Sign in again",
 
-  "readingEyebrow": "READING PRACTICE",
+  "readingEyebrow": "Reading practice",
   "readingTitle": "Read a little, understand more",
   "readingDescription": "Choose a level, read a short English text and answer questions to check your understanding.",
   "readingLocalNotice": "Sample practice: results last for this session only. Reloading or leaving the lesson clears your answers; practice is not saved to progress or streaks.",
@@ -275,7 +275,7 @@ const en: Messages = {
   "writingBody": "Write with prompts and revisit your work.",
   "speakingBody": "From individual sounds to everyday conversations.",
   "planned": "Planned",
-  "labEyebrow": "PRONUNCIATION WORKSPACE",
+  "labEyebrow": "Pronunciation workspace",
   "labTitle": "Get to know the IPA sounds",
   "labBody": "Choose a sound to explore examples and tongue and lip placement.",
   "all": "All sounds",
@@ -301,10 +301,10 @@ const en: Messages = {
   "progress": "History & learning streaks",
   "progressBody": "Save study sessions and track your consistency.",
   "progressNav": "Progress",
-  "progressEyebrow": "LEARNING PROGRESS",
+  "progressEyebrow": "Learning progress",
   "progressTitle": "Your progress",
   "progressDescription": "Review lessons in progress and continue from your saved checkpoint.",
-  "streakEyebrow": "LEARNING STREAK",
+  "streakEyebrow": "Learning streak",
   "streakTitle": "Your learning streak",
   "streakCurrent": "Current",
   "streakLongest": "Longest",
@@ -336,10 +336,10 @@ const en: Messages = {
   "preferences": "Display settings",
   "language": "Language",
   "textSize": "Text size", "textSizeSmall": "Small", "textSizeMedium": "Standard", "textSizeLarge": "Large",
-  "theme": "Toggle light/dark theme", "login": "Sign in", "authEyebrow": "LEARNING SPACE", "authTitle": "Welcome back", "authBody": "Sign in with Google to continue your English-learning journey.",
+  "theme": "Toggle light/dark theme", "login": "Sign in", "authEyebrow": "Learning space", "authTitle": "Welcome back", "authBody": "Sign in with Google to continue your English-learning journey.",
   "signInGoogle": "Continue with Google", "authPrivacy": "Tiny Steps never stores your Google password or provider tokens.", "authUnauthorized": "This Google account is not authorized as administrator.", "authUnavailable": "This account is currently unavailable. Please try again later.",
   "authConfiguration": "Google sign-in is not configured on the server. Add the Google Client ID and Client Secret, then restart the backend.", "authFailed": "Sign-in could not be completed. Please try again.", "authCanceled": "You canceled Google sign-in. You can try again when you are ready.", "authPersistence": "A secure sign-in session could not be created. Please try again later.", "signOut": "Sign out", "signingOut": "Signing out…", "logoutFailed": "Sign-out failed. Please try again."
-  , "profileEyebrow": "ACCOUNT", "profileTitle": "Your profile", "profileDescription": "Verified account details and your learning preferences.", "profileName": "Display name", "profileEmail": "Contact email", "profileAvatar": "Profile photo", "profileUnavailable": "Not provided", "profileLanguage": "Preferred language", "profileTimezone": "Timezone", "profileTimezoneHint": "Use an IANA timezone name, for example Asia/Ho_Chi_Minh.", "profileSave": "Save preferences", "profileSaving": "Saving…", "profileSaved": "Profile preferences saved.", "profileSaveFailed": "Could not save. Check the timezone and try again.", "profileReadOnly": "Administrator profiles are read-only.", "profileDeletionTitle": "Delete account", "profileDeletionDescription": "Your account will be locked immediately and personal data will be deleted after 30 days. A confirmed request cannot be cancelled. Shared learning content will remain.", "profileDeletionStart": "Continue to verification", "profileDeletionReauthDone": "Your account is verified. Review the details and confirm one last time.", "profileDeletionAgreement": "I understand my account will be locked immediately, cannot be restored during the 30-day waiting period, and my personal data will then be deleted.", "profileDeletionConfirm": "Delete my account", "profileDeletionWorking": "Submitting request…", "profileDeletionError": "The deletion request could not be submitted. Sign in again and try once more.", "profileDeletionComplete": "Your deletion request was recorded. You are signed out; your account will be deleted after 30 days.", "profileDeletionDoneTitle": "Account deletion request completed"
+  , "profileEyebrow": "Account", "profileTitle": "Your profile", "profileDescription": "Verified account details and your learning preferences.", "profileName": "Display name", "profileEmail": "Contact email", "profileAvatar": "Profile photo", "profileUnavailable": "Not provided", "profileLanguage": "Preferred language", "profileTimezone": "Timezone", "profileTimezoneHint": "Use an IANA timezone name, for example Asia/Ho_Chi_Minh.", "profileSave": "Save preferences", "profileSaving": "Saving…", "profileSaved": "Profile preferences saved.", "profileSaveFailed": "Could not save. Check the timezone and try again.", "profileReadOnly": "Administrator profiles are read-only.", "profileDeletionTitle": "Delete account", "profileDeletionDescription": "Your account will be locked immediately and personal data will be deleted after 30 days. A confirmed request cannot be cancelled. Shared learning content will remain.", "profileDeletionStart": "Continue to verification", "profileDeletionReauthDone": "Your account is verified. Review the details and confirm one last time.", "profileDeletionAgreement": "I understand my account will be locked immediately, cannot be restored during the 30-day waiting period, and my personal data will then be deleted.", "profileDeletionConfirm": "Delete my account", "profileDeletionWorking": "Submitting request…", "profileDeletionError": "The deletion request could not be submitted. Sign in again and try once more.", "profileDeletionComplete": "Your deletion request was recorded. You are signed out; your account will be deleted after 30 days.", "profileDeletionDoneTitle": "Account deletion request completed"
 };
 const es: Messages = {
   "lessonFinished": "Completada", "lessonCreditSignIn": "Inicia sesión para que esta lección cuente en tu racha", "learningPathGroup": "Ruta", "learningVocabularyGroup": "Vocabulario",
@@ -380,7 +380,7 @@ const es: Messages = {
   "learningProfileMenu": "Abrir menú de cuenta",
   "learningLearner": "Estudiante",
   "learningProfile": "Perfil",
-  "adminAccountsMenu": "Gestión de cuentas", "adminAccountsEyebrow": "ADMINISTRACIÓN", "adminAccountsTitle": "Gestión de cuentas", "adminAccountsDescription": "Busca cuentas verificadas y gestiona el acceso administrativo adicional.", "adminAccountsBack": "Volver al aprendizaje", "adminAccountsSearch": "Buscar por nombre o correo", "adminAccountsSearchButton": "Buscar", "adminAccountsEmpty": "No hay cuentas coincidentes.", "adminAccountsGrant": "Conceder ADMIN", "adminAccountsRevoke": "Revocar ADMIN", "adminAccountsSaving": "Guardando…", "adminAccountsSaved": "Rol actualizado. La cuenta debe iniciar sesión de nuevo.", "adminAccountsLoadError": "No se pudieron cargar las cuentas.", "adminAccountsSaveError": "No se pudo actualizar el rol.", "adminAccountsUnauthorized": "Tu sesión ha caducado.", "adminAccountsForbidden": "No puedes administrar cuentas.", "adminAccountsLastAdmin": "Debe quedar al menos un administrador activo.", "adminAccountsPagination": "Páginas de cuentas", "adminAccountsPrevious": "Anterior", "adminAccountsNext": "Siguiente",
+  "adminAccountsMenu": "Gestión de cuentas", "adminAccountsEyebrow": "Administración", "adminAccountsTitle": "Gestión de cuentas", "adminAccountsDescription": "Busca cuentas verificadas y gestiona el acceso administrativo adicional.", "adminAccountsBack": "Volver al aprendizaje", "adminAccountsSearch": "Buscar por nombre o correo", "adminAccountsSearchButton": "Buscar", "adminAccountsEmpty": "No hay cuentas coincidentes.", "adminAccountsGrant": "Conceder ADMIN", "adminAccountsRevoke": "Revocar ADMIN", "adminAccountsSaving": "Guardando…", "adminAccountsSaved": "Rol actualizado. La cuenta debe iniciar sesión de nuevo.", "adminAccountsLoadError": "No se pudieron cargar las cuentas.", "adminAccountsSaveError": "No se pudo actualizar el rol.", "adminAccountsUnauthorized": "Tu sesión ha caducado.", "adminAccountsForbidden": "No puedes administrar cuentas.", "adminAccountsLastAdmin": "Debe quedar al menos un administrador activo.", "adminAccountsPagination": "Páginas de cuentas", "adminAccountsPrevious": "Anterior", "adminAccountsNext": "Siguiente",
 
   "ipaCompletionPendingCount": "Cargando",
   "ipaCompletionUnavailableCount": "No disponible",
@@ -397,7 +397,7 @@ const es: Messages = {
   "ipaCompletionReload": "Recargar estado",
   "ipaCompletionLogin": "Iniciar sesión de nuevo",
 
-  "readingEyebrow": "PRÁCTICA DE LECTURA",
+  "readingEyebrow": "Práctica de lectura",
   "readingTitle": "Lee un poco, comprende más",
   "readingDescription": "Elige un nivel, lee un texto breve en inglés y responde para comprobar tu comprensión.",
   "readingLocalNotice": "Práctica de muestra: los resultados solo duran esta sesión. Recargar o salir borra las respuestas; no se guardan en el progreso ni en las rachas.",
@@ -444,7 +444,7 @@ const es: Messages = {
   "writingBody": "Escribe con ideas guiadas y revisa tus textos.",
   "speakingBody": "De los sonidos a las conversaciones diarias.",
   "planned": "En preparación",
-  "labEyebrow": "ESPACIO DE PRONUNCIACIÓN",
+  "labEyebrow": "Espacio de pronunciación",
   "labTitle": "Conoce los sonidos del AFI",
   "labBody": "Elige un sonido para ver ejemplos y la posición de la lengua y los labios.",
   "all": "Todos",
@@ -470,10 +470,10 @@ const es: Messages = {
   "progress": "Historial y rachas de estudio",
   "progressBody": "Guarda tus sesiones y sigue tu constancia.",
   "progressNav": "Progreso",
-  "progressEyebrow": "PROGRESO DE APRENDIZAJE",
+  "progressEyebrow": "Progreso de aprendizaje",
   "progressTitle": "Tu progreso",
   "progressDescription": "Revisa las lecciones en curso y continúa desde el punto guardado.",
-  "streakEyebrow": "RACHA DE APRENDIZAJE",
+  "streakEyebrow": "Racha de aprendizaje",
   "streakTitle": "Tu racha de aprendizaje",
   "streakCurrent": "Actual",
   "streakLongest": "Más larga",
@@ -505,10 +505,10 @@ const es: Messages = {
   "preferences": "Ajustes de visualización",
   "language": "Idioma",
   "textSize": "Tamaño del texto", "textSizeSmall": "Pequeño", "textSizeMedium": "Estándar", "textSizeLarge": "Grande",
-  "theme": "Cambiar tema claro/oscuro", "login": "Iniciar sesión", "authEyebrow": "ESPACIO DE APRENDIZAJE", "authTitle": "Te damos la bienvenida", "authBody": "Inicia sesión con Google para continuar tu aprendizaje de inglés.",
+  "theme": "Cambiar tema claro/oscuro", "login": "Iniciar sesión", "authEyebrow": "Espacio de aprendizaje", "authTitle": "Te damos la bienvenida", "authBody": "Inicia sesión con Google para continuar tu aprendizaje de inglés.",
   "signInGoogle": "Continuar con Google", "authPrivacy": "Tiny Steps no guarda tu contraseña ni los tokens de Google.", "authUnauthorized": "Esta cuenta de Google no está autorizada como administradora.", "authUnavailable": "Esta cuenta no está disponible en este momento. Inténtalo más tarde.",
   "authConfiguration": "Google no está configurado en el servidor. Añade el Client ID y el Client Secret y reinicia el backend.", "authFailed": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.", "authCanceled": "Cancelaste el inicio de sesión con Google. Puedes intentarlo de nuevo cuando quieras.", "authPersistence": "No se pudo crear una sesión segura. Inténtalo de nuevo más tarde.", "signOut": "Cerrar sesión", "signingOut": "Cerrando sesión…", "logoutFailed": "No se pudo cerrar la sesión. Inténtalo de nuevo."
-  , "profileEyebrow": "CUENTA", "profileTitle": "Tu perfil", "profileDescription": "Datos verificados de tu cuenta y preferencias de aprendizaje.", "profileName": "Nombre visible", "profileEmail": "Correo de contacto", "profileAvatar": "Foto de perfil", "profileUnavailable": "No indicado", "profileLanguage": "Idioma preferido", "profileTimezone": "Zona horaria", "profileTimezoneHint": "Usa un nombre de zona IANA, por ejemplo Asia/Ho_Chi_Minh.", "profileSave": "Guardar preferencias", "profileSaving": "Guardando…", "profileSaved": "Preferencias guardadas.", "profileSaveFailed": "No se pudo guardar. Comprueba la zona horaria e inténtalo de nuevo.", "profileReadOnly": "Los perfiles de administrador son de solo lectura.", "profileDeletionTitle": "Eliminar cuenta", "profileDeletionDescription": "La cuenta se bloqueará de inmediato y los datos personales se eliminarán después de 30 días. La solicitud confirmada no se puede cancelar. El contenido educativo compartido se conservará.", "profileDeletionStart": "Continuar con la verificación", "profileDeletionReauthDone": "La cuenta está verificada. Revisa los detalles y confirma una última vez.", "profileDeletionAgreement": "Entiendo que la cuenta se bloqueará de inmediato, no se podrá reactivar durante los 30 días de espera y mis datos personales se eliminarán después.", "profileDeletionConfirm": "Eliminar mi cuenta", "profileDeletionWorking": "Enviando la solicitud…", "profileDeletionError": "No se pudo enviar la solicitud. Inicia sesión de nuevo e inténtalo otra vez.", "profileDeletionComplete": "Se registró la solicitud de eliminación. Has cerrado sesión; la cuenta se eliminará después de 30 días.", "profileDeletionDoneTitle": "Solicitud de eliminación completada"
+  , "profileEyebrow": "Cuenta", "profileTitle": "Tu perfil", "profileDescription": "Datos verificados de tu cuenta y preferencias de aprendizaje.", "profileName": "Nombre visible", "profileEmail": "Correo de contacto", "profileAvatar": "Foto de perfil", "profileUnavailable": "No indicado", "profileLanguage": "Idioma preferido", "profileTimezone": "Zona horaria", "profileTimezoneHint": "Usa un nombre de zona IANA, por ejemplo Asia/Ho_Chi_Minh.", "profileSave": "Guardar preferencias", "profileSaving": "Guardando…", "profileSaved": "Preferencias guardadas.", "profileSaveFailed": "No se pudo guardar. Comprueba la zona horaria e inténtalo de nuevo.", "profileReadOnly": "Los perfiles de administrador son de solo lectura.", "profileDeletionTitle": "Eliminar cuenta", "profileDeletionDescription": "La cuenta se bloqueará de inmediato y los datos personales se eliminarán después de 30 días. La solicitud confirmada no se puede cancelar. El contenido educativo compartido se conservará.", "profileDeletionStart": "Continuar con la verificación", "profileDeletionReauthDone": "La cuenta está verificada. Revisa los detalles y confirma una última vez.", "profileDeletionAgreement": "Entiendo que la cuenta se bloqueará de inmediato, no se podrá reactivar durante los 30 días de espera y mis datos personales se eliminarán después.", "profileDeletionConfirm": "Eliminar mi cuenta", "profileDeletionWorking": "Enviando la solicitud…", "profileDeletionError": "No se pudo enviar la solicitud. Inicia sesión de nuevo e inténtalo otra vez.", "profileDeletionComplete": "Se registró la solicitud de eliminación. Has cerrado sesión; la cuenta se eliminará después de 30 días.", "profileDeletionDoneTitle": "Solicitud de eliminación completada"
 };
 const ja: Messages = {
   ...en,

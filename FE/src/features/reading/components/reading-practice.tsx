@@ -1,5 +1,10 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
+import { ChoiceGroup, FilterBar } from "@/components/choice-group";
+import { CardGrid, LessonCard } from "@/components/lesson-card";
+import { InfoNote } from "@/components/info-note";
+import { pageUiCopy } from "@/i18n/page-ui";
 import { Emphasis } from "@/components/emphasis";
 import { OptionFeedbackText } from "@/components/option-feedback";
 import { FinishedBadge } from "@/components/finished-badge";
@@ -8,9 +13,8 @@ import { useReportMisses } from "@/features/review/use-report-misses";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { PathBackLink } from "@/components/path-back-link";
 
-import { AppCard } from "@/components/app-card";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, RotateCcw, Check, Timer, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw, Check, Timer, X } from "lucide-react";
 import { useLocale } from "@/i18n/locale-provider";
 import { learningContentLocale, type LearningContentLocale } from "@/i18n/messages";
 import type { ReadingLesson } from "../catalog";
@@ -71,42 +75,27 @@ export function ReadingPractice() {
   if (examSet) return <ExamReadingSession key={`${examSet.id}:${timed}`} set={examSet} timed={timed} onExit={() => { setExamSet(null); setReturned(true); }} />;
   if (lesson) return <ReadingSession key={lesson.id} lesson={lesson} onExit={() => { setLesson(null); setReturned(true); }} />;
   return <section className={styles.panel} aria-labelledby="reading-title">
-    <header className={styles.heading}>
+    <PageHeader id="reading-title" title={t.readingTitle} titleRef={libraryTitle} intro={t.readingDescription} />
 
-      <h1 id="reading-title" ref={libraryTitle} tabIndex={-1}>{t.readingTitle}</h1>
-      <p>{t.readingDescription}</p>
-    </header>
-
+    <FilterBar>
+      <ChoiceGroup legend={x.collection} name="reading-collection" value={collection} onChange={value => { setCollection(value); setLevel("all"); setKind("all"); }} options={(["stories", "toeic", "ielts", "starter", "phase2"] as const).map(value => ({ value, label: value === "starter" ? e.starter : value === "phase2" ? p.phase2 : x[value] }))} />
+      {collection === "phase2" && <ChoiceGroup legend={p.typeLegend} name="reading-kind" value={kind} onChange={setKind} options={(["all", "part5", "part6", "multi", "ielts"] as const).map(value => ({ value, label: p.filters[value] }))} />}
+      <ChoiceGroup legend={t.readingLevel} name="reading-level" value={level} onChange={setLevel} options={(["all", ...levels] as const).map(value => ({ value, label: value === "all" ? t.readingAll : value }))} />
+    </FilterBar>
     {content.isPending ? <p role="status" className={styles.hint}>{locale === "vi" ? "Đang tải bài đọc…" : locale === "es" ? "Cargando lecturas…" : "Loading reading lessons…"}</p>
       : content.isError ? <p role="alert" className={styles.hint}>{locale === "vi" ? "Không thể tải bài đọc. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar las lecturas. Recarga la página." : "Reading lessons could not be loaded. Please reload the page."}</p>
         : rows.length === 0 ? <p role="status" className={styles.hint}>{locale === "vi" ? "Chưa có bài đọc nào được xuất bản." : locale === "es" ? "Todavía no hay lecturas publicadas." : "No reading lessons have been published yet."}</p> : null}
-
-    <div className={styles.stickyFilters}>
-      <fieldset className={styles.filters}><legend>{x.collection}</legend>
-        {(["stories", "toeic", "ielts", "starter", "phase2"] as const).map(value => <label key={value}><input type="radio" name="reading-collection" checked={collection === value} onChange={() => { setCollection(value); setLevel("all"); setKind("all"); }} />{value === "starter" ? e.starter : value === "phase2" ? p.phase2 : x[value]}</label>)}
-      </fieldset>
-      {collection === "phase2" && <fieldset className={styles.filters}><legend>{p.typeLegend}</legend>
-        {(["all", "part5", "part6", "multi", "ielts"] as const).map(value => <label key={value}><input type="radio" name="reading-kind" checked={kind === value} onChange={() => setKind(value)} />{p.filters[value]}</label>)}
-      </fieldset>}
-      <fieldset className={styles.filters}><legend>{t.readingLevel}</legend>
-        {(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="reading-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.readingAll : value}</label>)}
-      </fieldset>
-    </div>
     {(collection === "toeic" || collection === "ielts") && <section className={styles.toeicIntro} aria-labelledby="reading-toeic-title"><h2 id="reading-toeic-title">{collection === "toeic" ? x.toeicTitle : x.ieltsTitle}</h2><p>{collection === "toeic" ? x.toeicNotice : x.ieltsNotice}</p></section>}
     {exam && <>
       <section className={styles.toeicIntro} aria-labelledby="reading-starter-title"><h2 id="reading-starter-title">{collection === "phase2" ? p.phase2Title : e.starterTitle}</h2><p>{collection === "phase2" ? p.phase2Notice : e.starterNotice}</p></section>
-      <div key={`${collection}:${level}:${kind}`} className={styles.cards}>{content.isSuccess && shownExam.map(item => <AppCard className={styles.card} key={item.id}>
-        <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span><FinishedBadge section="reading" id={item.id} /><span className={styles.textType}>{starterTag(item, e, p)}</span>
-        <h2 lang="en">{item.title}</h2><p>{questionCount(item)} {t.readingQuestionsCount}</p>
-        <button type="button" onClick={() => startExam(item, false)} aria-label={`${t.readingStart}: ${item.title}`}>{t.readingStart}<ArrowRight size={17} aria-hidden="true" /></button>
+      <CardGrid key={`${collection}:${level}:${kind}`}>{content.isSuccess && shownExam.map(item => <LessonCard key={item.id} tag={starterTag(item, e, p)} level={item.level} badge={<FinishedBadge section="reading" id={item.id} />}
+        title={item.title} titleLang="en" meta={`${questionCount(item)} ${t.readingQuestionsCount}`} action={{ label: t.readingStart, name: `${t.readingStart}: ${item.title}`, onClick: () => startExam(item, false) }}>
         {isPhase2(item) && <button type="button" className={styles.timedStart} onClick={() => startExam(item, true)} aria-label={`${p.timed(timedMinutes(item))}: ${item.title}`}><Timer size={17} aria-hidden="true" />{p.timed(timedMinutes(item))}</button>}
-      </AppCard>)}</div></>}
-    <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && collection !== "starter" && shown.toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
-      <BookOpen aria-hidden="true" size={24} /><span className={styles.level}>{item.level}</span><FinishedBadge section="reading" id={item.id} />{item.textType && <span className={styles.textType}>{x[item.textType]}</span>}
-      <h2 lang="en">{item.title}</h2><p>{item.questions.length} {t.readingQuestionsCount} · ~{Math.max(1, Math.ceil(item.paragraphs.join(" ").split(/\s+/).length / 180))} min · {item.vocabulary.length} {t.readingVocabulary.toLowerCase()}</p>
-      <button type="button" onClick={() => setLesson(item)} aria-label={`${t.readingStart}: ${item.title}`}>{t.readingStart}<ArrowRight size={17} aria-hidden="true" /></button>
-    </AppCard>)}</div>
-  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<details className={styles.notice}><summary>ⓘ {t.readingEyebrow}</summary><p>{t.readingLocalNotice}</p></details>
+      </LessonCard>)}</CardGrid></>}
+    {!exam && <CardGrid key={`${collection}:${level}`}>{content.isSuccess && shown.toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <LessonCard key={item.id} tag={item.textType ? x[item.textType] : pageUiCopy[locale].minutes(Math.max(1, Math.ceil(item.paragraphs.join(" ").split(/\s+/).length / 180)))} level={item.level} badge={<FinishedBadge section="reading" id={item.id} />}
+      title={item.title} titleLang="en" meta={`${item.questions.length} ${t.readingQuestionsCount} · ${item.vocabulary.length} ${t.readingVocabulary.toLowerCase()}`}
+      action={{ label: t.readingStart, name: `${t.readingStart}: ${item.title}`, onClick: () => setLesson(item) }} />)}</CardGrid>}
+  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<InfoNote title={pageUiCopy[locale].about}><p>{t.readingLocalNotice}</p></InfoNote>
   </section>;
 }
 
@@ -151,12 +140,11 @@ function ReadingSession({ lesson, onExit }: { lesson: ReadingLesson; onExit: () 
     <header className={`${styles.heading} ${hide("passage") ? styles.srOnly : ""}`}><p className="eyebrow">{t.readingEyebrow} · {lesson.format === "toeic" ? `${x.toeic} · ` : lesson.format === "ielts" ? `${x.ielts} · ` : ""}{lesson.level}{lesson.textType ? ` · ${x[lesson.textType]}` : ""}</p><h1 lang="en" id="reading-lesson-title" ref={heading} tabIndex={-1}>{lesson.title}</h1></header>
     <div className={styles.layout}>
       <article className={styles.passage} aria-label={t.readingPassage} hidden={hide("passage")}>
-        {/* The local-only notice opens the passage pane so the session keeps its height for the panes. */}
-        <details className={styles.notice}><summary>ⓘ {t.readingEyebrow}</summary><p>{t.readingLocalNotice}</p></details>
         <ReadingPassage lesson={lesson} />
         {/* Vietnamese and Spanish translations sit inline in the passage; English readers keep the summary. */}
         {contentLocale === "en" && <details><summary>{t.readingSummary}</summary><p lang="en">{lesson.translation.en}</p></details>}
         <details><summary>{t.readingVocabulary} · {lesson.vocabulary.length}</summary><dl>{lesson.vocabulary.map(item => <div key={item.word}><dt lang="en">{item.word}</dt><dd>{localizedText(item.meaning, contentLocale)}</dd></div>)}</dl></details>
+        <InfoNote title={pageUiCopy[locale].about}><p>{t.readingLocalNotice}</p></InfoNote>
       </article>
       <div className={styles.questions} hidden={hide("questions")}>
         {!submitted ? <form className={styles.questionForm} onSubmit={event => { event.preventDefault(); if (!submitted && complete) setSubmitted(true); }}>

@@ -6,6 +6,8 @@ import { GuestProvider } from '@/features/guest/guest-context';
 import { WordSets } from '@/features/word-sets/word-sets';
 import { resetWordSetStore } from '@/features/word-sets/use-word-set-store';
 import a1 from '@/features/word-sets/data/a1.json';
+import { maskWord } from '@/features/word-sets/questions';
+import type { SetWord } from '@/features/word-sets/data-types';
 
 beforeEach(() => resetWordSetStore());
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
@@ -26,9 +28,9 @@ function solve(): string {
   const text = shown.textContent!;
   if (prompt === 'Chọn nghĩa đúng của từ') return firstSet.words.find(item => item.word === text)!.vi;
   if (prompt === 'Chọn từ có nghĩa này') return firstSet.words.find(item => item.vi === text)!.word;
-  if (prompt === 'Chọn từ khớp với định nghĩa tiếng Anh') return firstSet.words.find(item => item.definition === text)!.word;
+  if (prompt === 'Chọn từ khớp với định nghĩa tiếng Anh') return firstSet.words.find(item => maskWord(item as SetWord) === text)!.word;
   if (prompt.startsWith('Từ này có nghĩa')) return firstSet.words.find(item => item.word === text)!.vi === screen.getByRole('group', { name: prompt }).previousElementSibling!.textContent ? 'Đúng' : 'Sai';
-  if (prompt === 'Đọc định nghĩa và điền từ') return firstSet.words.find(item => text.includes(item.definition) && text.includes(item.vi))!.word;
+  if (prompt === 'Đọc định nghĩa và điền từ') return firstSet.words.find(item => text.includes(maskWord(item as SetWord)))!.word;
   const [before, after] = shown.querySelector('[data-sentence]')!.textContent!.split('chỗ trống');
   return firstSet.words.find(item => item.example?.en.toLowerCase() === `${before}${item.word}${after}`.toLowerCase())!.word;
 }
@@ -109,6 +111,9 @@ it('VOCAB-019: one wrong answer in Hard restarts the whole test; a word card nev
   expect(word).toHaveAttribute('aria-expanded', 'true');
   const card = screen.getByRole('group', { name: `Nghĩa của “${word.textContent}”` });
   expect(within(card).getByRole('link', { name: /Cambridge/ })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/dictionary\.cambridge\.org\/dictionary\/english-vietnamese\/[a-z-]+$/));
+  // Before the answer Hard gives the English definition of the missing word, never the translation.
+  expect(screen.getByText('Từ còn thiếu có nghĩa:')).toBeVisible();
+  expect(screen.queryByText('Dịch câu:')).toBeNull();
   // Options carry no translation before the answer.
   for (const option of screen.queryByLabelText('Từ cần điền') ? [] : within(screen.getByRole('group', { name: /Chọn từ hợp nhất/ })).getAllByRole('button')) expect(option).not.toHaveAttribute('aria-expanded');
   const left = () => Number(screen.getByText(/^Còn \d+ giây$/).textContent!.match(/\d+/)![0]); const before = left();
@@ -118,6 +123,7 @@ it('VOCAB-019: one wrong answer in Hard restarts the whole test; a word card nev
   expect(screen.queryByRole('group', { name: /^Nghĩa của/ })).toBeNull();
   expect(word).toHaveFocus();
   await answer(user, false);
+  expect(screen.getByText('Dịch câu:')).toBeVisible();
   await user.click(screen.getByRole('button', { name: 'Làm lại từ đầu' }));
   expect(screen.getByText('Câu 1 / 30')).toBeVisible();
   expect(screen.getByText(/Lần thử 2/)).toBeVisible();
@@ -149,6 +155,13 @@ it('marks words as learned, pages the list and switches to statistics (UI-014)',
   expect(screen.getByRole('tabpanel', { name: 'Thống kê' })).toHaveTextContent(`1 / ${firstSet.words.length} từ`);
   await user.keyboard('{ArrowLeft}');
   expect(screen.getByRole('tab', { name: 'Danh sách từ' })).toHaveFocus();
+});
+
+it('a definition used as a clue never spells out the answer', () => {
+  const mask = (word: string, definition: string) => maskWord({ word, definition, vi: '', rank: 1 });
+  expect(mask('campus', 'the site of an institution, such as a university campus')).toBe('the site of an institution, such as a university ___');
+  expect(mask('tire', 'to become tired')).toBe('to become ___');
+  expect(mask('i', 'the person who is speaking')).toBe('the person who is speaking');
 });
 
 // VOCAB-014: a sentence written for this app shows its Vietnamese translation and a label instead of a Tatoeba link.

@@ -1,0 +1,23 @@
+.start { container: start / inline-size; min-width: 0; padding: 20px; }
+.start { display: grid; gap: 20px; }
+.lead { display: grid; align-content: start; gap: 12px; }
+.lead h2 { margin: 0; font-size: calc(1.35rem + var(--font-size-offset, 0px)); font-weight: 700; line-height: 1.25; }
+.lead > p { margin: 0; color: var(--muted); font-size: calc(15px + var(--font-size-offset, 0px)); line-height: 1.55; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.facts div { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--radius-control); background: var(--detail); }
+.facts dt { color: var(--muted); font-size: calc(14px + var(--font-size-offset, 0px)); }
+.facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pick { display: grid; align-content: start; gap: 12px; }
+.pick ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.option { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px 10px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+.option:hover, .option[data-suggested] { border-color: var(--accent); }
+.option[data-suggested] { background: var(--soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.option:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.option > svg { color: var(--accent); }
+.level { display: grid; place-items: center; height: 44px; border-radius: 8px; background: var(--soft); color: var(--accent); font-weight: 700; }
+.option[data-suggested] .level { background: var(--surface); }
+.text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.text > span { color: var(--muted); font-size: calc(14px + var(--font-size-offset, 0px)); line-height: 1.45; }
+.text strong { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.badge { padding: 1px 8px; border: 1px solid var(--accent); border-radius: var(--radius-full); color: var(--accent); font-size: calc(14px + var(--font-size-offset, 0px)); font-weight: 600; }
+@media (min-width: 1024px) { .start { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; padding: 28px; } }

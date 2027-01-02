@@ -1,5 +1,7 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
+import { ChoiceButtons } from "@/components/choice-group";
 import { useId, useState } from "react";
 import { Search, Volume2, X } from "lucide-react";
 import { AppCard } from "@/components/app-card";
@@ -23,8 +25,7 @@ export function IrregularVerbs() {
   const shown = verbGroups.filter(item => !group || item === group).map(item => ({ group: item, verbs: found.filter(verb => verb.group === item) })).filter(item => item.verbs.length);
 
   return <section className={styles.page} aria-labelledby="irregular-verbs-title">
-    <h1 id="irregular-verbs-title">{t.title}</h1>
-    <p className={styles.intro}>{t.intro}</p>
+    <PageHeader id="irregular-verbs-title" title={t.title} intro={t.intro} />
     <div className={styles.tools}>
       <label className={styles.search} htmlFor={searchId}><span>{t.searchLabel}</span>
         <span className={styles.searchBox}><Search size={18} aria-hidden="true" />
@@ -32,10 +33,7 @@ export function IrregularVerbs() {
           {query && <button type="button" className={styles.clear} aria-label={t.clear} onClick={() => setQuery("")}><X size={18} aria-hidden="true" /></button>}
         </span>
       </label>
-      <div className={styles.groups} role="group" aria-label={t.groupsLabel}>
-        <button type="button" aria-pressed={group === null} onClick={() => setGroup(null)}>{t.all}</button>
-        {verbGroups.map(item => <button key={item} type="button" aria-pressed={group === item} onClick={() => setGroup(group === item ? null : item)}>{t.groups[item].name}</button>)}
-      </div>
+      <ChoiceButtons label={t.groupsLabel} value={group ?? "all"} onChange={value => setGroup(value === "all" || value === group ? null : value)} options={[{ value: "all" as const, label: t.all }, ...verbGroups.map(item => ({ value: item, label: t.groups[item].name }))]} />
     </div>
     <p className={styles.muted} role="status">{t.count(found.length, irregularVerbs.length)}</p>
     {speech.audioError && <p role="alert" className={styles.error}>{t.audioError}</p>}

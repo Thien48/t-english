@@ -41,7 +41,7 @@ export function DueReviewPanel({ onReviewed }: { onReviewed?: () => void }) {
   return <section className={styles.panel} aria-labelledby="due-review-title" lang={locale}>
     <CalendarCheck className={styles.icon} size={24} aria-hidden="true" />
     <div className={styles.text}>
-      <h3 id="due-review-title">{t.panelTitle}</h3>
+      <h2 id="due-review-title">{t.panelTitle}</h2>
       {state.status === "loading" && <p role="status">…</p>}
       {state.status === "error" && <p role="alert">{t.loadError} <button type="button" className={styles.link} onClick={() => setRefresh(value => value + 1)}>{t.retry}</button></p>}
       {state.status === "ready" && <>

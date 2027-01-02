@@ -70,6 +70,8 @@ test("shadowing shows a clear state when recording is unsupported", async ({ pag
 test("shadowing remains protected", async ({ page }) => { await page.goto("/home/listening"); await expect(page).toHaveURL(/\/login$/); });
 test("level filter stays under the header while scrolling the lesson list", async ({ page, context }) => {
   await context.addCookies([{ name: "e2e_admin", value: "2", url: "http://127.0.0.1:3100" }]);
+  // A short window, so the four cards scroll far enough for the filters to reach the header.
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 520 });
   await page.goto("/home/listening"); const filters = page.locator("fieldset").first();
   await expect(filters).toBeVisible(); // PERF-001: the section chunk loads after hydration
   // The lesson list arrives from the lessons API after the filters; scrolling before it renders leaves the page short and unscrolled.

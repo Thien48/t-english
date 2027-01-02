@@ -93,7 +93,7 @@ export function ProfileForm({ profile, deletionReauthComplete = false }: {
         // eslint-disable-next-line @next/next/no-img-element
         ? <img className="profile-avatar" src={avatar} alt={t.profileAvatar} referrerPolicy="no-referrer" />
         : <div className="profile-avatar profile-avatar-fallback" aria-hidden="true">{(profile.displayName || profile.email || "U").slice(0, 1).toUpperCase()}</div>}
-      <div><p className="eyebrow">{t.profileEyebrow}</p><h1 id="profile-title">{t.profileTitle}</h1><p>{t.profileDescription}</p></div>
+      <div><h1 id="profile-title">{t.profileTitle}</h1><p>{t.profileDescription}</p></div>
     </div>
     <dl className="profile-details">
       <div><dt>{t.profileName}</dt><dd>{profile.displayName || t.profileUnavailable}</dd></div>

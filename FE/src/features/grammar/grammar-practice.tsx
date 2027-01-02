@@ -1,9 +1,14 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
+import { ChoiceGroup, FilterBar } from "@/components/choice-group";
+import { CardGrid, LessonCard } from "@/components/lesson-card";
+import { InfoNote } from "@/components/info-note";
+import { pageUiCopy } from "@/i18n/page-ui";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { optionFeedbackCopy } from "@/i18n/option-feedback";
 import { optionFeedback } from "@/lib/option-feedback";
-import { ArrowLeft, ArrowRight, BookText, Check, Delete, RotateCcw, Search, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Delete, RotateCcw, Search, X } from "lucide-react";
 import { AppCard } from "@/components/app-card";
 import { Emphasis } from "@/components/emphasis";
 import { RuleText } from "@/components/rule-text";
@@ -56,32 +61,21 @@ export function GrammarPractice() {
     && (!term || normalize(`${point.title.en} ${point.title[content]} ${point.forms.join(" ")}`).includes(term)));
 
   return <section className={styles.panel} aria-labelledby="grammar-title" lang={locale}>
-    <header className={styles.heading}>
-      <p className="eyebrow">{t.eyebrow}</p>
-      <h1 id="grammar-title" ref={heading} tabIndex={-1}>{t.title}</h1>
-      <p>{t.description}</p>
-    </header>
-    <div className={styles.toolbar}>
-      <fieldset className={styles.filters}><legend>{t.level}</legend>
-        {(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="grammar-level" checked={level === value} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}
-      </fieldset>
+    <PageHeader id="grammar-title" title={t.title} titleRef={heading} intro={t.description} />
+    <FilterBar>
+      <ChoiceGroup legend={t.level} name="grammar-level" value={level} onChange={setLevel} options={(["all", ...levels] as const).map(value => ({ value, label: value === "all" ? t.all : value }))} />
       <label className={styles.search}><span>{t.search}</span>
         <span className={styles.searchBox}><Search size={18} aria-hidden="true" />
           <input type="search" name="grammar-search" autoComplete="off" spellCheck={false} placeholder={t.searchPlaceholder} value={query} onChange={event => setQuery(event.target.value)} />
         </span>
       </label>
-    </div>
+    </FilterBar>
     <p className={styles.count} aria-live="polite">{shown.length} / {grammarPoints.length}</p>
-    {shown.length ? <ol className={styles.cards}>{shown.map(point => <li key={point.id}>
-      <AppCard className={styles.card}>
-        <p className={styles.cardMeta}><BookText size={18} aria-hidden="true" /><span>{t.unit(point.unit)}</span><span className={styles.level}>{point.cefr}</span></p>
-        <h2>{point.title[content]}</h2>
-        <p lang="en" className={styles.cardForms}>{point.forms.slice(0, 2).join(" · ")}</p>
-        <p className={styles.cardCount}>{t.drills(point.drills.length)}</p>
-        <button data-card-link type="button" id={`grammar-open-${point.id}`} className={styles.primary} aria-label={`${t.open}: ${point.title[content]}`} onClick={() => setOpen(point)}>{t.open}<ArrowRight size={17} aria-hidden="true" /></button>
-      </AppCard>
-    </li>)}</ol> : <p className={styles.empty} role="status">{t.noResults}</p>}
-    <details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
+    {shown.length ? <CardGrid ordered>{shown.map(point => <li key={point.id}>
+      <LessonCard tag={t.unit(point.unit)} level={point.cefr} title={point.title[content]} description={point.forms.slice(0, 2).join(" · ")} descriptionLang="en" meta={t.drills(point.drills.length)}
+        action={{ id: `grammar-open-${point.id}`, label: t.open, name: `${t.open}: ${point.title[content]}`, onClick: () => setOpen(point) }} />
+    </li>)}</CardGrid> : <p className={styles.empty} role="status">{t.noResults}</p>}
+    <InfoNote title={pageUiCopy[locale].about}><p>{t.notice}</p></InfoNote>
   </section>;
 }
 

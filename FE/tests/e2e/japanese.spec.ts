@@ -100,6 +100,7 @@ test('Japanese reading, word and sentence controls speak exact kana without sele
       speak: (utterance: Utterance) => { state.spoken.push({ text: utterance.text, lang: utterance.lang }); utterance.onstart?.(); },
     } });
   });
+  const spoken = () => page.evaluate(() => (window as unknown as { japaneseSpeechFixture: { spoken: { text: string; lang: string }[] } }).japaneseSpeechFixture.spoken);
   await page.goto('/guest/japanese');
   await page.getByRole('searchbox').fill('一');
   // The list card shows one word per reading; the full sheet (second word, example) lives in the dialog.
@@ -115,11 +116,12 @@ test('Japanese reading, word and sentence controls speak exact kana without sele
   await expect(sheetDialog.getByRole('status').filter({ hasText: 'Đang phát âm' })).toBeVisible();
   await sheetDialog.getByRole('button', { name: 'Nghe 一つ', exact: true }).click();
   await expect(wordIchi).toHaveAttribute('aria-pressed', 'false');
+  // Replacing a playback waits a moment after the cancel, so let each one start before the next click.
+  await expect.poll(spoken).toEqual([{ text: 'いち', lang: 'ja-JP' }, { text: 'ひとつ', lang: 'ja-JP' }]);
   await expect(selection).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByText('ひと-', { exact: true })).toHaveCount(0);
   await sheetDialog.locator('[data-sheet-column="on"]').getByRole('button', { name: 'Nghe Ví dụ', exact: true }).click();
-  const spoken = await page.evaluate(() => (window as unknown as { japaneseSpeechFixture: { spoken: { text: string; lang: string }[] } }).japaneseSpeechFixture.spoken);
-  expect(spoken).toEqual([
+  await expect.poll(spoken).toEqual([
     { text: 'いち', lang: 'ja-JP' }, { text: 'ひとつ', lang: 'ja-JP' },
     { text: 'これはとうきょういちのインドレストランです。', lang: 'ja-JP' },
   ]);

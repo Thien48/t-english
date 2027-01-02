@@ -8,7 +8,7 @@ import { AppCard } from '@/components/app-card';
 import type { Locale } from '@/i18n/messages';
 import { wordSetsCopy } from '@/i18n/word-sets';
 import { loadEntries, type LevelId, type SetWord, type WordEntries } from './data-types';
-import { buildRun } from './questions';
+import { buildRun, maskWord } from './questions';
 import { loadSentenceWords, type SentenceWords } from './sentence-words';
 import { SentenceText } from './sentence-text';
 import { currentQuestion, HARD_SECONDS, practiceReducer, startPractice, type PracticeAction, type PracticeMode, type PracticeState, type Question } from './practice';
@@ -124,6 +124,9 @@ function QuestionView({ state, question, dispatch, onRestart, t, locale, sentenc
   const feedback = state.feedback;
   const meaning = useVietnamese ? question.word.vi : question.word.definition;
   const { kind, gap } = question;
+  // VOCAB-019: Hard gives no Vietnamese away while answering; the English definition is the clue.
+  const holdBack = hard && answering;
+  const clue = useVietnamese ? question.word.vi : maskWord(question.word);
   const prompt = { meaning: t.promptMeaning, word: t.promptWord, definition: t.promptDefinition, gap: t.promptGap, check: t.promptCheck, fill: t.promptFill, gapFill: t.promptGapFill }[kind];
   const meaningLang = useVietnamese ? 'vi' : 'en';
   // True and false are written in the language of the page; the other options are English words or meanings.
@@ -141,6 +144,8 @@ function QuestionView({ state, question, dispatch, onRestart, t, locale, sentenc
   const example = question.word.example;
   // With the sentence comes what the missing word has to mean, so only one option fits.
   const translation = useVietnamese ? example?.vi : undefined;
+  // Without a translation, or in Hard, the sentence comes with what the missing word means.
+  const gapClue = hard && useVietnamese ? { text: maskWord(question.word), lang: 'en' } : !translation ? { text: clue, lang: meaningLang } : null;
 
   return <>
     <div className={styles.progressRow}>
@@ -151,15 +156,16 @@ function QuestionView({ state, question, dispatch, onRestart, t, locale, sentenc
     <h2 id="word-set-question" ref={heading} tabIndex={-1} className={styles.prompt}>{prompt}</h2>
     {(kind === 'meaning' || kind === 'check') && <><p className={styles.term} lang="en">{question.word.word}</p><p className={styles.termIpa}><Ipa word={question.word} label={t.ipaAi} /></p></>}
     {kind === 'check' && <p className={styles.clue} lang={meaningLang}>{question.claim}</p>}
-    {kind === 'word' && <p className={styles.clue} lang={meaningLang}>{meaning}</p>}
-    {kind === 'definition' && <p className={styles.clue} lang="en">{question.word.definition}</p>}
+    {kind === 'word' && <p className={styles.clue} lang={meaningLang}>{clue}</p>}
+    {kind === 'definition' && <p className={styles.clue} lang="en">{maskWord(question.word)}</p>}
     {kind === 'fill' && <div className={styles.clueBox}>
-      <p lang="en"><strong lang={locale}>{t.definition}:</strong> {question.word.definition}</p>
-      {useVietnamese && <p lang="vi"><strong>{t.meaning}:</strong> {question.word.vi}</p>}
+      <p lang="en"><strong lang={locale}>{t.definition}:</strong> {maskWord(question.word)}</p>
+      {useVietnamese && !holdBack && <p lang="vi"><strong>{t.meaning}:</strong> {question.word.vi}</p>}
     </div>}
     {gap && <div className={styles.clueBox}>
       <SentenceText before={gap.before} after={gap.after} filled={answering ? undefined : question.answer} words={sentenceWords} locale={locale} />
-      {translation ? <p lang="vi"><strong>{t.translation}:</strong> {translation}</p> : <p lang={meaningLang}><strong lang={locale}>{t.missingMeans}:</strong> {meaning}</p>}
+      {gapClue && <p lang={gapClue.lang}><strong lang={locale}>{t.missingMeans}:</strong> {gapClue.text}</p>}
+      {translation && !holdBack && <p lang="vi"><strong>{t.translation}:</strong> {translation}</p>}
       <p className={styles.muted}>{t.pressWord}</p>
     </div>}
 

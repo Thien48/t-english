@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
+import { SectionDirectory } from "@/components/section-directory";
 import { AppCard } from "@/components/app-card";
 import { useLocale } from "@/i18n/locale-provider";
 import { courseCopy } from "@/i18n/courses";
@@ -15,13 +17,12 @@ export function EnglishHome() {
   const { locale } = useLocale();
   const copy = courseCopy[locale].englishHome;
 
-  return <div className={styles.page} lang={locale}><LevelCheckGate intro={<header className={styles.intro}>
-      <h1>{courseCopy[locale].englishTitle}</h1>
-      <p>{courseCopy[locale].englishIntro}</p>
+  return <div className={styles.page} lang={locale}><LevelCheckGate intro={<>
+      <PageHeader id="english-home-title" title={courseCopy[locale].englishTitle} intro={courseCopy[locale].englishIntro} />
       <DueWordsLink />
-    </header>}>
+    </>}>
 
-    {/* Today first (UX review 2026-11-20, proposal 1): the path with its next tasks; the skill list lives in the sidebar. */}
+    {/* Today first (UX review 2026-11-20, proposal 1): the path with its next tasks. Every section follows, grouped like the sidebar (UI-10). */}
     <div className={styles.layout}>
       <section aria-labelledby="english-today-title" className={styles.courseSection}>
         <h2 id="english-today-title" className={styles.sectionLabel}>{copy.pathLabel}</h2>
@@ -45,5 +46,6 @@ export function EnglishHome() {
         </AppCard>
       </section>
     </div>
+    <SectionDirectory base="/home" />
   </LevelCheckGate></div>;
 }

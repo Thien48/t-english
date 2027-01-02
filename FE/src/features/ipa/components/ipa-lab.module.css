@@ -1,6 +1,3 @@
-.lab :global(.ipa-course-header){margin:var(--space-8) 0 var(--space-6);align-items:flex-end}
-.lab :global(.ipa-course-header h1){margin:0 0 var(--space-2);font-size: calc((var(--text-title)) + var(--font-size-offset, 0px));line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
-.lab :global(.ipa-course-header > div > p:last-child){font-size: calc((var(--text-body)) + var(--font-size-offset, 0px));line-height:1.6}
 .lab :global(.ipa-primary-action),.lab :global(.ipa-group-actions) button:last-child{min-height:var(--control-height);padding:10px 16px;border-color:var(--action);border-radius:var(--radius-control);background:var(--action);color:var(--on-action)}
 .lab :global(.ipa-primary-action:hover),.lab :global(.ipa-group-actions) button:last-child:hover{background:var(--action-hover);border-color:var(--action-hover)}
 .lab :global(.ipa-group-actions) button{min-height:var(--control-height);padding:9px 14px;border-radius:var(--radius-control)}
@@ -14,12 +11,12 @@
 .lab .cardHeader>strong{display:grid;place-items:center;min-width:0;min-height:calc(108px + max(0px,var(--font-size-offset,0px))*3);padding:8px 6px;border-radius:16px;background:var(--soft);color:var(--accent);font-size:max(26px,calc(30px + var(--font-size-offset,0px)));line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .cardCopy{min-width:0}
 .alternateSymbol,.alternateSymbol>span{display:block;white-space:nowrap}
-.alternateSymbol small{display:block;font:400 11px/1.5 var(--font-body, sans-serif);color:var(--muted)}
+.alternateSymbol small{display:block;font:400 14px/1.15 var(--font-body, sans-serif);color:var(--muted)}
 .cardCopy h3{margin:0 0 6px;font-size:max(16px,calc(18px + var(--font-size-offset,0px)));line-height:1.3;overflow-wrap:anywhere}
 .preview{display:none;min-width:0;padding:3px;border-radius:14px;background:var(--soft)}
 .preview svg{display:block;width:100%;height:auto}
 .completionControls{position:absolute;inset:8px 12px auto auto;display:flex;align-items:center;gap:4px;max-width:calc(100% - 24px)}
-.progress{color:var(--muted);font-size:max(11px,calc(11px + var(--font-size-offset,0px)));line-height:1.4;overflow-wrap:anywhere}
+.progress{color:var(--muted);font-size:max(14px,calc(14px + var(--font-size-offset,0px)));line-height:1.4;overflow-wrap:anywhere}
 .lab .completion{position:relative;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted)}
 .lab .completion::before{position:absolute;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;background:var(--surface);content:""}
 .lab .completion svg{position:relative;width:14px;height:14px}
@@ -28,13 +25,13 @@
 .lab .completion:hover:not(:disabled)::before{border-color:var(--accent)}
 .lab .completion:disabled{cursor:not-allowed;opacity:.6}
 .lab[data-completion-saving=true] .completion:disabled:not([aria-busy=true]){opacity:1}
-.lab .sample{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:16px 0 0;padding:10px 14px;border:1px solid var(--action);border-radius:var(--radius-control);background:var(--action);color:var(--on-action);font-size:max(13px,calc(14px + var(--font-size-offset,0px)));font-weight:600}
-.lab .sample:hover,.lab .sample[aria-pressed=true]{background:var(--action-hover);border-color:var(--action-hover)}
+.lab .sample{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:16px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--soft);color:var(--accent);font-size:max(14px,calc(14px + var(--font-size-offset,0px)));font-weight:600}
+.lab .sample:hover,.lab .sample[aria-pressed=true]{border-color:var(--accent)}
 .lab :global(.ipa-examples){display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;padding:0;background:transparent}
-.lab :global(.ipa-examples) button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:8px 12px;border:1px solid transparent;border-radius:999px;background:var(--soft);color:var(--text);font-size:max(12px,calc(13px + var(--font-size-offset,0px)));line-height:1.4}
+.lab :global(.ipa-examples) button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:8px 12px;border:1px solid transparent;border-radius:999px;background:var(--soft);color:var(--text);font-size:max(14px,calc(14px + var(--font-size-offset,0px)));line-height:1.4}
 .lab :global(.ipa-examples) button:hover,.lab :global(.ipa-examples) button[aria-pressed=true]{border-color:var(--accent)}
 .lab :global(.ipa-card-actions){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
-.lab :global(.ipa-card-actions) button:nth-child(n){display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 6px;border:1px solid var(--line);border-radius:var(--radius-control);background:transparent;color:var(--text);font-size:max(12px,calc(13px + var(--font-size-offset,0px)));font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.lab :global(.ipa-card-actions) button:nth-child(n){display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 6px;border:1px solid var(--line);border-radius:var(--radius-control);background:transparent;color:var(--text);font-size:max(14px,calc(14px + var(--font-size-offset,0px)));font-weight:500;line-height:1.4;overflow-wrap:anywhere}
 .lab :global(.ipa-card-actions) button:hover{background:var(--soft);border-color:var(--accent)}
 .lab :global(.ipa-lesson-card) button{touch-action:manipulation}
 .lab :global(.ipa-lesson-card) button svg{flex-shrink:0}
@@ -48,7 +45,7 @@
   .lab .cardHeader>strong{min-height:calc(128px + max(0px,var(--font-size-offset,0px))*3);font-size:calc(36px + var(--font-size-offset,0px))}
   .lab :global(.ipa-card-actions){grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media(max-width:639px){.lab :global(.ipa-lessons-grid){grid-template-columns:minmax(0,1fr)}.lab :global(.ipa-course-header){align-items:flex-start}}
+@media(max-width:639px){.lab :global(.ipa-lessons-grid){grid-template-columns:minmax(0,1fr)}}
 /* IPA-009: the stress & linking entry sits beside the quiz as a secondary action. */
 .lab :global(.ipa-header-actions){display:flex;flex-wrap:wrap;gap:var(--space-2,8px);justify-content:flex-end}
 .lab :global(.ipa-secondary-action){display:flex;align-items:center;gap:8px;min-height:var(--control-height,44px);padding:10px 16px;border:1px solid var(--action);border-radius:var(--radius-control);background:var(--surface);color:var(--text);font-weight:650}
@@ -59,3 +56,13 @@
   .lab :global(.ipa-header-actions) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
   .lab :global(.ipa-header-actions > .ipa-primary-action) { grid-column: 1 / -1; order: -1; }
 }
+
+/* UI-14: sound groups as readable tabs; the group quiz is secondary to the page quiz. */
+.lab :global(.ipa-group-tabs){gap:8px}
+.lab :global(.ipa-group-tabs button){display:grid;gap:1px;padding:8px 14px;text-align:left}
+.lab :global(.ipa-group-tabs button strong){font-size:calc(15px + var(--font-size-offset,0px))}
+.lab :global(.ipa-group-tabs button span){font-size:calc(14px + var(--font-size-offset,0px));font-variant-numeric:tabular-nums}
+.lab :global(.ipa-group-tabs button.active){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.lab :global(.ipa-group-actions) button:last-child:last-child{border-color:var(--line);background:var(--surface);color:var(--text)}
+.lab :global(.ipa-group-actions) button:last-child:hover{border-color:var(--accent);background:var(--soft)}
+.lab :global(.ipa-title-line span),.lab :global(.ipa-group-heading p){font-size:calc(14px + var(--font-size-offset,0px))}

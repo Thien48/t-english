@@ -6,7 +6,6 @@
   margin: 0 0 18px;
   padding: 14px 18px;
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
   border-radius: var(--radius-panel, 14px);
   background: var(--surface);
 }

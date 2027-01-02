@@ -1,7 +1,7 @@
 import type { Locale } from "./messages";
 
 const en = {
-  moreModes: "Other ways to practise", eyebrow: "LISTENING PRACTICE", title: "Listen for the details", description: "Practice with human-read fables, everyday conversations and exam-style sets.",
+  moreModes: "Other ways to practise", eyebrow: "Listening practice", title: "Listen for the details", description: "Practice with human-read fables, everyday conversations and exam-style sets.",
   notice: "Sample practice: answers and results last only for this session. Leaving or reloading clears them. This practice does not update progress or study streaks.",
   voiceNote: "Synthesized English speech, not a human recording. Voice quality, accent and connection requirements depend on your browser and available voices.",
   level: "Level", all: "All", questions: "questions", start: "Start listening", back: "Back to listening lessons",
@@ -16,7 +16,7 @@ type Copy = { [K in keyof typeof en]: string };
 export const listeningCopy: Record<Locale, Copy> = {
   en,
   vi: {
-    moreModes: "Cách luyện khác", eyebrow: "LUYỆN NGHE", title: "Nghe kỹ, hiểu rõ hơn", description: "Luyện nghe với truyện ngụ ngôn do người thật đọc, hội thoại đời thường và bài kiểu đề thi.",
+    moreModes: "Cách luyện khác", eyebrow: "Luyện nghe", title: "Nghe kỹ, hiểu rõ hơn", description: "Luyện nghe với truyện ngụ ngôn do người thật đọc, hội thoại đời thường và bài kiểu đề thi.",
     notice: "Bài luyện mẫu: câu trả lời và kết quả chỉ có trong lượt này. Rời bài hoặc tải lại sẽ xóa kết quả; bài luyện không cập nhật tiến độ hay chuỗi ngày học.",
     voiceNote: "Giọng đọc tiếng Anh tổng hợp, không phải bản thu người thật. Chất lượng, giọng và yêu cầu kết nối phụ thuộc trình duyệt và giọng đọc sẵn có.",
     level: "Trình độ", all: "Tất cả", questions: "câu hỏi", start: "Bắt đầu nghe", back: "Về danh sách bài nghe",
@@ -28,7 +28,7 @@ export const listeningCopy: Record<Locale, Copy> = {
     correct: "Đúng", incorrect: "Cần xem lại", yourAnswer: "Bạn chọn", answer: "Đáp án đúng", retry: "Luyện lại", review: "Xem giải thích rồi thử lại hoặc chọn bài nghe khác.",
   },
   es: {
-    moreModes: "Otras formas de practicar", eyebrow: "PRÁCTICA AUDITIVA", title: "Escucha los detalles", description: "Practica con fábulas narradas por personas, conversaciones cotidianas y ejercicios de tipo examen.",
+    moreModes: "Otras formas de practicar", eyebrow: "Práctica auditiva", title: "Escucha los detalles", description: "Practica con fábulas narradas por personas, conversaciones cotidianas y ejercicios de tipo examen.",
     notice: "Práctica de muestra: las respuestas y los resultados solo duran esta sesión. Salir o recargar los borra. No se actualizan el progreso ni las rachas.",
     voiceNote: "Voz inglesa sintetizada, no una grabación humana. La calidad, el acento y la conexión necesaria dependen del navegador y de las voces disponibles.",
     level: "Nivel", all: "Todos", questions: "preguntas", start: "Empezar a escuchar", back: "Volver a las lecciones",

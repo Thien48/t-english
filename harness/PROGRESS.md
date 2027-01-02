@@ -2,6 +2,11 @@
 
 Older entries: [2026-10](progress-archive/2026-10.md), [2026-11](progress-archive/2026-11.md).
 
+## 2027-01-01 — UI-020: whole-app UI redesign (plan tasks UI-02 to UI-19; blocked on user review, committed on wip/ui-020)
+- New shared components in `FE/src/components`: page-header, choice-group, lesson-card, info-note, start-picker, section-directory. Every section uses them.
+- Also fixed: invisible icons on IPA quiz answers, light-only answer colours in dark mode, text under 14px and controls under 44px, no sideways overflow in 880 captured variants.
+- Unit 1688 passed; desktop e2e green except `japanese.spec.ts:91` (read speech before the 150 ms wait in the unchanged speech hook; fixed 2027-01-02 in the spec: it now waits for each playback; 5/5 repeats pass on desktop). Details and limits are in the UI-020 evidence.
+
 ## 2026-12-24 — AI-010 and AI-011: tool loop and tool-selection eval (G3, wip/ai-010)
 - AI-011 completed: 36/36 on claude-sonnet-5-6 via claude -p 2.1.112, one run per case (docs/reviews/ai-011-tool-selection.md).
 - AI-010 blocked on V2 (no API credential): runToolLoop, Messages API adapter, provider contract blocks. No route uses them.

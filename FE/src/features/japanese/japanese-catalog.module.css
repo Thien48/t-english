@@ -15,8 +15,8 @@
 .selected .check { color: var(--on-action); background: var(--accent); border-color: var(--accent); }
 .readings { display: flex; align-items: flex-start; gap: 12px; margin-block: 8px; font: max(.75rem, calc(1rem + var(--font-size-offset, 0px)))/1.8 "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
 .readings + .readings { margin-top: 16px; }
-.readings strong { flex-shrink: 0; font: 600 clamp(12px, calc(13px + var(--font-size-offset, 0px)), 13px)/1.8 var(--font-body); padding: 3px 8px; border-radius: 999px; }
-.on, .kun { display: inline-block; padding: 3px 8px; border-radius: 999px; font: 600 13px/1.8 var(--font-body); }
+.readings strong { flex-shrink: 0; font: 600 14px/1.8 var(--font-body); padding: 3px 8px; border-radius: 999px; }
+.on, .kun { display: inline-block; padding: 3px 8px; border-radius: 999px; font: 600 14px/1.8 var(--font-body); }
 .on { color: var(--accent); background: var(--soft); }
 .kun { color: var(--text); background: var(--detail); border: 1px solid var(--line); }
 .reading { margin-right: 8px; white-space: nowrap; }
@@ -28,7 +28,7 @@
 .exampleHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .exampleHeading h3 { font-size: 1.1rem; line-height: 1.8; margin: 0; }
 .okurigana { color: var(--muted); font-weight: 400; }
-.reviewBadge { position: relative; z-index: 1; flex-shrink: 0; padding: 2px 6px; border-radius: 5px; background: var(--detail); color: var(--muted); font: 600 12px/1.5 var(--font-body); }
+.reviewBadge { position: relative; z-index: 1; flex-shrink: 0; padding: 2px 6px; border-radius: 5px; background: var(--detail); color: var(--muted); font: 600 14px/1.5 var(--font-body); }
 .exampleButton { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; margin-top: 6px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--accent); text-align: left; font: inherit; cursor: pointer; }
 .exampleButton[aria-expanded="true"] svg { transform: rotate(90deg); }
 .backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgb(0 0 0 / 55%); }
@@ -45,18 +45,18 @@
 .sentence ruby, .example ruby { ruby-position: over; line-height: 2.2; }
 .sentence rt, .example rt { font-size: .72em; line-height: 1; }
 .translation { font-size: max(.875rem, calc(1rem + var(--font-size-offset, 0px))); }
-.source { display: block; width: fit-content; font-size: var(--text-sm); color: var(--muted) !important; text-decoration: none !important; }
+.source { display: block; width: fit-content; font-size: calc(.875rem + var(--font-size-offset, 0px)); color: var(--muted) !important; text-decoration: none !important; }
 .example small { display: block; margin-top: 8px; color: var(--muted); }
 .courseSuggestions { display: grid; gap: 10px; margin-top: 14px; padding: 14px; border: 1px dashed var(--line); border-radius: var(--radius-control); background: var(--detail); color: var(--muted); }
-.courseSuggestions h4 { width: fit-content; margin: 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
+.courseSuggestions h4 { width: fit-content; margin: 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: calc(.875rem + var(--font-size-offset, 0px)); font-weight: 600; }
 .courseSuggestion { min-width: 0; padding: 10px 12px; border-radius: var(--radius-control); background: color-mix(in srgb, var(--surface) 65%, transparent); opacity: .82; }
 .courseSuggestion p { margin-block: 5px; }
 .courseSentence { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .courseSentence .sentence { flex: 1; min-width: 0; margin-block: 4px; font-size: max(.875rem, calc(1rem + var(--font-size-offset, 0px))); }
 .courseSentence .readingAudio { flex: 0 0 44px; }
-.courseSource { color: var(--muted); font-size: var(--text-sm); }
-.noCourseExamples { padding: 12px; border-left: 3px solid var(--line); background: var(--detail); color: var(--muted); }
-.footer { margin-top: 32px; font-size: var(--text-sm); overflow-wrap: anywhere; }
+.courseSource { color: var(--muted); font-size: calc(.875rem + var(--font-size-offset, 0px)); }
+.noCourseExamples { padding: 12px; border: 1px solid var(--line); background: var(--detail); color: var(--muted); border-radius: var(--radius-control); }
+.footer { margin-top: 32px; font-size: calc(.875rem + var(--font-size-offset, 0px)); overflow-wrap: anywhere; }
 .footer h2 { font-size: 1rem; }
 .page a { color: var(--accent); text-decoration: underline; }
 .page :is(input, button, a):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
@@ -96,9 +96,9 @@
 .searchBox button:hover { color: var(--text); background: var(--soft); }
 
 .filterRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-block: var(--space-3) var(--space-4); }
-.segmented { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--detail); }
-.segmented button { min-height: 40px; min-width: 44px; padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
-.segmented button[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 650; box-shadow: 0 1px 3px rgb(16 40 29 / 14%); }
+.segmented { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
+.segmented button { min-height: 44px; min-width: 44px; padding: 6px 14px; border: 0; border-radius: calc(var(--radius-control) - 4px); background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+.segmented button[aria-pressed="true"] { background: var(--soft); color: var(--accent); font-weight: 700; box-shadow: inset 0 0 0 1px var(--accent); }
 .quickActions { display: flex; flex-wrap: wrap; gap: 4px; }
 .quickActions button { min-height: 44px; padding: 6px 10px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 .quickActions button:hover:not(:disabled) { background: var(--soft); }

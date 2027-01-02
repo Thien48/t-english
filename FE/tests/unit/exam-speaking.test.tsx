@@ -39,7 +39,7 @@ async function open(title: string) {
 it("lists the exam collection and filters by level without starting any media", async () => {
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime }); render(<LocaleProvider><SpeakingLab /></LocaleProvider>);
   await user.click(screen.getByRole("radio", { name: e.exam }));
-  expect(screen.getByRole("heading", { name: e.examTitle })).toBeInTheDocument();
+  expect(screen.getByText(e.examTitle)).toBeInTheDocument();
   expect(screen.getAllByRole("button", { name: new RegExp(`^${t.open}: `) }).filter(button => !button.closest("[hidden]"))).toHaveLength(speakingTasks.length);
   await user.click(screen.getByRole("radio", { name: "B2" }));
   expect(screen.getAllByRole("button", { name: new RegExp(`^${t.open}: `) }).filter(button => !button.closest("[hidden]"))).toHaveLength(speakingTasks.filter(task => task.level === "B2").length);

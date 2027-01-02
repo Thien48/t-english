@@ -1,6 +1,6 @@
 import type { Locale } from "./messages";
 const en = {
-  eyebrow: "READ ALOUD", title: "Find your reading rhythm", intro: "Read along with a moving script. Start slowly, pause when you need to, and practice at your own pace.",
+  eyebrow: "Read aloud", title: "Find your reading rhythm", intro: "Read along with a moving script. Start slowly, pause when you need to, and practice at your own pace.",
   notice: "Your text stays in this page for the current visit. Reloading or leaving clears your custom text and reading position. Nothing is uploaded, recorded or added to learning progress.",
   edit: "Edit the script", settings: "Prepare your script", source: "Choose a script", custom: "Your own English text", editor: "English script", limit: "characters", font: "Text size", speed: "Scroll speed", speedUnit: "px/second",
   reader: "Reading window", play: "Start scrolling", pause: "Pause", restart: "Back to start", again: "Read again", progress: "Scroll progress",
@@ -13,7 +13,7 @@ type Copy = { [K in keyof typeof en]: string };
 export const teleprompterCopy: Record<Locale, Copy> = {
   en,
   vi: {
-    eyebrow: "ĐỌC THÀNH TIẾNG", title: "Tìm nhịp đọc của bạn", intro: "Đọc theo văn bản chạy. Bắt đầu chậm, tạm dừng khi cần và luyện theo nhịp của riêng bạn.",
+    eyebrow: "Đọc thành tiếng", title: "Tìm nhịp đọc của bạn", intro: "Đọc theo văn bản chạy. Bắt đầu chậm, tạm dừng khi cần và luyện theo nhịp của riêng bạn.",
     notice: "Văn bản chỉ giữ trong trang ở lượt dùng này. Tải lại hoặc rời trang sẽ xóa văn bản tự nhập và vị trí đọc. Không tải lên, ghi âm hay cập nhật tiến độ học.",
     edit: "Chỉnh sửa văn bản", settings: "Chuẩn bị văn bản", source: "Chọn văn bản", custom: "Văn bản tiếng Anh của bạn", editor: "Văn bản tiếng Anh", limit: "ký tự", font: "Cỡ chữ", speed: "Tốc độ cuộn", speedUnit: "px/giây",
     reader: "Khung đọc", play: "Bắt đầu cuộn", pause: "Tạm dừng", restart: "Về đầu bài", again: "Đọc lại", progress: "Tiến độ cuộn",
@@ -23,7 +23,7 @@ export const teleprompterCopy: Record<Locale, Copy> = {
     manual: "Tự cuộn là tùy chọn. Bạn luôn có thể đọc và cuộn bằng tay.",
   },
   es: {
-    eyebrow: "LECTURA EN VOZ ALTA", title: "Encuentra tu ritmo de lectura", intro: "Lee un texto que se desplaza. Empieza despacio, pausa cuando lo necesites y practica a tu ritmo.",
+    eyebrow: "Lectura en voz alta", title: "Encuentra tu ritmo de lectura", intro: "Lee un texto que se desplaza. Empieza despacio, pausa cuando lo necesites y practica a tu ritmo.",
     notice: "El texto solo dura esta visita a la página. Recargar o salir borra el texto personalizado y la posición. No se sube, graba ni añade al progreso de aprendizaje.",
     edit: "Editar el texto", settings: "Prepara el texto", source: "Elige un texto", custom: "Tu propio texto en inglés", editor: "Texto en inglés", limit: "caracteres", font: "Tamaño del texto", speed: "Velocidad de desplazamiento", speedUnit: "px/segundo",
     reader: "Ventana de lectura", play: "Iniciar desplazamiento", pause: "Pausar", restart: "Volver al inicio", again: "Leer de nuevo", progress: "Progreso del desplazamiento",

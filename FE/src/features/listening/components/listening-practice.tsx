@@ -1,5 +1,10 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
+import { ChoiceGroup, FilterBar } from "@/components/choice-group";
+import { CardGrid, LessonCard } from "@/components/lesson-card";
+import { InfoNote } from "@/components/info-note";
+import { pageUiCopy } from "@/i18n/page-ui";
 import { FinishedBadge } from "@/components/finished-badge";
 import { OptionFeedbackText } from "@/components/option-feedback";
 import { useLessonCompletion } from "@/components/use-lesson-completion";
@@ -7,7 +12,6 @@ import { useReportMisses } from "@/features/review/use-report-misses";
 import { LessonBackBar } from "@/components/lesson-back-bar";
 import { PathBackLink } from "@/components/path-back-link";
 
-import { AppCard } from "@/components/app-card";
 import { AppSelect } from "@/components/app-select";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Headphones, Play, RotateCcw, Square, Volume2, Check, X } from "lucide-react";
@@ -102,61 +106,39 @@ export function ListeningPractice() {
     return "kind" in toeicSet ? <ExamListeningSession key={toeicSet.id} set={toeicSet} onExit={exit} /> : <ToeicListeningSession key={toeicSet.id} set={toeicSet} onExit={exit} />;
   }
   if (lesson) return <ListeningSession key={lesson.id} lesson={lesson} initialGap={startAtGap} onExit={() => { setLesson(null); setReturned(true); }} />;
+  const openSet = (item: ListeningAnySet) => ({ id: `listening-toeic-${item.id}`, label: t.start, name: `${t.start}: ${item.title}`, onClick: () => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); } });
   return <section className={styles.panel} aria-labelledby="listening-title" lang={locale}>
-    <header className={styles.heading}><h1 id="listening-title" ref={heading} tabIndex={-1}>{t.title}</h1><p>{t.description}</p></header>
+    <PageHeader id="listening-title" title={t.title} titleRef={heading} intro={t.description} />
+    <FilterBar>
+      <ChoiceGroup legend={x.collection} name="listening-collection" value={collection} onChange={value => { setCollection(value); setLevel("all"); }} options={(["fables", "everyday", "toeic", "ielts", "starter"] as const).map(value => ({ value, label: value === "starter" ? e.starter : value === "ielts" ? p2.ielts : x[value] }))} />
+      <ChoiceGroup legend={t.level} name="listening-level" value={level} onChange={setLevel} options={(["all", ...levels] as const).map(value => ({ value, label: value === "all" ? t.all : value }))} />
+    </FilterBar>
     {content.isPending ? <p role="status" className={styles.hint}>{locale === "vi" ? "Đang tải bài nghe…" : locale === "es" ? "Cargando audios…" : "Loading listening lessons…"}</p> : content.isError ? <p role="alert" className={styles.hint}>{locale === "vi" ? "Không thể tải bài nghe. Hãy thử tải lại trang." : locale === "es" ? "No se pudieron cargar los audios. Recarga la página." : "Listening lessons could not be loaded. Please reload the page."}</p> : rows.length === 0 ? <p role="status" className={styles.hint}>{locale === "vi" ? "Chưa có bài nghe nào được xuất bản." : locale === "es" ? "Todavía no hay audios publicados." : "No listening lessons have been published yet."}</p> : null}
-    <div className={styles.stickyFilters}>
-      <fieldset className={styles.filters}><legend>{x.collection}</legend>{(["fables", "everyday", "toeic", "ielts", "starter"] as const).map(value => <label key={value}><input type="radio" name="listening-collection" checked={value === collection} onChange={() => { setCollection(value); setLevel("all"); }} />{value === "starter" ? e.starter : value === "ielts" ? p2.ielts : x[value]}</label>)}</fieldset>
-      <fieldset className={styles.filters}><legend>{t.level}</legend>{(["all", ...levels] as const).map(value => <label key={value}><input type="radio" name="listening-level" checked={value === level} onChange={() => setLevel(value)} />{value === "all" ? t.all : value}</label>)}</fieldset>
-    </div>
     {collection === "ielts" ? <>
-      <section className={styles.toeicIntro} aria-labelledby="listening-ielts-title"><h2 id="listening-ielts-title">{p2.ieltsTitle}</h2><p>{p2.ieltsNotice}</p><p>{p2.accentLimit}</p></section>
-      <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && ieltsSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
-        <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
-        <p className={styles.partTag}>{p2.section} {item.section} · {ieltsTag(item, p2)}</p>
-        <h2 lang="en">{item.title}</h2><p>{ieltsCount(item)} {t.questions}</p>
-        <div className={styles.cardActions}><button className={styles.primary} type="button" id={`listening-toeic-${item.id}`} aria-label={`${t.start}: ${item.title}`} onClick={() => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); }}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button></div>
-      </AppCard>)}</div>
+      <section className={styles.toeicIntro} aria-labelledby="listening-ielts-title"><h2 id="listening-ielts-title">{p2.ieltsTitle}</h2><p>{p2.ieltsNotice}</p></section>
+      <CardGrid key={`${collection}:${level}`}>{content.isSuccess && ieltsSets.filter(item => level === "all" || item.level === level).map(item => <LessonCard key={item.id} tag={`${p2.section} ${item.section} · ${ieltsTag(item, p2)}`} level={item.level} badge={<FinishedBadge section="listening" id={item.id} />} title={item.title} titleLang="en" meta={`${ieltsCount(item)} ${t.questions}`} action={openSet(item)} />)}</CardGrid>
     </> : collection === "starter" ? <>
       <section className={styles.toeicIntro} aria-labelledby="listening-starter-title"><h2 id="listening-starter-title">{e.starterTitle}</h2><p>{e.starterNotice}</p><p>{x.voice}</p></section>
-      <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && starterSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
-        <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
-        <p className={styles.partTag}>{starterTag(item, e, x)}</p>
-        <h2 lang="en">{item.title}</h2><p>{starterCount(item)} {t.questions}</p>
-        <div className={styles.cardActions}><button className={styles.primary} type="button" id={`listening-toeic-${item.id}`} aria-label={`${t.start}: ${item.title}`} onClick={() => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); }}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button></div>
-      </AppCard>)}</div>
+      <CardGrid key={`${collection}:${level}`}>{content.isSuccess && starterSets.filter(item => level === "all" || item.level === level).map(item => <LessonCard key={item.id} tag={`${starterTag(item, e, x)}`} level={item.level} badge={<FinishedBadge section="listening" id={item.id} />} title={item.title} titleLang="en" meta={`${starterCount(item)} ${t.questions}`} action={openSet(item)} />)}</CardGrid>
     </> : collection === "everyday" ? <>
       <section className={styles.toeicIntro} aria-labelledby="listening-everyday-title"><h2 id="listening-everyday-title">{x.everydayTitle}</h2><p>{x.everydayNotice}</p><p>{x.voice}</p></section>
-      <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && everydaySets.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
-        <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
-        <p className={styles.partTag}>{x[item.part === 4 ? "talk" : "conversation"]}</p>
-        <h2 lang="en">{item.title}</h2><p>{item.questions.length} {t.questions}</p>
-        <div className={styles.cardActions}><button className={styles.primary} type="button" id={`listening-toeic-${item.id}`} aria-label={`${t.start}: ${item.title}`} onClick={() => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); }}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button></div>
-      </AppCard>)}</div>
+      <CardGrid key={`${collection}:${level}`}>{content.isSuccess && everydaySets.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <LessonCard key={item.id} tag={`${x[item.part === 4 ? "talk" : "conversation"]}`} level={item.level} badge={<FinishedBadge section="listening" id={item.id} />} title={item.title} titleLang="en" meta={`${item.questions.length} ${t.questions}`} action={openSet(item)} />)}</CardGrid>
     </> : collection === "toeic" ? <>
       <section className={styles.toeicIntro} aria-labelledby="listening-toeic-title"><h2 id="listening-toeic-title">{x.title}</h2><p>{x.notice}</p><p>{x.voice}</p></section>
-      <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && toeicListeningSets.filter(item => level === "all" || item.level === level).map(item => <AppCard className={styles.card} key={item.id}>
-        <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
-        <p className={styles.partTag}>{x[`part${item.part}`]}{item.part !== 2 && item.graphic ? ` · ${p2.graphic}` : ""}</p>
-        <h2 lang="en">{item.title}</h2><p>{item.part === 2 ? item.items.length : item.questions.length} {t.questions}</p>
-        <div className={styles.cardActions}><button className={styles.primary} type="button" id={`listening-toeic-${item.id}`} aria-label={`${t.start}: ${item.title}`} onClick={() => { returnButton.current = `listening-toeic-${item.id}`; setReturned(false); setToeicSet(item); }}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button></div>
-      </AppCard>)}</div>
+      <CardGrid key={`${collection}:${level}`}>{content.isSuccess && toeicListeningSets.filter(item => level === "all" || item.level === level).map(item => <LessonCard key={item.id} tag={`${x[`part${item.part}`]}${item.part !== 2 && item.graphic ? ` · ${p2.graphic}` : ""}`} level={item.level} badge={<FinishedBadge section="listening" id={item.id} />} title={item.title} titleLang="en" meta={`${item.part === 2 ? item.items.length : item.questions.length} ${t.questions}`} action={openSet(item)} />)}</CardGrid>
     </> : <>
-    <div key={`${collection}:${level}`} className={styles.cards}>{content.isSuccess && listeningLessons.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <AppCard className={styles.card} key={item.id}>
-      <div className={styles.cardTop}><Headphones size={25} aria-hidden="true" /><FinishedBadge section="listening" id={item.id} /><span>{item.level}</span></div>
-      <h2 lang="en">{item.title}</h2><p>{item.questions.length + (item.gapExercises ?? []).length} {t.questions} · {audioTime(item.audio.duration)}</p>
-      <div className={styles.cardActions}><button className={styles.primary} type="button" onClick={() => prepare(item, "lesson")} aria-label={`${t.start}: ${item.title}`}>{t.start}<ArrowRight size={17} aria-hidden="true" /></button>
-      </div>
+    <CardGrid key={`${collection}:${level}`}>{content.isSuccess && listeningLessons.filter(item => level === "all" || item.level === level).toSorted((a, b) => a.level.localeCompare(b.level)).map(item => <LessonCard key={item.id} tag={audioTime(item.audio.duration)} level={item.level} badge={<FinishedBadge section="listening" id={item.id} />} title={item.title} titleLang="en" meta={`${item.questions.length + (item.gapExercises ?? []).length} ${t.questions}`}
+      action={{ label: t.start, name: `${t.start}: ${item.title}`, onClick: () => prepare(item, "lesson") }}>
       {/* One primary action; the other modes follow in the suggested order: gap fill → dictation → shadowing (UI-011). */}
       <details className={styles.moreModes}><summary>{t.moreModes}</summary><div className={styles.cardActions}>
       <button type="button" aria-label={`${gapFillCopy[locale].open}: ${item.title}`} onClick={() => prepare(item, "gap")}>{gapFillCopy[locale].open}</button>
       {(item.dictationSentences?.length ?? 0) > 0 && <button className={styles.dictation} type="button" aria-label={`${dictationCopy[locale].open}: ${item.title}`} id={`listening-dictation-${item.id}`} onClick={() => prepare(item, "dictation")}>{dictationCopy[locale].open}</button>}
       {(item.dictationSentences?.length ?? 0) > 0 && <button type="button" aria-label={`${shadowingCopy[locale].open}: ${item.title}`} id={`listening-shadowing-${item.id}`} onClick={() => prepare(item, "shadowing")}>{shadowingCopy[locale].open}</button>}</div></details>
-    </AppCard>)}</div>
+    </LessonCard>)}</CardGrid>
     <p className={styles.hint}>{listeningAudioCopy[locale].note}</p></>}
     {shadowing && <ShadowingDialog lesson={shadowing} onClose={() => { setShadowing(null); setReturned(true); }} />}
     {dictation && <DictationDialog lesson={dictation} onClose={() => { setDictation(null); setReturned(true); }} />}
-  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details><p className={styles.hint}>{listeningAudioCopy[locale].level}</p>
+  {/* Notes sit after the lessons so the first card is on the first screen (UI-011). */}<InfoNote title={pageUiCopy[locale].about}><p>{t.notice}</p><p>{listeningAudioCopy[locale].level}</p>{collection === "ielts" && <p>{p2.accentLimit}</p>}</InfoNote>
   </section>;
 }
 
@@ -205,7 +187,7 @@ function ListeningSession({ lesson, onExit, initialGap }: { lesson: ListeningLes
     {speech.error && compact && tab !== "listen" && <p role="alert" className={styles.error}>{t[speech.error]}</p>}
     <div className={styles.layout}>
       <div className={styles.listening} hidden={hide("listen")}>
-        <details className={styles.notice}><summary>ⓘ {t.eyebrow}</summary><p>{t.notice}</p></details>
+        <InfoNote title={pageUiCopy[locale].about}><p>{t.notice}</p></InfoNote>
         <section className={styles.player} aria-labelledby="listening-player-title" data-source-start={speech.position?.start} data-source-end={speech.position?.end}>
           <div className={styles.playerIcon}><Headphones size={30} aria-hidden="true" /></div>
           <h2 id="listening-player-title">{t.player}</h2>

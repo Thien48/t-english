@@ -1,7 +1,7 @@
 .page {
-  width: min(1200px, 100%);
+  width: min(1120px, 100%);
   margin-inline: auto;
-  padding-block: 16px 48px;
+  padding-block: 0 48px;
 }
 
 .intro {
@@ -30,8 +30,7 @@
   gap: 36px;
 }
 
-.courseSection,
-.skillsSection {
+.courseSection{
   min-width: 0;
 }
 
@@ -51,7 +50,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 24px;
-  min-height: 280px;
+
   padding: 28px;
   border-radius: inherit;
   color: var(--text);
@@ -63,9 +62,7 @@
   background: var(--soft);
 }
 
-.featuredCourseLink:focus-visible,
-.skillList a:focus-visible,
-.plannedList a:focus-visible {
+.featuredCourseLink:focus-visible{
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
@@ -134,88 +131,6 @@
   background: var(--action-hover);
 }
 
-.skillsSection h2 {
-  margin: 0 0 8px;
-  font-size: calc(20px + var(--font-size-offset, 0px));
-  font-weight: 650;
-  line-height: 1.3;
-}
-
-.skillList,
-.plannedList {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.skillList a,
-.plannedList a {
-  display: flex;
-  min-width: 0;
-  min-height: 64px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 9px 4px;
-  border-radius: var(--radius-control);
-  color: var(--text);
-  text-decoration: none;
-  transition: color 140ms ease, background-color 140ms ease;
-}
-
-.skillList a:hover,
-.plannedList a:hover {
-  color: var(--accent);
-  background: var(--soft);
-}
-
-.skillList a > svg {
-  flex: 0 0 auto;
-  color: var(--accent);
-}
-
-.skillText {
-  display: grid;
-  min-width: 0;
-  gap: 3px;
-}
-
-.skillText strong,
-.plannedList a > span:first-child {
-  font-size: calc(15px + var(--font-size-offset, 0px));
-  font-weight: 600;
-}
-
-.skillText > span {
-  color: var(--muted);
-  font-size: calc(14px + var(--font-size-offset, 0px));
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-.plannedSection {
-  margin-top: 24px;
-}
-
-.plannedSection h3 {
-  margin: 0 0 4px;
-  color: var(--muted);
-  font-size: calc(14px + var(--font-size-offset, 0px));
-  font-weight: 600;
-}
-
-.plannedList a {
-  min-height: 48px;
-}
-
-.plannedList a > span:last-child {
-  flex: 0 0 auto;
-  color: var(--muted);
-  font-size: calc(13px + var(--font-size-offset, 0px));
-}
-
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -235,7 +150,7 @@
 
 @media (max-width: 700px) {
   .page {
-    padding-block: 8px 36px;
+    padding-block: 0 36px;
   }
 
   .intro {
@@ -283,9 +198,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .featuredCourseLink,
-  .skillList a,
-  .plannedList a {
+  .featuredCourseLink{
     transition: none;
   }
 }

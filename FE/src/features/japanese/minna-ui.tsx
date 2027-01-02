@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from 'react';
+import { PageHeader } from '@/components/page-header';
 import { ChevronLeft, ChevronRight, Volume2 } from 'lucide-react';
 import { japaneseAudioCopy } from '@/i18n/japanese-audio';
 import type { Locale } from '@/i18n/messages';
@@ -28,15 +29,7 @@ export function AudioStatus({ speech, locale }: { speech: Speech; locale: Locale
  * the learner's status or the screen's primary context on the right.
  */
 export function PageHead({ id, title, meta, intro, aside, level = 'N5' }: { id: string; title: string; meta?: ReactNode; intro?: string; aside?: ReactNode; level?: string }) {
-  return <header className={styles.head}>
-    <div className={styles.headMain}>
-      <span className={styles.level}>{level}</span>
-      <h1 id={id} className={styles.title}>{title}</h1>
-      {meta && <p className={styles.meta}>{meta}</p>}
-      {intro && <p className={styles.headIntro}>{intro}</p>}
-    </div>
-    {aside && <div className={styles.headAside}>{aside}</div>}
-  </header>;
+  return <PageHeader id={id} title={title} badge={level} meta={meta} intro={intro} aside={aside} />;
 }
 
 /** Page numbers around the current page, with gaps marked as null (1 … 4 5 6 … 58). */

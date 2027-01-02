@@ -14,11 +14,11 @@
 .tile .expand { z-index: 2; top: 0; right: 0; }
 .tileTitle { display: grid; justify-items: center; margin: 0; font-size: inherit; }
 .tileKanji { font: 500 calc(38px + var(--font-size-offset, 0px) * 2)/1.15 "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; color: var(--text); }
-.tile .hanViet { font-size: max(13px, calc(13px + var(--font-size-offset, 0px))); letter-spacing: .05em; }
+.tile .hanViet { font-size: calc(14px + var(--font-size-offset, 0px)); letter-spacing: .05em; }
 .tileMeaning { margin: 0; color: var(--text); font-size: max(14px, calc(14px + var(--font-size-offset, 0px))); line-height: 1.35; }
 .tileReadings { display: grid; gap: 3px; width: 100%; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); }
 .tileReadings > div { display: flex; align-items: baseline; justify-content: center; gap: 4px; min-width: 0; }
-.tileReadings dt { flex-shrink: 0; padding: 0 5px; font-size: 12px; line-height: 1.6; }
+.tileReadings dt { flex-shrink: 0; padding: 0 5px; font-size:calc(14px + var(--font-size-offset,0px)); line-height: 1.6; }
 .tileReadings dd { margin: 0; min-width: 0; font: 500 max(14px, calc(14px + var(--font-size-offset, 0px)))/1.5 "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) { .tile:hover { transform: translateY(-2px); } }
@@ -66,12 +66,12 @@
 .selected .check { background: var(--accent); border-color: var(--accent); }
 .select:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 
-.reviewBadge { position: absolute; top: var(--space-3); right: var(--space-3); padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 700; }
+.reviewBadge { position: absolute; top: var(--space-3); right: var(--space-3); padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size:calc(14px + var(--font-size-offset,0px)); font-weight: 700; }
 
 .column { grid-area: on; display: flex; flex-direction: column; min-width: 0; padding: var(--space-4); }
 .column[data-sheet-column="kun"] { grid-area: kun; border-left: 1px solid var(--line); }
 .columnHead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); font-size: inherit; font-weight: 600; }
-.on, .kun { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 650 max(13px, calc(13px + var(--font-size-offset, 0px)))/1.8 var(--font-body); }
+.on, .kun { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 650 calc(14px + var(--font-size-offset, 0px))/1.8 var(--font-body); }
 .on { color: var(--accent); background: var(--soft); }
 .kun { color: var(--text); background: var(--detail); border: 1px solid var(--line); }
 .readingList { font: 650 max(17px, calc(18px + var(--font-size-offset, 0px)))/1.5 "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
@@ -103,11 +103,11 @@
 
 .example { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--line); }
 .example > p { margin: 0; }
-.exampleLabel { color: var(--muted); font-size: max(13px, calc(13px + var(--font-size-offset, 0px))); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; }
+.exampleLabel { color: var(--muted); font-size: calc(14px + var(--font-size-offset, 0px)); font-weight: 650; }
 .exampleRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .sentence { margin: 0; font: 400 max(16px, calc(17px + var(--font-size-offset, 0px)))/2.1 "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; overflow-wrap: anywhere; }
 .translation { color: var(--text); font-size: max(14px, calc(15px + var(--font-size-offset, 0px))); line-height: 1.6; }
-.source { display: inline-block; margin-top: 2px; color: var(--muted); font-size: 14px; }
+.source { display: inline-block; margin-top: 2px; color: var(--muted); font-size:calc(14px + var(--font-size-offset,0px)); }
 
 .extras { grid-area: extras; display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); font-size: max(14px, calc(15px + var(--font-size-offset, 0px))); }
 .special { margin: 0; line-height: 2; }

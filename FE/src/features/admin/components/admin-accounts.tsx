@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
 import { BusyIcon } from "@/components/busy-icon";
 import { useState } from "react";
 import Link from "next/link";
@@ -35,7 +36,7 @@ export function AdminAccounts({ initial }: { initial: AdminAccountPage }) {
   }
 
   return <main className="admin-accounts-page">
-    <header><div><h1>{t.adminAccountsTitle}</h1><p>{t.adminAccountsDescription}</p></div><Link href="/home">{t.adminAccountsBack}</Link></header>
+    <PageHeader id="admin-accounts-title" title={t.adminAccountsTitle} intro={t.adminAccountsDescription} actions={<Link className="admin-back" href="/home">{t.adminAccountsBack}</Link>} />
     <form className="admin-search" onSubmit={event => { event.preventDefault(); void load(0); }}>
       <label htmlFor="admin-account-search">{t.adminAccountsSearch}</label>
       <div><input id="admin-account-search" value={query} maxLength={100} onChange={event => setQuery(event.target.value)} /><button type="submit"><Search size={16} />{t.adminAccountsSearchButton}</button></div>
